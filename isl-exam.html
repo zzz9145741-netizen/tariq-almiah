@@ -45,7 +45,7 @@
 <header class="hero">
   <p class="eyebrow">العلوم الإسلامية (1) · أستعد للاختبار</p>
   <h1>اختبار تجريبي</h1>
-  <div class="brief"><b class="t">باختصار</b><p>اختبار بشكل اختبار الوزارة: خمسة أسئلة، و70 درجة، وثلاث ساعات. كل سؤال فيه جاء فعلًا في اختبار سابق، ويتغير الاختبار كل مرة تضغط «اختبار جديد». اكتب إجاباتك، ثم اضغط «صحّح»، وقارن بنموذج الإجابة، وأعطِ نفسك الدرجة بصدق.</p></div>
+  <div class="brief"><b class="t">باختصار</b><p>اختبار بشكل اختبار الوزارة: خمسة أسئلة، و70 درجة، وثلاث ساعات. كل سؤال فيه جاء فعلًا في اختبار سابق، ويتغير الاختبار كل مرة تضغط «اختبار جديد». أسئلة الاختيار تُصحَّح تلقائيًا. اكتب باقي إجاباتك، ثم اضغط «صحّح»، وقارن بنموذج الإجابة، وأعطِ نفسك الدرجة بصدق.</p></div>
 </header>
 
 <main>
@@ -84,13 +84,14 @@ function build(){graded=false;$("report").hidden=true;items=[];var used={};
  // ضبط مجموع المقالي على درجات الوزارة
  [2,3,4].forEach(function(i){var tot=sec[i].m,n=sec[i].list.length,base=Math.floor(tot/n),rest=tot-base*n;sec[i].list.forEach(function(it,k){it.m=base+(k<rest?1:0)})});
  var h="";sec.forEach(function(s,si){h+='<section class="qsec"><h2>'+s.t+' <small>'+s.m+(s.m===10?' درجات':' درجة')+'</small></h2>';s.list.forEach(function(it,k){var id="i"+si+"_"+k;items.push({id:id,m:it.m,sec:si,it:it});
-  h+='<div class="eq" id="'+id+'"><p class="qq">'+(k+1)+'. '+esc(it.q)+'</p><div class="meta"><span class="sw y">'+it.m+' '+(it.m>2?"درجات":it.m===2?"درجتان":"درجة")+'</span>'+(it.y?'<span class="sw y">جاء في '+esc(it.y)+'</span>':'')+'</div><textarea aria-label="إجابتك"></textarea><div class="model" hidden><b>نموذج الإجابة:</b> <span></span> <span class="st"></span></div><div class="grade" hidden><span class="flabel">درجتك:</span></div></div>'});h+='</section>'});
+  h+='<div class="eq" id="'+id+'"><p class="qq">'+(k+1)+'. '+esc(it.q)+'</p><div class="meta"><span class="sw y">'+it.m+' '+(it.m>2?"درجات":it.m===2?"درجتان":"درجة")+'</span>'+(it.y?'<span class="sw y">جاء في '+esc(it.y)+'</span>':'')+'</div>'+(it.src&&it.src.o?'<div class="opts">'+it.src.o.map(function(o,n){return '<button type="button" class="opt" data-i="'+n+'" aria-pressed="false">'+esc(o)+'</button>'}).join("")+'</div>':'<textarea aria-label="إجابتك"></textarea>')+'<div class="model" hidden><b>نموذج الإجابة:</b> <span></span> <span class="st"></span></div><div class="grade" hidden><span class="flabel">درجتك:</span></div></div>'});h+='</section>'});
  $("exam").innerHTML=h;
  items.forEach(function(x){var el=$(x.id);el.querySelector(".model span").textContent=x.it.a;el.querySelector(".st").innerHTML=x.it.src&&x.it.src.q?srcTag(x.it.src):'<span class="sw b">'+esc(x.it.src)+'</span>';
+  el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(graded)return;x.sel=+b.dataset.i;el.querySelectorAll(".opt").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false")})}});
   var g=el.querySelector(".grade");var steps=[];for(var v=0;v<=x.m;v+=(x.m>2?1:.5))steps.push(v);steps.forEach(function(v){var b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-pressed","false");b.onclick=function(){g.querySelectorAll("button").forEach(function(o){o.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");x.got=v;report()};g.appendChild(b)})});
  left=3*3600;tick();if(timerId)clearInterval(timerId);timerId=setInterval(tick,1000);window.scrollTo(0,0)}
 function tick(){if(graded)return;left=Math.max(0,left-1);var h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;$("timer").textContent=h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;if(!left)gradeAll()}
-function gradeAll(){graded=true;clearInterval(timerId);items.forEach(function(x){var el=$(x.id);el.querySelector(".model").hidden=false;el.querySelector(".grade").hidden=false});report();$("report").scrollIntoView({behavior:"smooth"})}
+function gradeAll(){graded=true;clearInterval(timerId);items.forEach(function(x){var el=$(x.id),src=x.it.src;el.querySelector(".model").hidden=false;if(src&&src.o){x.got=x.sel===src.c?x.m:0;el.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===src.c)o.classList.add("ok");else if(k===x.sel)o.classList.add("no")});return}el.querySelector(".grade").hidden=false});report();$("report").scrollIntoView({behavior:"smooth"})}
 function report(){if(!graded)return;var names=["الحفظ","الموضوعي","القرآن","الحديث","السيرة"],max=[16,16,14,14,10],got=[0,0,0,0,0],marked=0;items.forEach(function(x){if(x.got!=null){got[x.sec]+=x.got;marked++}});var tot=got.reduce(function(a,b){return a+b},0);
  var r=$("report");r.hidden=false;r.className="report";r.innerHTML='<span class="label">النتيجة (بعد أن تعطي نفسك الدرجات)</span><span class="big">'+tot+' / 70</span><p>صحّحت '+marked+' من '+items.length+' بندًا.</p><table>'+names.map(function(n,i){return '<tr><td>'+n+'</td><td class="n">'+got[i]+' / '+max[i]+'</td></tr>'}).join("")+'</table><p class="srcnote">راجع القسم الأضعف في <a href="isl-bank.html">تجميعة الأسئلة</a>، والحفظ في <a href="isl-memorize.html">أداة الحفظ</a>.</p>';
  if(window.TM&&marked===items.length)TM.complete("isl:exam",40,"أنهيت اختبارًا تجريبيًا كاملًا 📝")}

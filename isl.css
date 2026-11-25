@@ -47,3 +47,15 @@
 .chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
 .chips button[aria-pressed="true"] small{color:var(--accent-ink)}
 .flabel{font-size:.8rem;font-weight:700;color:var(--muted)}
+
+/* خيارات الاختيار من متعدد */
+.mc{display:flex;flex-direction:column;gap:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{font:inherit;text-align:start;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px;line-height:1.6}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border-color:var(--good);background:var(--good-soft);color:var(--good);font-weight:700}
+.opt.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.opt.ok::before{content:"✓ "}.opt.no::before{content:"✗ "}
