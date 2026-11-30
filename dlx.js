@@ -18,7 +18,7 @@ function sheet(host){
  var title=host.getAttribute("data-dl")||document.title;
  var box=document.createElement("div");box.className="dl-sheet";box.setAttribute("dir","rtl");
  box.style.cssText="position:fixed;left:-10000px;top:0;width:794px;padding:34px 38px;background:#fff;color:#23283a;font-family:var(--body);font-size:15px;line-height:1.85;"+VARS;
- var subj=/^isl-/.test(decodeURIComponent(location.pathname.split("/").pop()||""))?"العلوم الإسلامية (1)":"اللغة العربية (1)";var col=subj.indexOf("الإسلامية")>0?"#4d6b45":"#8f5a1e";
+ var subj=(function(f){return /^isl2-/.test(f)?"العلوم الإسلامية (2)":/^isl-/.test(f)?"العلوم الإسلامية (1)":"اللغة العربية (1)"})(decodeURIComponent(location.pathname.split("/").pop()||""));var col=subj.indexOf("الإسلامية")>0?"#4d6b45":"#8f5a1e";
  var head=document.createElement("div");head.style.cssText="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid "+col+";padding-bottom:10px;margin-bottom:18px";
  head.innerHTML='<div><div style="font-family:var(--display);font-size:24px;color:'+col+'">طريق المئة</div><div style="color:#636979;font-size:13px">'+subj+' · الصف الثاني عشر · <b></b></div></div><div style="font-size:12px;color:#636979;text-align:left">من الكتاب المدرسي<br>واختبارات الوزارة</div>';
  head.querySelector("b").textContent=title;box.appendChild(head);

@@ -50,31 +50,33 @@
 
 <main>
 <div class="bar"><span class="timer" id="timer">3:00:00</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" id="newExam">اختبار جديد</button><button type="button" class="btn" id="grade">صحّح</button></span></div>
+<div id="pr" class="no-dl"></div>
 <div id="exam" style="display:flex;flex-direction:column;gap:26px"></div>
 <div id="report" hidden></div>
 </main>
 <footer class="site">توزيع الدرجات من نماذج الإجابة الرسمية: الحفظ 16 · الموضوعي 16 · القرآن 14 · الحديث 14 · السيرة 10. الإجابات من نماذج الوزارة أو من الكتاب.</footer>
 </div>
 
+<script src="exam-print.js"></script>
 <script src="isl-ayat.js"></script>
 <script src="isl-lessons-data.js"></script>
 <script src="isl-bank-data.js"></script>
 <script>
 (function(){
 var A=window.ISL_AYAT.surahs[24],L=window.ISL_LESSONS,B=window.ISL_BANK;
-var $=function(id){return document.getElementById(id)},items=[],timerId=null,left=3*3600,graded=false;
+var $=function(id){return document.getElementById(id)},items=[],lastSec=[],timerId=null,left=3*3600,graded=false;
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function shuffle(a){a=a.slice();for(var x=a.length-1;x>0;x--){var y=Math.floor(Math.random()*(x+1)),t=a[x];a[x]=a[y];a[y]=t}return a}
 function unitOf(q){return L.filter(function(l){return l.n===q.l})[0].u}
 function pick(arr,n,used){var r=[];shuffle(arr).forEach(function(q){if(r.length<n&&!used[q.q]){used[q.q]=1;r.push(q)}});return r}
-function srcTag(q){if(q.w)return '<span class="sw w">نموذج الوزارة</span>';var m=q.src.match(/ك ص\s*([\d\-–]+)/);return '<span class="sw b">الكتاب'+(m?' ص '+m[1]:'')+'</span>'}
+function srcTag(q){if(q.w)return '<span class="sw w">نموذج الوزارة</span>';return '<span class="sw b">الكتاب، الدرس '+q.l+'</span>'}
 function build(){graded=false;$("report").hidden=true;items=[];var used={};
  // س1 الحفظ: مقطعان من النور (5 آيات) وحديثان
  var starts=shuffle([1,6,11,16,23,27,32,35,39,41,45,51,55,58]).slice(0,2).sort(function(a,b){return a-b});
  var hads=shuffle(L.filter(function(l){return l.had})).slice(0,2);
  var sec=[{t:"السؤال الأول: الحفظ",m:16,list:[]},{t:"السؤال الثاني: الموضوعي",m:16,list:[]},{t:"السؤال الثالث: القرآن الكريم",m:14,list:[]},{t:"السؤال الرابع: الحديث الشريف",m:14,list:[]},{t:"السؤال الخامس: السيرة النبوية",m:10,list:[]}];
  starts.forEach(function(s){var e=Math.min(s+4,64),ans=[];for(var i=s;i<=e;i++)ans.push(A[i]+" ("+i+")");sec[0].list.push({kind:"mem",m:5,q:"اكتب من قوله تعالى: «"+A[s].split(" ").slice(0,4).join(" ")+"...» إلى نهاية الآية "+e+" من سورة النور.",a:ans.join(" "),src:"المصحف"})});
- hads.forEach(function(l){sec[0].list.push({kind:"mem",m:3,q:"اكتب حديث «"+l.t+"» بسنده ومتنه.",a:l.had,src:"الكتاب ص "+l.p})});
+ hads.forEach(function(l){sec[0].list.push({kind:"mem",m:3,q:"اكتب حديث «"+l.t+"» بسنده ومتنه.",a:l.had,src:"الكتاب، الدرس "+l.n})});
  // س2 الموضوعي: 12 بندًا من أسئلة أكمل/اختر/صح وخطأ
  var obj=B.filter(function(q){return /^(أكمل|اختر|صح\/خطأ)/.test(q.q)});
  ["أكمل","اختر","صح/خطأ"].forEach(function(k,ix){pick(obj.filter(function(q){return q.q.indexOf(k)===0}),4,used).forEach(function(q){sec[1].list.push({q:q.q,a:q.a,m:ix===0?2:1,src:q,y:q.y})})});
@@ -83,7 +85,7 @@ function build(){graded=false;$("report").hidden=true;items=[];var used={};
  [["q",7,2],["h",7,2],["s",5,2]].forEach(function(u,ix){pick(ess.filter(function(q){return unitOf(q)===u[0]}),u[1],used).forEach(function(q){sec[ix+2].list.push({q:q.q,a:q.a,m:u[2],src:q,y:q.y})})});
  // ضبط مجموع المقالي على درجات الوزارة
  [2,3,4].forEach(function(i){var tot=sec[i].m,n=sec[i].list.length,base=Math.floor(tot/n),rest=tot-base*n;sec[i].list.forEach(function(it,k){it.m=base+(k<rest?1:0)})});
- var h="";sec.forEach(function(s,si){h+='<section class="qsec"><h2>'+s.t+' <small>'+s.m+(s.m===10?' درجات':' درجة')+'</small></h2>';s.list.forEach(function(it,k){var id="i"+si+"_"+k;items.push({id:id,m:it.m,sec:si,it:it});
+ lastSec=sec;var h="";sec.forEach(function(s,si){h+='<section class="qsec"><h2>'+s.t+' <small>'+s.m+(s.m===10?' درجات':' درجة')+'</small></h2>';s.list.forEach(function(it,k){var id="i"+si+"_"+k;items.push({id:id,m:it.m,sec:si,it:it});
   h+='<div class="eq" id="'+id+'"><p class="qq">'+(k+1)+'. '+esc(it.q)+'</p><div class="meta"><span class="sw y">'+it.m+' '+(it.m>2?"درجات":it.m===2?"درجتان":"درجة")+'</span>'+(it.y?'<span class="sw y">جاء في '+esc(it.y)+'</span>':'')+'</div>'+(it.src&&it.src.o?'<div class="opts">'+it.src.o.map(function(o,n){return '<button type="button" class="opt" data-i="'+n+'" aria-pressed="false">'+esc(o)+'</button>'}).join("")+'</div>':'<textarea aria-label="إجابتك"></textarea>')+'<div class="model" hidden><b>نموذج الإجابة:</b> <span></span> <span class="st"></span></div><div class="grade" hidden><span class="flabel">درجتك:</span></div></div>'});h+='</section>'});
  $("exam").innerHTML=h;
  items.forEach(function(x){var el=$(x.id);el.querySelector(".model span").textContent=x.it.a;el.querySelector(".st").innerHTML=x.it.src&&x.it.src.q?srcTag(x.it.src):'<span class="sw b">'+esc(x.it.src)+'</span>';
@@ -95,6 +97,8 @@ function gradeAll(){graded=true;clearInterval(timerId);items.forEach(function(x)
 function report(){if(!graded)return;var names=["الحفظ","الموضوعي","القرآن","الحديث","السيرة"],max=[16,16,14,14,10],got=[0,0,0,0,0],marked=0;items.forEach(function(x){if(x.got!=null){got[x.sec]+=x.got;marked++}});var tot=got.reduce(function(a,b){return a+b},0);
  var r=$("report");r.hidden=false;r.className="report";r.innerHTML='<span class="label">النتيجة (بعد أن تعطي نفسك الدرجات)</span><span class="big">'+tot+' / 70</span><p>صحّحت '+marked+' من '+items.length+' بندًا.</p><table>'+names.map(function(n,i){return '<tr><td>'+n+'</td><td class="n">'+got[i]+' / '+max[i]+'</td></tr>'}).join("")+'</table><p class="srcnote">راجع القسم الأضعف في <a href="isl-bank.html">تجميعة الأسئلة</a>، والحفظ في <a href="isl-memorize.html">أداة الحفظ</a>.</p>';
  if(window.TM&&marked===items.length)TM.complete("isl:exam",40,"أنهيت اختبارًا تجريبيًا كاملًا 📝")}
+function pt(it){var q=it.q;if(it.src&&it.src.o)return {t:"mc",q:q.replace(/^اختر:\s*/,""),o:it.src.o,c:it.src.c};if(/^صح.خطأ:/.test(q))return {t:"tf",q:q.replace(/^صح.خطأ:\s*/,""),c:/^صح/.test(it.a)?0:1};if(/^أكمل:/.test(q))return {t:"f",q:q.replace(/^أكمل:\s*/,"")};return {t:"es",q:q}}
+EXP.mount($("pr"),function(){return {subject:"العلوم الإسلامية (1)",title:"اختبار تجريبي",sub:"الفصل الدراسي الأول · أسئلته من اختبارات الوزارة السابقة",total:70,note:"اختبار تجريبي للتدريب من موقع طريق المئة.",sections:lastSec.map(function(s){return {t:s.t+":",m:s.m,items:s.list.map(function(it,i){var x=pt(it);x.no=i+1;x.a=it.a;x.m=it.m;return x})}})}});
 $("newExam").onclick=build;$("grade").onclick=gradeAll;build();
 })();
 </script>

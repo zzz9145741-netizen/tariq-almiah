@@ -85,7 +85,7 @@ function shuffle(a){for(var x=a.length-1;x>0;x--){var y=Math.floor(Math.random()
 function pool(){return ALL.filter(function(q){return unit==="all"||lesson(q.l).u===unit})}
 function filters(){var c=$("unitF");c.innerHTML="";[["all","كل الوحدات"]].concat(U.map(function(u){return [u.k,u.t]})).forEach(function(p){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",p[0]===unit?"true":"false");var n=ALL.filter(function(q){return p[0]==="all"||lesson(q.l).u===p[0]}).length;b.innerHTML=esc(p[1])+"<small>"+n+"</small>";b.onclick=function(){unit=p[0];filters();start()};c.appendChild(b)})}
 function start(){order=shuffle(pool().slice());i=0;score=0;show()}
-function srcTag(q){if(q.w)return '<span class="sw w">نموذج الوزارة '+esc(q.src.replace(/^و\s*/,"")||q.y)+'</span>';var m=q.src.match(/ك ص\s*([\d\-–]+)/);return '<span class="sw b">الكتاب'+(m?' ص '+m[1]:'')+'</span>'}
+function srcTag(q){if(q.w)return '<span class="sw w">نموذج الوزارة '+esc(q.src.replace(/^و\s*/,"")||q.y)+'</span>';return '<span class="sw b">الكتاب، الدرس '+q.l+'</span>'}
 function show(){var tr=$("tr");
  if(i>=order.length){tr.innerHTML='<div class="end"><span class="label">انتهى التدريب</span><b></b><p>عرفت الدرس الصحيح في هذه المواقف. أعد التدريب، فالمواقف تأتي بترتيب جديد.</p><button type="button" class="btn">أعد التدريب</button></div>';tr.querySelector("b").textContent=score+" / "+order.length;tr.querySelector("button").onclick=start;if(window.TM&&order.length&&score/order.length>=.8)TM.complete("isl:situations",30,"أتقنت ربط المواقف بالدروس 🧭");return}
  var q=order[i],right=lesson(q.l);

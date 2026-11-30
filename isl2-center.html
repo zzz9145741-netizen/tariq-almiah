@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مركز الاختبارات · العلوم الإسلامية (2)</title>
+<meta name="description" content="مركز اختبارات العلوم الإسلامية (2): بنك أسئلة لكل درس، واختبار تجريبي من 70 درجة، واختبارات الوزارة النهائية من 2014 إلى 2026 مع نماذج الإجابة، قابلة للطباعة. الصف الثاني عشر · معاهد العلوم الإسلامية">
+<meta property="og:title" content="مركز الاختبارات · العلوم الإسلامية (2)">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="isl.css">
+<link rel="stylesheet" href="isl2.css">
+<style>
+.flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.qlist{display:flex;flex-direction:column;gap:8px}
+.note{font-size:.85rem;background:var(--gold-soft);border-radius:8px;padding:4px 10px}
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.exg button{font:inherit;text-align:start;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.exg button:hover{border-color:var(--accent)}
+.exg b{font-family:var(--display);word-spacing:.15em}
+.exg small{color:var(--muted)}
+.sech{font-size:1.2rem;border-bottom:2px solid var(--line);padding-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.sech small{color:var(--muted);font-weight:400;font-family:var(--body)}
+.eq{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.eq textarea,.eq input.tx{font:inherit;width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.eq input.tx{min-height:44px}
+.model{background:var(--good-soft);border-radius:10px;padding:8px 12px}
+.grade{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.grade button{font:inherit;min-width:42px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.grade button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.bar2{position:sticky;top:calc(116px + env(safe-area-inset-top,0px));z-index:4;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.big{font-family:var(--display);font-size:2.2rem;color:var(--accent)}
+</style>
+</head>
+<body data-tool="isl2-center">
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">طريق المئة</a>
+  <nav aria-label="أقسام الموقع"><a href="isl2-center.html" aria-current="page">مركز الاختبارات</a></nav>
+</div></header>
+<div class="wrap">
+<header class="hero"><p class="eyebrow">العلوم الإسلامية (2) · أستعد للاختبار</p><h1>مركز الاختبارات</h1>
+ <div class="brief"><b class="t">باختصار</b><p><b>بنك الأسئلة:</b> كل أسئلة الوزارة تحت دروسها. <b>الاختبار التجريبي:</b> 70 درجة بتوزيع الوزارة، يتغير كل مرة. <b>الاختبارات النهائية:</b> اختبارات السنوات كاملة مع نماذجها الرسمية. وكلها تُطبع بشكل ورقة الاختبار.</p></div></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="bank">بنك الأسئلة</button><button data-t="mock">اختبار تجريبي</button><button data-t="finals">الاختبارات النهائية</button><button data-t="shape">شكل الاختبار</button></div>
+
+<section class="pane" data-pane="bank">
+ <div class="box"><div class="flt"><label><span class="flabel">الدرس</span><select class="sel" id="les" style="width:100%"></select></label><label><span class="flabel">نوع السؤال</span><select class="sel" id="typ" style="width:100%"><option value="">كل الأنواع</option><option value="mc">اختيار من متعدد</option><option value="f">أكمل</option><option value="tf">صح أو خطأ</option><option value="es">مقالي</option></select></label><label><span class="flabel">المهارة</span><select class="sel" id="skl" style="width:100%"><option value="">كل المهارات</option><option value="r">حفظ وتذكّر</option><option value="u">فهم وشرح</option><option value="a">تطبيق ومواقف</option><option value="n">تحليل وتعليل واستنتاج</option><option value="e">تقويم ورد</option></select></label></div>
+ <div class="row sb"><span class="stat" id="cnt"></span><span class="row"><button type="button" class="btn ghost" id="quick">اختبار سريع (10)</button><button type="button" class="btn ghost" id="wrongs">أخطائي</button></span></div></div>
+ <div id="bprint"></div>
+ <div id="bout" class="pane"></div><div class="row"><button type="button" class="btn ghost" id="more" hidden>اعرض المزيد</button></div>
+</section>
+<section class="pane" data-pane="mock" hidden><div id="mockHost" class="pane"></div></section>
+<section class="pane" data-pane="finals" hidden><div id="finHost" class="pane"></div></section>
+<section class="pane" data-pane="shape" hidden><div id="shapeHost" class="pane"></div></section>
+</main>
+<footer class="site">المصادر: امتحانات دبلوم التعليم العام والعلوم الإسلامية في العلوم الإسلامية (2)، الفصل الأول، ونماذج إجاباتها الرسمية من 2014/2015 إلى 2025/2026. اختبارا 2020/2021 كانا من 60 درجة ويجمعان الفصلين، فأُخذ منهما ما يخص الفصل الأول فقط. أوراق الطباعة للتدريب وليست أوراقًا رسمية.</footer>
+</div>
+<script src="isl2-lessons-data.js"></script>
+<script src="isl2-exams-data.js"></script>
+<script src="isl2.js"></script>
+<script src="exam-print.js"></script>
+<script>
+(function(){
+var E=window.ISL2_EXAMS,L=window.ISL2_LESSONS,U=window.ISL2_UNITS,$=I2.$,esc=I2.esc;
+var SK={r:"حفظ",u:"فهم",a:"تطبيق",n:"تحليل",e:"تقويم"},RD={1:"الدور الأول",2:"الدور الثاني"},SEC=["","الأول","الثاني","الثالث","الرابع","الخامس"];
+function lname(n){return (L.filter(function(l){return l.n===n})[0]||{}).t||""}
+// البنك: كل الأسئلة مع دمج المكرر حرفيًا
+var B=[],seen={};E.forEach(function(e){e.q.forEach(function(q){var key=q.t+"|"+q.q.replace(/[^ء-ي0-9]/g,"")+"|"+(q.o?q.o.slice().sort().join():"");var tag=e.y+" "+(e.r===1?"د1":"د2");if(seen[key]&&seen[key].a===q.a){seen[key].ys.push(tag);return}var x=Object.assign({},q,{ys:[tag],id:e.id+"/"+q.s+q.k});if(!seen[key])seen[key]=x;B.push(x)})});
+var WR=I2.get("wr",{});
+$("les").innerHTML='<option value="0">كل الدروس ('+B.length+')</option>'+U.map(function(u){return '<optgroup label="'+esc(u.t)+'">'+L.filter(function(l){return l.u===u.k}).map(function(l){return '<option value="'+l.n+'">'+l.n+'. '+esc(l.t)+' ('+B.filter(function(q){return q.l===l.n}).length+')</option>'}).join("")+'</optgroup>'}).join("");
+var cur=[],shown=0,quickMode=null;
+function mark(id,ok){if(ok){if(WR[id]){WR[id]--;if(WR[id]<=0)delete WR[id]}}else WR[id]=2;I2.set("wr",WR);$("wrongs").textContent="أخطائي ("+Object.keys(WR).length+")"}
+function tags(q){return '<span class="tags">'+q.ys.map(function(y){return '<span class="sw y">'+esc(y)+'</span>'}).join("")+'<span class="sk">'+SK[q.sk]+'</span><span class="sw w">نموذج الوزارة</span></span>'}
+function card(q){var d=document.createElement("div");d.className="qx mc";
+ if(q.t==="mc"||q.t==="tf"){var op=q.t==="mc"?q.o:["صح","خطأ"];d.innerHTML='<span class="qt">'+(q.t==="tf"?I2.under(q.q):esc(q.q))+'</span>'+tags(q)+'<div class="opts">'+op.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div class="aw" hidden><p>'+esc(q.a)+'</p>'+(q.n?'<p class="note">تنبيه: '+esc(q.n)+'</p>':'')+'</div>';
+  d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b||d.dataset.done)return;d.dataset.done=1;var i=+b.dataset.i,ok=i===q.c;d.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===q.c)o.classList.add("ok");else if(k===i)o.classList.add("no")});d.querySelector(".aw").hidden=false;mark(q.id,ok);I2.snd(ok?"correct":"wrong");if(ok&&window.TM)TM.correct("isl2:q:"+q.id,1,d)})}
+ else{d=document.createElement("details");d.className="qx";d.innerHTML='<summary><span class="qt">'+esc(q.q)+'</span>'+tags(q)+'<span class="reveal">أجب أولًا، ثم اضغط لرؤية نموذج الإجابة</span></summary><div class="aw"><p>'+esc(q.a)+'</p>'+(q.n?'<p class="note">تنبيه: '+esc(q.n)+'</p>':'')+'<div class="row"><button type="button" class="btn ghost" data-r="1">إجابتي صحيحة</button><button type="button" class="btn ghost" data-r="0">أخطأت</button></div></div>';
+  d.querySelector(".aw .row").onclick=function(e){var b=e.target.closest("button");if(!b)return;mark(q.id,b.dataset.r==="1");this.innerHTML='<span class="kbd">'+(b.dataset.r==="1"?"✓ سُجّلت":"أُضيفت إلى أخطائك لتراجعها")+'</span>';I2.snd(b.dataset.r==="1"?"correct":"tap")}}
+ return d}
+function filter(){var l=+$("les").value,t=$("typ").value,s=$("skl").value;return B.filter(function(q){return (!l||q.l===l)&&(!t||q.t===t)&&(!s||q.sk===s)})}
+function draw(list,title){cur=list;shown=0;$("bout").innerHTML="";$("cnt").innerHTML='<span><b>'+list.length+'</b> سؤالًا'+(title?' · '+esc(title):'')+'</span>';var h="";more()}
+function more(){var sl=cur.slice(shown,shown+40),last=$("bout").dataset.last||"";sl.forEach(function(q){if(!+$("les").value&&!quickMode&&String(q.l)!==last){var hh=document.createElement("h2");hh.className="sech";hh.textContent="الدرس "+q.l+": "+lname(q.l);$("bout").appendChild(hh);last=String(q.l)}$("bout").appendChild(card(q))});$("bout").dataset.last=last;shown+=sl.length;$("more").hidden=shown>=cur.length;if(!cur.length)$("bout").innerHTML='<p class="srcnote">لا توجد أسئلة بهذا الاختيار.</p>'}
+function go(){quickMode=null;$("bout").dataset.last="";var f=filter();f=f.slice().sort(function(a,b){return a.l-b.l});draw(f);var l=+$("les").value;try{history.replaceState(null,"","#bank"+(l?"/"+l:""))}catch(e){}}
+["les","typ","skl"].forEach(function(k){$(k).onchange=go});$("more").onclick=more;
+$("quick").onclick=function(){var o=filter().filter(function(q){return q.t==="mc"||q.t==="tf"});if(o.length<3)o=filter();quickMode=1;draw(I2.shuffle(o).slice(0,10),"اختبار سريع");window.scrollTo(0,$("bout").offsetTop-140)};
+$("wrongs").onclick=function(){quickMode=1;draw(B.filter(function(q){return WR[q.id]}),"أخطائي")};
+$("wrongs").textContent="أخطائي ("+Object.keys(WR).length+")";
+function shortAns(list){return list}
+EXP.mount($("bprint"),function(){var l=+$("les").value,ls=cur.length?cur:filter();return {subject:"العلوم الإسلامية (2)",title:l?"أسئلة الدرس "+l+": "+lname(l):"أسئلة الوزارة حسب الدروس",sub:"تجميعة من اختبارات الوزارة السابقة",time:"مفتوح",total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة من اختبارات الوزارة ونماذجها، للتدريب من موقع طريق المئة.",sections:[["mc","أولًا: الاختيار من متعدد"],["f","ثانيًا: أكمل"],["tf","ثالثًا: صح أو خطأ"],["es","رابعًا: الأسئلة المقالية"]].map(function(g){var it=ls.filter(function(q){return q.t===g[0]});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:q.q,t:q.t,o:q.o,c:q.c,a:q.a,m:q.m,n:q.n}})}}).filter(function(s){return s.items.length})}});
+
+/* ===== ورقة اختبار تفاعلية ===== */
+var timerId=null;
+function paper(host,ex,opt){ // ex={title,sub,sections:[{s,m,items:[{no,...}]}],total}
+ clearInterval(timerId);var all=[],left=3*3600,graded=false;
+ host.innerHTML='<button type="button" class="back" data-bk>→ رجوع</button><div class="box"><h2>'+esc(ex.title)+'</h2><p class="kbd">'+esc(ex.sub||"")+'</p></div><div data-pr></div><div class="bar2"><span class="timer" data-tm>3:00:00</span><button type="button" class="btn" data-gr>صحّح</button></div><div data-q class="pane"></div><div data-rep></div>';
+ host.querySelector("[data-bk]").onclick=function(){clearInterval(timerId);opt.back()};
+ EXP.mount(host.querySelector("[data-pr]"),function(){return {subject:"العلوم الإسلامية (2)",title:ex.title,sub:ex.sub,total:ex.total,note:opt.note,sections:ex.sections.map(function(s){return {m:s.m,items:s.items}})}});
+ var h="";ex.sections.forEach(function(s){h+='<h2 class="sech"><span>السؤال '+SEC[s.s]+'</span><small>'+s.m+' درجة</small></h2>';s.items.forEach(function(q){var i=all.length;all.push({q:q,s:s.s});h+='<div class="eq" id="eq'+i+'"><p style="font-weight:600">'+esc(q.no)+'. '+(q.t==="tf"?I2.under(q.q):esc(q.q))+' <span class="kbd">('+q.m+')</span></p>'+(q.t==="mc"?'<div class="opts">'+q.o.map(function(o,k){return '<button type="button" class="opt" data-i="'+k+'" aria-pressed="false">'+esc(o)+'</button>'}).join("")+'</div>':q.t==="tf"?'<div class="opts"><button type="button" class="opt" data-i="0" aria-pressed="false">صح</button><button type="button" class="opt" data-i="1" aria-pressed="false">خطأ</button></div><input class="tx" placeholder="إن كانت خطأ فاكتب الصواب" aria-label="الصواب">':q.t==="f"?'<input class="tx" aria-label="إجابتك">':'<textarea aria-label="إجابتك"></textarea>')+'<div class="model" hidden><b>'+(opt.modelName||"نموذج الوزارة")+':</b> '+esc(q.a)+(q.n?'<p class="note">تنبيه: '+esc(q.n)+'</p>':'')+'</div><div class="grade" hidden></div></div>'})});
+ host.querySelector("[data-q]").innerHTML=h;
+ all.forEach(function(x,i){var el=$("eq"+i);el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(graded)return;x.sel=+b.dataset.i;el.querySelectorAll(".opt").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false")})}});
+  var g=el.querySelector(".grade"),m=x.q.m,vals=[];for(var v=0;v<=m+1e-9;v+=.5)vals.push(v);g.innerHTML='<span class="flabel">درجتك:</span>';vals.forEach(function(v){var b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-pressed","false");b.onclick=function(){g.querySelectorAll("button").forEach(function(o){o.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");x.got=v;report()};g.appendChild(b)})});
+ function tick(){if(graded)return;left--;var a=Math.floor(left/3600),b=Math.floor(left%3600/60),c=left%60,t=host.querySelector("[data-tm]");if(!t){clearInterval(timerId);return}t.textContent=a+":"+(b<10?"0":"")+b+":"+(c<10?"0":"")+c;if(left<=0)grade()}
+ timerId=setInterval(tick,1000);
+ function grade(){if(graded)return;graded=true;clearInterval(timerId);all.forEach(function(x,i){var el=$("eq"+i),q=x.q;el.querySelector(".model").hidden=false;
+  if(q.t==="mc"){x.got=x.sel===q.c?q.m:0;el.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===q.c)o.classList.add("ok");else if(k===x.sel)o.classList.add("no")})}
+  else{el.querySelector(".grade").hidden=false;if(q.t==="tf"){el.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===q.c)o.classList.add("ok");else if(k===x.sel)o.classList.add("no")});if(x.sel!==q.c)x.got=0;else if(q.c===0)x.got=q.m;if(x.got!=null){var bs=el.querySelectorAll(".grade button");bs.forEach(function(b){if(+b.textContent===x.got)b.setAttribute("aria-pressed","true")})}}}});report();host.querySelector("[data-rep]").scrollIntoView({behavior:"smooth"})}
+ host.querySelector("[data-gr]").onclick=grade;
+ function report(){if(!graded)return;var by={},mk=0,tot=0,les={};ex.sections.forEach(function(s){by[s.s]={m:s.m,g:0}});all.forEach(function(x){if(x.got!=null){mk++;by[x.s].g+=x.got;tot+=x.got;if(x.q.l){les[x.q.l]=les[x.q.l]||{m:0,g:0};les[x.q.l].m+=x.q.m;les[x.q.l].g+=x.got}}});
+  var weak=Object.keys(les).filter(function(k){return les[k].g/les[k].m<.6}).sort(function(a,b){return (les[b].m-les[b].g)-(les[a].m-les[a].g)}).slice(0,6);
+  host.querySelector("[data-rep]").innerHTML='<div class="box" style="border:2px solid var(--accent)"><span class="label">النتيجة (بعد أن تعطي نفسك درجات الأسئلة المقالية)</span><span class="big">'+tot+' / '+ex.total+'</span><p>صُحّح '+mk+' من '+all.length+' بندًا.</p><div class="t2"><table>'+ex.sections.map(function(s){return '<tr><td>السؤال '+SEC[s.s]+'</td><td class="c">'+by[s.s].g+' / '+s.m+'</td></tr>'}).join("")+'</table></div>'+(weak.length?'<p><b>دروس تحتاج مراجعة:</b></p><div class="row">'+weak.map(function(k){return '<a class="back" href="isl2-lessons.html#l'+k+'">'+esc(lname(+k))+'</a>'}).join("")+'</div>':'')+'</div>';
+  if(mk===all.length){I2.done(opt.key,40,"أنهيت اختبارًا كاملًا 📝");var hs=I2.get("hist",[]);if(!paper._saved){paper._saved=1;hs.unshift({t:ex.title,g:tot,m:ex.total,at:Date.now()});I2.set("hist",hs.slice(0,20))}}}
+ paper._saved=0;window.scrollTo(0,0)}
+
+/* ===== التجريبي ===== */
+var POOL=[];E.forEach(function(e){e.q.forEach(function(q){if(!q.x&&!q.n)POOL.push(Object.assign({y:e.y+" "+(e.r===1?"د1":"د2")},q))})});
+// توزيع الوحدات في الأسئلة المقالية كما جاء في اختباري 2024/25 و2025/26
+var UG={a:[1,2,3,4],b:[5,6,7,8],c:[9,10],d:[11,12,13,14],e:[15,16],z:[17,18,19,20,21],h:[22,23,24,25,26],m:[27,28,29,30,31]};
+function inU(q,u){return UG[u].indexOf(q.l)>=0}
+function takeM(pool,target,used){ // يجمع بنودًا مقالية بمجموع target
+ var sh=I2.shuffle(pool.filter(function(q){return !used[q.q]})),best=null;for(var t=0;t<60&&!best;t++){var s=I2.shuffle(sh),sum=0,r=[],ls={};for(var i=0;i<s.length&&sum<target;i++){if(sum+s[i].m<=target&&!(ls[s[i].l]>=2)&&s[i].m%1===0){r.push(s[i]);sum+=s[i].m;ls[s[i].l]=(ls[s[i].l]||0)+1}}if(sum===target)best=r}
+ (best||[]).forEach(function(q){used[q.q]=1});return best||[]}
+function mock(){var used={},sections=[];
+ function objs(t,m,plan){var r=[];plan.forEach(function(u){var c=I2.shuffle(POOL.filter(function(q){return q.t===t&&q.m===m&&!used[q.q]&&inU(q,u)&&!r.some(function(x){return x.l===q.l})}))[0];if(c){used[c.q]=1;r.push(c)}});return r}
+ var al=["أ","ب","ج","د","هـ","و"];
+ var s1=[].concat(objs("mc",1,["a","b","c","z","h","m"]).map(function(q,i){return num(q,"1"+al[i])}),objs("f",2,["b","d","e","z","h","m"]).map(function(q,i){return num(q,"2"+al[i])}),objs("tf",2,["a","d","z","h","m"]).map(function(q,i){return num(q,"3"+al[i])}));
+ function num(q,no){return Object.assign({},q,{no:no})}
+ sections.push({s:1,m:28,items:s1});
+ var es=POOL.filter(function(q){return q.t==="es"}),n=4;
+ function build(s,parts){var it=[];parts.forEach(function(p){it=it.concat(takeM(es.filter(function(q){return inU(q,p[0])}),p[1],used))});it.forEach(function(q){q=q});return {s:s,m:parts.reduce(function(a,p){return a+p[1]},0),items:it.map(function(q){return num(q,n++)})}}
+ sections.push(build(2,[["a",3],["b",6],["e",3]]));sections.push(build(3,[["d",4],["c",3],["b",2],["a",1]]));sections.push(build(4,[["z",4],["h",2],["m",4]]));sections.push(build(5,[["m",5],["z",2],["h",3]]));
+ return {title:"اختبار تجريبي",sub:"العلوم الإسلامية (2) · الفصل الأول · أسئلته من اختبارات الوزارة السابقة",sections:sections,total:70}}
+function validMock(){for(var i=0;i<40;i++){var m=mock(),ok=m.sections.every(function(s){return s.items.reduce(function(a,q){return a+q.m},0)===s.m});if(ok)return m}return m}
+function mockHome(){clearInterval(timerId);var hs=I2.get("hist",[]);$("mockHost").innerHTML='<div class="box"><h2>اختبار تجريبي من 70 درجة</h2><p>خمسة أسئلة بتوزيع الوزارة: 28 + 12 + 10 + 10 + 10، نصفها عقيدة ونصفها فقه، وفيها درجات الميراث كما جاءت في آخر اختبارين. كل سؤال جاء فعلًا في اختبار سابق، والأسئلة تتغير كل مرة.</p><div class="row"><button type="button" class="btn" id="mk">ابدأ اختبارًا جديدًا</button></div></div>'+(hs.length?'<div class="box"><h3>نتائجك السابقة</h3><div class="t2"><table>'+hs.slice(0,8).map(function(x){return '<tr><td>'+esc(x.t)+'</td><td class="c"><b>'+x.g+'</b> / '+x.m+'</td><td class="kbd">'+new Date(x.at).toLocaleDateString("ar-OM")+'</td></tr>'}).join("")+'</table></div></div>':'');$("mk").onclick=function(){paper($("mockHost"),validMock(),{back:mockHome,key:"mock",modelName:"نموذج الوزارة",note:"اختبار تجريبي أسئلته من اختبارات الوزارة السابقة، للتدريب من موقع طريق المئة."})}}
+window.__mock=validMock;
+/* ===== النهائية ===== */
+function finHome(){clearInterval(timerId);$("finHost").innerHTML='<div class="box"><h2>الاختبارات النهائية المجمعة</h2><p>'+E.filter(function(e){return !e.part}).length+' اختبارًا كاملًا من 70 درجة، وكل اختبار مع نموذج إجابته الرسمي. حلّه هنا بمؤقت، أو اطبعه.</p></div><div class="exg">'+E.map(function(e,i){return '<button type="button" data-i="'+i+'"><b>'+e.y+'</b><span>'+RD[e.r]+'</span><small>'+(e.part?"ما يخص الفصل الأول فقط · ":"70 درجة · ")+e.q.length+' بندًا</small></button>'}).join("")+'</div>';
+ $("finHost").querySelector(".exg").onclick=function(ev){var b=ev.target.closest("button");if(b)openF(+b.dataset.i)}}
+function openF(i){var e=E[i],ss=[];e.q.forEach(function(q){var s=ss.filter(function(x){return x.s===q.s})[0];if(!s){s={s:q.s,m:0,items:[]};ss.push(s)}s.m+=q.m;s.items.push(Object.assign({no:q.k},q))});
+ paper($("finHost"),{title:"اختبار "+e.y+" · "+RD[e.r],sub:"العلوم الإسلامية (2) · الفصل الدراسي الأول"+(e.part?" · بنود الفصل الأول فقط":""),sections:ss,total:ss.reduce(function(a,s){return a+s.m},0)},{back:finHome,key:"final:"+e.id,modelName:"نموذج الوزارة",note:"أسئلة اختبار "+e.y+" ("+RD[e.r]+") أُعيد تنسيقها للتدريب في موقع طريق المئة؛ ليست الورقة الرسمية."})}
+/* ===== شكل الاختبار ===== */
+function shape(){var full=E.filter(function(e){return !e.part}),un={};U.forEach(function(u){un[u.k]=[]});full.forEach(function(e){var t={};e.q.forEach(function(q){var u=L[q.l-1].u;t[u]=(t[u]||0)+q.m});U.forEach(function(u){un[u.k].push(t[u.k]||0)})});
+ var rows=U.map(function(u){var a=un[u.k],avg=a.reduce(function(x,y){return x+y},0)/a.length;return {t:u.t,avg:avg,l1:a[0],l2:a[2],min:Math.min.apply(0,a),max:Math.max.apply(0,a)}});
+ $("shapeHost").innerHTML='<div class="box"><h2>الاختبار في دقيقة</h2><p>ثلاث ساعات، خمسة أسئلة، <b>70 درجة</b>:</p><div class="grid2"><div class="mini"><b>السؤال الأول · 28</b>موضوعي: 6 اختيار (درجة) + 6 أكمل (درجتان) + 5 صح/خطأ مع التصويب (درجتان).</div><div class="mini"><b>السؤال الثاني · 12</b>مقالي، أغلبه من العقيدة.</div><div class="mini"><b>السؤال الثالث · 10</b>مقالي، أغلبه من العقيدة والأخلاق.</div><div class="mini"><b>السؤال الرابع · 10</b>مقالي، أغلبه من الفقه.</div><div class="mini"><b>السؤال الخامس · 10</b>مقالي، أغلبه من الفقه والميراث.</div></div></div><div class="box"><h2>درجات الوحدات</h2><p class="kbd">محسوبة بندًا بندًا من '+full.length+' اختبارًا كاملًا.</p><div class="t2"><table><thead><tr><th>الوحدة</th><th class="c">المتوسط</th><th class="c">الأقل–الأعلى</th><th class="c">2025/26 د1</th><th class="c">2024/25 د1</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r.t)+'</td><td class="c"><b>'+r.avg.toFixed(1)+'</b></td><td class="c">'+r.min+'–'+r.max+'</td><td class="c">'+r.l1+'</td><td class="c">'+r.l2+'</td></tr>'}).join("")+'</tbody></table></div></div><div class="box"><h2>بنود تتكرر كل سنة</h2><ul><li>أول بند في كل سؤال مقالي: <b>تعريف أو دليل أو تعداد بدرجة واحدة</b>.</li><li>الميراث: نصيب مع التعليل (2) · تصحيح انكسار (2) · الحاجب والمحجوب (3–4) · أصل المسألة ونوع العصبة (2).</li><li>مواقف الحج والزكاة: «أرشد إلى التصرف الصحيح» أو «ما توجيهك».</li><li>العقيدة: «كيف تتمثل في حياتك»، و«استنتج من النصوص»، و«صنّف».</li></ul></div>'}
+var opened={};var initial=(location.hash||"").slice(1).split("/");
+if(initial[0]==="bank"&&+initial[1])$("les").value=String(+initial[1]);
+I2.tabs($("tabs"),function(k){if(opened[k])return;opened[k]=1;if(k==="bank")go();if(k==="mock")mockHome();if(k==="finals")finHome();if(k==="shape")shape()});
+})();
+</script>
+<script src="dlx.js"></script>
+<script src="tm.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* العلوم الإسلامية (2) — لون مأخوذ من كتاب المادة (عنابي هادئ ورملي). يُحمَّل بعد site.css و isl.css */
+:root{
+  --hue:#7d4336;
+  --accent:#7d4336; --accent-soft:#f7eeea; --accent-ink:#ffffff;
+  --bg:#f8f5f1; --line:#e8dfd7;
+  --gold:#8a6a2f; --gold-soft:#f6f0e3;
+  --amber-grad:#7d4336; --amber-ink:#ffffff; --c-brand:#7d4336;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --hue:#dfa393; --accent:#dfa393; --accent-soft:#33211c; --accent-ink:#1c0f0b;
+  --bg:#171312; --line:#3a2f2b; --gold:#d9b878; --gold-soft:#2b2617; --amber-grad:#dfa393; --amber-ink:#1c0f0b; --c-brand:#dfa393}}
+:root[data-theme="dark"]{
+  --hue:#dfa393; --accent:#dfa393; --accent-soft:#33211c; --accent-ink:#1c0f0b;
+  --bg:#171312; --line:#3a2f2b; --gold:#d9b878; --gold-soft:#2b2617; --amber-grad:#dfa393; --amber-ink:#1c0f0b; --c-brand:#dfa393}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:5;background:var(--bg);padding-top:8px}
+.tabs button{flex:0 0 auto;font:inherit;font-weight:600;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:42px}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pane{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.box h2,.box h3{font-size:1.15rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.sb{justify-content:space-between}
+.prob{font-family:var(--display);font-size:1.15rem;word-spacing:.15em;line-height:1.7}
+.fb{border-radius:10px;padding:8px 12px;font-size:.95rem}
+.fb.ok{background:var(--good-soft);color:var(--good)}.fb.no{background:var(--bad-soft);color:var(--bad)}.fb.info{background:var(--accent-soft)}
+.num-in{font:inherit;width:92px;text-align:center;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:42px}
+.num-in.ok,.sel.ok{border-color:var(--good);background:var(--good-soft)}.num-in.no,.sel.no{border-color:var(--bad);background:var(--bad-soft)}
+.sel{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:42px;max-width:100%}
+.stat{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.stat b{color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.mini b{display:block;color:var(--accent)}
+.t2{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.t2 table{border-collapse:collapse;width:100%;font-size:.93rem}
+.t2 th,.t2 td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.t2 th{background:var(--accent-soft)}
+.t2 tr:last-child td{border-bottom:0}
+.t2 td.c,.t2 th.c{text-align:center;font-variant-numeric:tabular-nums}
+.kbd{font-size:.8rem;color:var(--muted)}
+u.q{text-decoration-thickness:2px;text-underline-offset:4px;font-weight:700}
+.progress{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.optc{grid-template-columns:1fr}
+@media print{.topbar,.tabs,.tm-fab,.dlx,.motto,[data-motto],.no-print,footer.site{display:none!important}}

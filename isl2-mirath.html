@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر الميراث · العلوم الإسلامية (2)</title>
+<meta name="description" content="مختبر الميراث للصف الثاني عشر: شجرة عائلة تفاعلية، الحجب والأنصبة وأصل المسألة والتصحيح خطوة خطوة، وتدريب على قوالب الوزارة. العلوم الإسلامية (2) · معاهد العلوم الإسلامية">
+<meta property="og:title" content="مختبر الميراث · العلوم الإسلامية (2)">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="isl.css">
+<link rel="stylesheet" href="isl2.css">
+<style>
+.tree{display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.gen{display:flex;flex-direction:column;gap:6px}
+.gen>.lbl{font-size:.78rem;font-weight:700;color:var(--muted)}
+.gen .ps{display:flex;flex-wrap:wrap;gap:8px}
+.gen.mid{border-block:2px dashed var(--line);padding-block:10px}
+.dead{background:var(--ink);color:var(--paper);border-radius:12px;padding:8px 18px;font-family:var(--display);align-self:center}
+.per{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:4px 6px;position:relative;min-height:46px}
+.per button{font:inherit;border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:36px;padding:2px 8px;border-radius:8px}
+.per .nm{font-weight:600}
+.per .pm{width:34px;font-weight:700;background:var(--bg)}
+.per.on{border-color:var(--accent);background:var(--accent-soft)}
+.per .ct{font-weight:700;color:var(--accent);min-width:1.2em;text-align:center}
+.per.bl{border-style:dashed;opacity:.75}
+.per.bl .nm{text-decoration:line-through}
+.per.in{border-color:var(--good);background:var(--good-soft)}
+.per .bd{font-size:.72rem;font-weight:700;color:var(--muted)}
+.per.in .bd{color:var(--good)}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.step>h3{display:flex;gap:8px;align-items:center;font-size:1.08rem}
+.step>h3 i{font-style:normal;background:var(--accent);color:var(--accent-ink);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--body);font-size:.9rem;flex:0 0 auto}
+.hr{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:4px 10px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.hr:last-of-type{border:0}
+.hr .w{grid-column:1/-1;font-size:.9rem;color:var(--muted)}
+.x{color:var(--bad);font-weight:700}.g{color:var(--good);font-weight:700}
+.lad{display:flex;gap:6px;flex-wrap:wrap}
+.lad button{font:inherit;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.lad button.cur{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.lad button.dn::after{content:"✓";color:var(--good);font-size:.8rem;margin-inline-start:2px}
+</style>
+</head>
+<body data-tool="isl2-mirath">
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">طريق المئة</a>
+  <nav aria-label="أقسام الموقع"><a href="isl2-mirath.html" aria-current="page">مختبر الميراث</a></nav>
+</div></header>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">العلوم الإسلامية (2) · أفهم الدروس · الدروس 27–31</p>
+  <h1>مختبر الميراث</h1>
+  <div class="brief"><b class="t">باختصار</b><p>كل مسألة ميراث تُحل بأربع خطوات ثابتة: <b>من يُحجب؟ ← كم نصيب كل وارث ولماذا؟ ← أصل المسألة ← التصحيح إن وُجد انكسار</b>. الميراث 16–17 درجة من 70 في آخر اختبارين، وأسئلته تأتي بقوالب ثابتة.</p></div>
+</header>
+<main>
+<div class="tabs" id="tabs"><button data-t="lab">المختبر</button><button data-t="learn">تعلّم بالتدرّج</button><button data-t="exam">قوالب الوزارة</button><button data-t="rules">القواعد</button></div>
+
+<section class="pane" data-pane="lab">
+  <div class="box">
+    <div class="row sb"><h2>من ترك الميت؟</h2><span class="row"><button type="button" class="btn ghost" id="rand">مسألة من الاختبارات</button><button type="button" class="btn ghost" id="clr">امسح</button></span></div>
+    <p class="kbd">اضغط اسم القريب لإضافته، و + / − لتغيير العدد.</p>
+    <div class="tree" id="tree"></div>
+    <p class="prob" id="probT"></p>
+    <div class="row"><button type="button" class="btn" id="goExplain">اشرح لي الحل خطوة خطوة</button><button type="button" class="btn ghost" id="goSelf">سأحلها بنفسي</button></div>
+  </div>
+  <div id="labOut" class="pane"></div>
+</section>
+
+<section class="pane" data-pane="learn" hidden>
+  <div class="box"><h2>تعلّم بالتدرّج</h2><p>تبدأ بمسألة محلولة كاملة، ثم تُحذف الخطوات واحدة واحدة حتى تحل وحدك. كل المسائل من أمثلة الكتاب أو اختبارات الوزارة.</p><div class="lad" id="lad"></div></div>
+  <div id="learnOut" class="pane"></div>
+</section>
+
+<section class="pane" data-pane="exam" hidden>
+  <div class="box"><h2>قوالب الوزارة</h2><p>هذه هي صيغ أسئلة الميراث التي تتكرر كل سنة. اختر القالب وتدرّب حتى تصير تلقائية.</p>
+    <div class="chips" id="tpls"></div><div class="stat" id="tst"></div></div>
+  <div id="exOut" class="pane"></div>
+</section>
+
+<section class="pane" data-pane="rules" hidden>
+  <div data-dl="قواعد الميراث" data-dl-src="#rulesBody"></div>
+  <div id="rulesBody" class="pane"></div>
+</section>
+</main>
+<footer class="site">القواعد من كتاب العلوم الإسلامية (2)، دروس الميراث (27–31)، وجدول الورثة في ملف المعلم. المسائل المعلّمة بسنة من اختبارات الوزارة. العول والردّ ليسا في مقرر هذا الفصل، فإن ركّبت مسألة تؤدي إليهما نبّهك المختبر.</footer>
+</div>
+<script src="isl2.js"></script>
+<script src="isl2-mirath-engine.js"></script>
+<script>
+(function(){
+var M=window.MIR,$=I2.$,esc=I2.esc,H=M.H,NM=M.name;
+// المسائل (كلها من الكتاب أو الوزارة)
+var P=[
+ {i:{h:1,mo:1,fn:1},s:"الكتاب، درس التأصيل"},{i:{w:1,da:2,fb:1},s:"الكتاب، درس التأصيل"},{i:{w:1,mo:1,da:1,fb:1},s:"الكتاب · 2014/2015"},{i:{w:1,ms:1,pb:1},s:"الكتاب · 2024/2025 د2"},
+ {i:{da:1,sd:1,f:1},s:"الكتاب، درس التأصيل"},{i:{w:2,s:1},s:"الكتاب، درس التصحيح"},{i:{da:4,fu:1},s:"الكتاب · 2014/2015 · 2016/2017"},{i:{h:1,sd:3,fu:1},s:"الكتاب، درس التصحيح"},
+ {i:{w:4,fu:4},s:"الكتاب · 2014/2015"},{i:{mb:2,fb:8},s:"الكتاب، درس التصحيح"},{i:{w:4,fs:1,ps:12,fu:10},s:"الكتاب، نشاط درس التصحيح"},
+ {i:{w:1,da:2,f:1,fs:1},s:"2025/2026 د1"},{i:{da:1,s:1,w:1},s:"2025/2026 د1"},{i:{sd:1,fs:1,h:1},s:"2025/2026 د1"},{i:{mo:1,fb:1,da:3},s:"2025/2026 د2"},{i:{da:1,mo:1,f:1,sd:1,fb:1,ms:1},s:"2025/2026 د2"},
+ {i:{da:1,w:3,fb:1},s:"2024/2025 د1 · 2022/2023 د2"},{i:{mo:1,da:2,fs:1},s:"2024/2025 د1 · 2022/2023 د2"},{i:{h:1,da:3,fb:1},s:"2024/2025 د2"},{i:{fb:1,da:3,sd:3,w:1},s:"2022/2023 د1"},{i:{fu:1,mo:1,mb:1,fs:1},s:"2022/2023"},
+ {i:{w:1,gm:1,fb:1,pb:1},s:"2022/2023 د1"},{i:{fb:1,da:1,sd:3,h:1},s:"2021/2022 د1"},{i:{w:1,mo:1,ms:2,fb:1},s:"2021/2022 د1"},{i:{w:1,mo:1,mb:1,fb:1,pb:1},s:"2021/2022 د1"},{i:{da:2,w:4,f:1},s:"2021/2022 د2"},{i:{h:1,mo:1,gf:1,mb:2},s:"2021/2022 د2 · الكتاب"},
+ {i:{da:1,s:1,h:1},s:"2021/2022 د2"},{i:{da:8,mo:1,fu:1},s:"2020/2021 · 2015/2016"},{i:{pb:4,da:1,w:1},s:"2019/2020 د1"},{i:{ss:1,w:3},s:"2019/2020 د2"},{i:{h:1,mo:1,gf:1,fu:1},s:"2016/2017"},{i:{da:6,fu:1},s:"2016/2017"},{i:{h:1,s:1,sd:1},s:"2015/2016 د1"},
+ {i:{h:1,mb:1,mo:1},s:"2015/2016 د2"},{i:{w:1,mo:1,mb:2,fb:1},s:"2015/2016 د2"},{i:{w:2,da:3,fu:1},s:"2022/2023 د2"},{i:{w:1,f:1,mo:1},s:"الكتاب، تقويم التأصيل"},{i:{f:1,s:2,da:1},s:"الكتاب، درس التصحيح"}
+];
+P=P.filter(function(p){var r=M.solve(p.i);return !r.flag});
+function title(i){return "ترك: "+M.ORD.filter(function(k){return i[k]}).map(function(k){return NM(k,i[k])}).join("، ")}
+function list(i){return M.ORD.filter(function(k){return i[k]}).map(function(k){return NM(k,i[k])}).join("، ")}
+function share(r){return r.blocked?"محجوب":r.fard?M.fname(r.fard)+(r.rem?" (الباقي)":"")+(r.asab?" + الباقي":""):"الباقي تعصيبًا"}
+
+/* ===== شجرة العائلة ===== */
+var GEN=[["الأصول",["gf","gm","f","mo"]],["mid",["h","w"]],["الفروع",["s","da","ss","sd","sss","ssd"]],["الإخوة والأخوات",["fb","fs","pb","ps","mb","ms"]],["أبناء الإخوة والأعمام وأبناؤهم",["fn","pn","fu","pu","fc","pc"]]];
+var cur={},res=null;
+function drawTree(){var h="";GEN.forEach(function(g){h+='<div class="gen'+(g[0]==="mid"?" mid":"")+'"><span class="lbl">'+(g[0]==="mid"?"الزوجان":g[0])+'</span><div class="ps">'+(g[0]==="mid"?'<span class="dead">الميت</span>':'')+g[1].map(function(k){var n=cur[k]||0,r=res&&res.R[k],cl="per"+(n?" on":"")+(r?(r.blocked?" bl":" in"):"");
+ return '<span class="'+cl+'" data-k="'+k+'"><button type="button" class="nm" aria-pressed="'+(n?"true":"false")+'">'+H[k].t+'</button>'+(n?(H[k].max>1?'<button type="button" class="pm" data-d="-1" aria-label="أنقص">−</button><span class="ct">'+n+'</span><button type="button" class="pm" data-d="1" aria-label="زد">+</button>':'<button type="button" class="pm" data-d="-1" aria-label="احذف">×</button>'):'')+(r?'<span class="bd">'+(r.blocked?"حجبه "+H[r.blocked].t:esc(share(r)))+'</span>':'')+'</span>'}).join("")+'</div></div>'});
+ $("tree").innerHTML=h;var any=M.ORD.some(function(k){return cur[k]});$("probT").textContent=any?title(cur):"";$("goExplain").disabled=$("goSelf").disabled=!any}
+$("tree").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.closest(".per").dataset.k,d=b.dataset.d?+b.dataset.d:(cur[k]?0:1);
+ cur[k]=Math.max(0,Math.min(H[k].max,(cur[k]||0)+d));if(!cur[k])delete cur[k];if(k==="h"&&cur.h)delete cur.w;if(k==="w"&&cur.w)delete cur.h;res=null;$("labOut").innerHTML="";drawTree()});
+$("clr").onclick=function(){cur={};res=null;$("labOut").innerHTML="";drawTree()};
+$("rand").onclick=function(){var p=I2.pick(P);cur=Object.assign({},p.i);res=null;$("labOut").innerHTML='<p class="srcnote">المصدر: '+esc(p.s)+'</p>';drawTree()};
+
+/* ===== شرح الخطوات ===== */
+function flagBox(r){if(r.flag==="awl")return '<div class="fb info">مجموع الفروض هنا أكبر من أصل المسألة ('+r.base+')، وهذا يسمى <b>العول</b>، وهو من مقرر الفصل الثاني. أنصبة الورثة صحيحة كما ظهرت، أما التقسيم فلا يُطلب منك في هذا الفصل.</div>';if(r.flag==="radd")return '<div class="fb info">بقي من المال شيء بعد الفروض ولا يوجد عاصب، وهذا يسمى <b>الردّ</b>، وهو خارج مقرر هذا الفصل. أضف عاصبًا (مثل أخ شقيق أو عم) لتكتمل المسألة.</div>';return ""}
+function stepsHtml(r){
+ var all=M.ORD.filter(function(k){return r.R[k]}),bl=all.filter(function(k){return r.R[k].blocked});
+ var s=[];
+ s.push({t:"من يُحجب؟",h:bl.length?bl.map(function(k){var x=r.R[k];return '<div class="hr"><b>'+esc(x.name)+'</b><span class="x">محجوب بـ'+esc(H[x.blocked].t)+'</span><span class="w">'+esc(x.why)+'</span></div>'}).join(""):'<p>لا أحد محجوب حجب حرمان في هذه المسألة.</p>'});
+ s.push({t:"نصيب كل وارث وسببه",h:r.live.map(function(k){var x=r.R[k];return '<div class="hr"><b>'+esc(x.name)+'</b><span class="g">'+esc(share(x))+(x.fard?' <span class="kbd" dir="ltr">'+M.fs(x.fard)+'</span>':' <span class="kbd">('+r.AT[x.asab]+')</span>')+'</span><span class="w">'+esc(x.why)+'</span></div>'}).join("")+(r.atype?'<p class="kbd">نوع العصبة في المسألة: <b>'+r.atype+'</b></p>':'')});
+ s.push({t:"أصل المسألة",h:'<p>'+esc(r.baseWhy)+'.</p><p class="prob">أصل المسألة = '+r.base+'</p>'+(r.flag?flagBox(r):'')});
+ if(!r.flag){
+  var tb='<div class="t2"><table><thead><tr><th>النصيب</th><th>الوارث</th><th class="c">'+r.base+'</th>'+(r.mult>1?'<th class="c">'+r.final+'</th>':'')+'<th class="c">للواحد</th></tr></thead><tbody>'+r.groups.map(function(g){return g.ks.map(function(k,ix){var x=r.R[k];return '<tr><td>'+(x.fard?'<span dir="ltr">'+M.fs(x.fard)+'</span>'+(x.asab?" + ع":""):"ع")+'</td><td>'+esc(x.name)+'</td>'+(ix===0?'<td class="c" rowspan="'+g.ks.length+'">'+g.sh+'</td>'+(r.mult>1?'':''):'')+(r.mult>1?'<td class="c">'+x.fsh+'</td>':'')+'<td class="c">'+x.one+'</td></tr>'}).join("")}).join("")+M.ORD.filter(function(k){return r.R[k]&&r.R[k].blocked}).map(function(k){return '<tr><td>محجوب</td><td>'+esc(r.R[k].name)+'</td><td class="c">—</td>'+(r.mult>1?'<td class="c">—</td>':'')+'<td class="c">—</td></tr>'}).join("")+'</tbody></table></div>';
+  var tx;if(r.mult===1)tx='<p>كل صنف تنقسم سهامه على عدد رؤوسه بلا كسر، فلا تحتاج المسألة إلى تصحيح.</p>';
+  else{tx=r.broken.map(function(g){return '<p>سهام <b>'+esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+'</b> ('+g.sh+') لا تنقسم على رؤوسهم ('+g.heads+'): بينهما <b>'+(g.rel==="تداخل"?"توافق (تداخل)":g.rel)+'</b>، فنأخذ '+(g.rel==="تباين"?'عدد الرؤوس كاملًا':'وفق الرؤوس')+' = <b>'+g.need+'</b>.</p>'}).join("")+(r.headRel&&r.headRel.length?r.headRel.map(function(x){return '<p>ثم ننظر بين المحفوظين '+x[0]+' و'+x[1]+': <b>'+x[2]+'</b> ← '+x[3]+'.</p>'}).join(""):'')+'<p class="prob">التصحيح: '+r.base+' × '+r.mult+' = '+r.final+'</p>'}
+  s.push({t:r.mult>1?"التصحيح وتوزيع السهام":"السهام",h:tx+tb});
+ }
+ return s}
+function explain(host,inp){var r=M.solve(inp),st=stepsHtml(r),n=0;host.innerHTML='<div id="stw" class="pane"></div><div class="row"><button type="button" class="btn" data-nx>الخطوة التالية</button></div>';var w=host.querySelector("#stw"),bt=host.querySelector("[data-nx]");
+ function add(){var d=document.createElement("div");d.className="step";d.innerHTML='<h3><i>'+(n+1)+'</i>'+st[n].t+'</h3>'+st[n].h;w.appendChild(d);n++;if(n>=st.length)bt.remove();else if(n>1)d.scrollIntoView({behavior:"smooth",block:"nearest"})}
+ bt.onclick=add;add();return r}
+/* ===== الحل الذاتي: given=عدد الخطوات المعطاة ===== */
+var OPTS=["النصف","الربع","الثمن","الثلثان","الثلث","السدس","السدس + الباقي","ثلث الباقي","الباقي تعصيبًا","محجوب"];
+function ansOf(x){return x.blocked?"محجوب":x.rem?"ثلث الباقي":x.fard?(x.asab?"السدس + الباقي":M.fname(x.fard)):"الباقي تعصيبًا"}
+function selfSolve(host,inp,given,onDone,src){var r=M.solve(inp),st=stepsHtml(r),err=0;
+ host.innerHTML='<div class="box"><p class="prob">'+esc(title(inp))+'</p>'+(src?'<span class="sw y" style="align-self:flex-start">'+esc(src)+'</span>':'')+'</div><div class="pane" data-w></div>';var w=host.querySelector("[data-w]");
+ function card(no,t,h){var d=document.createElement("div");d.className="step";d.innerHTML='<h3><i>'+no+'</i>'+t+'</h3>'+h;w.appendChild(d);return d}
+ var all=M.ORD.filter(function(k){return r.R[k]});
+ function finish(){var d=document.createElement("div");d.className="fb "+(err?"info":"ok");d.textContent=err?"أكملت المسألة. راجع ما أخطأت فيه ثم أعد المحاولة بمسألة أخرى.":"أحسنت! حللتها كاملة بلا خطأ.";w.appendChild(d);I2.done("mir:"+JSON.stringify(inp),err?4:8,err?"":"حللت مسألة ميراث كاملة");if(onDone)onDone(err)}
+ function s1(){ // الحجب والأنصبة
+  if(given>=2){card(1,st[0].t,st[0].h);card(2,st[1].t,st[1].h);return s2()}
+  if(given>=1)card(1,st[0].t,st[0].h);
+  var ks=given>=1?r.live:all;
+  var d=card(given>=1?2:1,given>=1?"نصيب كل وارث":"حدد: من يُحجب؟ وكم نصيب الباقين؟",ks.map(function(k){return '<div class="hr"><b>'+esc(r.R[k].name)+'</b><select class="sel" data-k="'+k+'"><option value="">اختر</option>'+OPTS.map(function(o){return '<option>'+o+'</option>'}).join("")+'</select><span class="w" hidden></span></div>'}).join("")+'<div class="row"><button type="button" class="btn">تحقّق</button></div>');
+  d.querySelector(".btn").onclick=function(){var miss=0,wrong=0;d.querySelectorAll("select").forEach(function(s){if(!s.value)miss++});if(miss){I2.bad(d);return}
+   d.querySelectorAll("select").forEach(function(s){var x=r.R[s.dataset.k],a=ansOf(x),ok=s.value===a;s.disabled=true;s.classList.add(ok?"ok":"no");var ww=s.parentNode.querySelector(".w");ww.hidden=false;ww.innerHTML=(ok?'<span class="g">✓</span> ':'<span class="x">✗ الصواب: '+esc(a)+'</span> — ')+(x.blocked?'محجوب بـ'+esc(H[x.blocked].t)+': ':'')+esc(x.why);if(!ok)wrong++});
+   err+=wrong;if(wrong)I2.bad(d);else I2.good(null,3,d);this.remove();s2()}}
+ function s2(){if(given>=3){card(3,st[2].t,st[2].h);return s3()}
+  var d=card(3,"أصل المسألة",'<p class="kbd">مقامات الفروض: '+(r.dens.length?r.dens.join("، "):"لا يوجد صاحب فرض (عدد الرؤوس)")+'</p><div class="row"><label>أصل المسألة = <input class="num-in" inputmode="numeric"></label><button type="button" class="btn">تحقّق</button></div><div data-f></div>');
+  d.querySelector(".btn").onclick=function(){var i=d.querySelector("input"),ok=+i.value===r.base;if(!i.value)return;i.disabled=true;i.classList.add(ok?"ok":"no");d.querySelector("[data-f]").innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✓ ":"✗ أصل المسألة "+r.base+". ")+esc(r.baseWhy)+'</div>'+flagBox(r);if(!ok){err++;I2.bad(d)}else I2.good(null,2,d);this.remove();if(r.flag)return finish();s3()}}
+ function s3(){if(r.flag){return finish()}
+  var rows=r.groups.map(function(g,gi){return '<div class="hr"><b>'+esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+'</b><label>السهام من '+r.base+': <input class="num-in" data-a="'+g.sh+'" inputmode="numeric"></label></div>'}).join("");
+  var d=card(4,"سهام كل صنف من أصل المسألة",rows+'<div class="row"><button type="button" class="btn">تحقّق</button></div><div data-f></div>');
+  d.querySelector(".btn").onclick=function(){var w2=chk(d);if(w2<0)return;err+=w2;this.remove();s4()}}
+ function chk(d){var ins=[].slice.call(d.querySelectorAll("input")),wr=0;if(ins.some(function(i){return i.value===""})){I2.bad(d);return -1}ins.forEach(function(i){var ok=+i.value===+i.dataset.a;i.disabled=true;i.classList.add(ok?"ok":"no");if(!ok){wr++;i.insertAdjacentHTML("afterend",' <span class="x">'+i.dataset.a+'</span>')}});if(wr)I2.bad(d);else I2.good(null,2,d);return wr}
+ function s4(){var need=r.mult>1;var d=card(5,"هل تحتاج إلى تصحيح؟",'<div class="row"><button type="button" class="btn ghost" data-v="1">نعم، فيها انكسار</button><button type="button" class="btn ghost" data-v="0">لا، تنقسم بلا كسر</button></div><div data-f></div>');
+  d.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){var ok=(b.dataset.v==="1")===need;d.querySelectorAll("[data-v]").forEach(function(x){x.disabled=true});if(!ok){err++;I2.bad(d)}else I2.good(null,2,d);
+   if(!need){d.querySelector("[data-f]").innerHTML='<div class="fb '+(ok?"ok":"no")+'">كل صنف تنقسم سهامه على رؤوسه، فلا تصحيح.</div>';card("✓","الحل كاملًا",st[3].h);return finish()}
+   d.querySelector("[data-f]").innerHTML='<div class="fb '+(ok?"ok":"no")+'">الانكسار على: '+r.broken.map(function(g){return esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+' (سهامهم '+g.sh+' ورؤوسهم '+g.heads+')'}).join("، ")+'</div><div class="row" style="margin-top:8px"><label>تصحيح المسألة = <input class="num-in" data-a="'+r.final+'" inputmode="numeric"></label></div>'+r.live.map(function(k){return '<div class="hr"><b>'+esc(r.R[k].name)+'</b><label>السهام بعد التصحيح: <input class="num-in" data-a="'+r.R[k].fsh+'" inputmode="numeric"></label></div>'}).join("")+'<div class="row"><button type="button" class="btn" data-c>تحقّق</button></div>';
+   d.querySelector("[data-c]").onclick=function(){var w2=chk(d);if(w2<0)return;err+=w2;this.remove();card("✓","الحل كاملًا",st[3].h);finish()}}})}
+ s1()}
+$("goExplain").onclick=function(){res=explain($("labOut"),cur);drawTree();I2.snd("open")};
+$("goSelf").onclick=function(){res=null;drawTree();selfSolve($("labOut"),cur,0,function(){res=M.solve(cur);drawTree()})};
+
+/* ===== التعلّم المتدرّج ===== */
+var LAD=[[{h:1,mo:1,fn:1},9],[{w:1,mo:1,da:1,fb:1},9],[{da:4,fu:1},9],[{h:1,da:3,fb:1},3],[{w:1,da:2,fb:1},3],[{w:1,ms:1,pb:1},2],[{mo:1,fb:1,da:3},2],[{da:1,w:3,fb:1},2],[{w:1,da:2,f:1,fs:1},1],[{fu:1,mo:1,mb:1,fs:1},1],[{sd:1,fs:1,h:1},1],[{fb:1,da:3,sd:3,w:1},0],[{da:2,w:4,f:1},0],[{w:1,mo:1,mb:2,fb:1},0],[{w:4,fu:4},0]];
+var LT={9:"محلولة كاملة: اقرأها وافهم سبب كل خطوة",3:"أُعطيت الأنصبة والأصل، وعليك السهام والتصحيح",2:"أُعطيت الأنصبة، وعليك الباقي",1:"أُعطي الحجب فقط، وعليك الباقي",0:"حلّها وحدك من البداية"};
+var ld=I2.get("mir.lad",{}),li=0;
+function drawLad(){$("lad").innerHTML=LAD.map(function(x,i){return '<button type="button" class="'+(i===li?"cur ":"")+(ld[i]?"dn":"")+'" data-i="'+i+'">'+(i+1)+'</button>'}).join("")}
+function openLad(i){li=i;drawLad();var p=LAD[i],src=(P.filter(function(q){return JSON.stringify(q.i)===JSON.stringify(p[0])})[0]||{}).s||"من أمثلة الكتاب";var o=$("learnOut");o.innerHTML='<div class="fb info">المسألة '+(i+1)+' من '+LAD.length+': '+LT[p[1]]+'</div><div data-h class="pane"></div><div class="row"><button type="button" class="btn ghost" data-n hidden>المسألة التالية</button></div>';var nx=o.querySelector("[data-n]");
+ nx.onclick=function(){openLad((i+1)%LAD.length);window.scrollTo(0,$("learnOut").offsetTop-120)};
+ function dn(){ld[i]=1;I2.set("mir.lad",ld);drawLad();nx.hidden=false;if(Object.keys(ld).length>=LAD.length)I2.done("mir.ladder",40,"أتممت سلّم الميراث كاملًا 🏅")}
+ if(p[1]===9){o.querySelector("[data-h]").innerHTML='<div class="box"><p class="prob">'+esc(title(p[0]))+'</p><span class="sw y" style="align-self:flex-start">'+esc(src)+'</span></div><div data-e></div>';explain(o.querySelector("[data-e]"),p[0]);dn()}
+ else selfSolve(o.querySelector("[data-h]"),p[0],p[1],dn,src)}
+$("lad").addEventListener("click",function(e){var b=e.target.closest("button");if(b)openLad(+b.dataset.i)});
+
+/* ===== قوالب الوزارة ===== */
+var ST=I2.get("mir.tpl",{});
+var HJ=[ // [المثال, حاجب, محجوب, نوع, المصدر]
+ ["زوجة، ابن، أخ شقيق","ابن","أخ شقيق","حرمان","2025/2026 د1"],["زوجة، أب، أخ لأب","أب","أخ لأب","حرمان","2025/2026 د1"],["أم، بنتان، جد، عم","جد","عم","حرمان","2025/2026 د1"],["زوج، بنت، أخ شقيق، أخ لأم","بنت","أخ لأم","حرمان","2025/2026 د1"],
+ ["زوج، أب، أخت شقيقة","أب","أخت شقيقة","حرمان","2024/2025 د1"],["زوجة، أم، أخ شقيق، عم لأب","أخ شقيق","عم لأب","حرمان","2024/2025 · 2022/2023"],["زوجة، ابن الابن، بنت ابن الابن","ابن الابن","بنت ابن الابن","حرمان","2024/2025"],
+ ["زوج، أخ شقيق، أخت شقيقة","أخ شقيق","أخت شقيقة","نقصان","2022/2023 · 2024/2025 د2"],["زوجة، ابن، أخ لأب","ابن","زوجة","نقصان","2024/2025 د2"],
+ ["بنتان، أختان لأم، عم شقيق","بنتان","أختان لأم","حرمان","2021/2022 د1"],["زوجة، جد، أم، ابن أخ شقيق","جد","ابن أخ شقيق","حرمان","2021/2022 د1"],["بنتان، بنت ابن، زوجة، أخ لأب","بنتان","بنت ابن","حرمان","2021/2022 د1"],
+ ["زوج، أم، جدة لأب، أخ شقيق","أم","جدة لأب","حرمان","2021/2022 د2"],["بنت، ابن ابن، أخ شقيق","ابن ابن","أخ شقيق","حرمان","2021/2022 د2"],["بنت، أخ لأم، عم شقيق","بنت","أخ لأم","حرمان","2021/2022 د2"],
+ ["أب، أم، أخ شقيق","أب","أخ شقيق","حرمان","2020/2021 د1"],["بنتان، زوج، بنت ابن","بنتان","بنت ابن","حرمان","2020/2021 د1"],["ابن ابن، زوجة، أخ لأم","ابن ابن","أخ لأم","حرمان","2020/2021 د1"],
+ ["بنت، أخت شقيقة، أخت لأب","أخت شقيقة","أخت لأب","حرمان","2020/2021 د2"],["أم، أختان لأم، عم شقيق","أختان لأم","أم","نقصان","2020/2021 د2"],
+ ["أب، ابن، ابنتان، جد","أب","جد","حرمان","2019/2020 د1"],["بنت، أخوات شقيقات، أخت لأب","أخوات شقيقات","أخت لأب","حرمان","2019/2020 د1"],["ابنتان، أختان لأب، ابن أخ شقيق","أختان لأب","ابن أخ شقيق","حرمان","2019/2020 د1"]];
+var WHY={far:"لوجود الفرع الوارث",nofar:"لعدم وجود الفرع الوارث",sib:"لتعدد الإخوة",one:"للانفراد وعدم المعصب والحاجب",many:"للتعدد وعدم المعصب",tak:"تكملةً للثلثين",with:"لأنها عصبة مع الغير",self:"لأنه أقرب العصبة بالنفس",asl:"محجوب بالأصل الذكر",fr:"محجوب بالفرع الوارث"};
+function catOf(x,k){if(x.blocked)return ["asl","fr","far","nofar"];var w=x.why,c=[];if(/الفرع/.test(w))c.push("far","nofar");if(/انفراد/.test(w))c.push("one");if(/تعدد/.test(w)){c.push("many","sib")}if(/تكملة/.test(w))c.push("tak","one");if(/مع الغير/.test(w))c.push("with");if(/بالنفس|الباقي/.test(w))c.push("self");if(k==="mo")c.push("far","nofar","sib");if(k==="mb"||k==="ms")c.push("one","many","nofar");if(k==="s"||k==="ss")c.push("self");return c}
+var TP={
+ sh:{t:"النصيب مع التعليل",f:function(host,next){var p,r,ks;do{p=I2.pick(P);r=M.solve(p.i);ks=M.ORD.filter(function(k){return r.R[k]})}while(ks.length<3);var two=I2.shuffle(ks).slice(0,2),n=0,okAll=true;
+  host.innerHTML='<div class="box"><p>حدد نصيب كل من (<b>'+two.map(function(k){return esc(r.R[k].name)}).join("، و")+'</b>) مع التعليل:</p><p class="prob">'+esc(title(p.i))+'</p><span class="sw y" style="align-self:flex-start">'+esc(p.s)+'</span></div>';
+  two.forEach(function(k){var x=r.R[k],a=ansOf(x),b=document.createElement("div");b.className="box";var o=[a].concat(I2.shuffle(OPTS.filter(function(v){return v!==a})).slice(0,3));
+   b.appendChild(I2.mcq({q:"نصيب "+x.name+":",o:o,c:0},{on:function(ok){if(!ok)okAll=false;var good=x.blocked?"محجوب بـ"+H[x.blocked].t:x.why;var ex=catOf(x,k),pool=Object.keys(WHY).filter(function(c){return ex.indexOf(c)<0});if(pool.length<3)pool=pool.concat(["asl","fr","tak"].filter(function(c){return pool.indexOf(c)<0&&!x.blocked}));var oth=I2.shuffle(pool).slice(0,3).map(function(c){return WHY[c]});
+    b.appendChild(I2.mcq({q:"التعليل:",o:[good].concat(oth),c:0,why:(x.blocked?x.why:x.why)},{one:1,on:function(ok2){if(!ok2)okAll=false;n++;if(n===2)next(okAll)}}))}}));host.appendChild(b)})}},
+ hj:{t:"الحاجب والمحجوب",f:function(host,next){var q=I2.pick(HJ),hs=q[0].split("، "),b=document.createElement("div");b.className="box";b.innerHTML='<p>هذا مثال على حجب <b>'+(q[3]==="حرمان"?"الحرمان":"النقصان")+'</b> بسبب الشخص، حدد المحجوب والحاجب:</p><p class="prob">('+esc(q[0])+')</p><span class="sw y" style="align-self:flex-start">'+esc(q[4])+'</span>';host.appendChild(b);var ok3=true;
+  b.appendChild(I2.mcq({q:"المحجوب:",o:hs,c:hs.indexOf(q[2])},{on:function(ok){if(!ok)ok3=false;b.appendChild(I2.mcq({q:"الحاجب:",o:hs.filter(function(v){return v!==q[2]}),c:hs.filter(function(v){return v!==q[2]}).indexOf(q[1]),why:q[3]==="حرمان"?"حجب حرمان (إسقاط): لم يأخذ "+q[2]+" شيئًا.":"حجب نقصان: لم يسقط "+q[2]+" بل نقص نصيبه إلى الأقل."},{on:function(ok){if(!ok)ok3=false;next(ok3)}}))}}))}},
+ as:{t:"الأصل ونوع العصبة",f:function(host,next){var p,r;do{p=I2.pick(P);r=M.solve(p.i)}while(!r.atype);var b=document.createElement("div");b.className="box";b.innerHTML='<p>استخرج أصل المسألة مع تحديد نوع العصبة:</p><p class="prob">('+esc(list(p.i))+')</p><span class="sw y" style="align-self:flex-start">'+esc(p.s)+'</span>';host.appendChild(b);var ok2=true,o=I2.shuffle([2,3,4,6,8,12,24].filter(function(x){return x!==r.base})).slice(0,3);
+  b.appendChild(I2.mcq({q:"أصل المسألة:",o:[String(r.base)].concat(o.map(String)),c:0,why:r.baseWhy},{on:function(ok){if(!ok)ok2=false;var T=["عصبة بالنفس","عصبة بالغير","عصبة مع الغير"];b.appendChild(I2.mcq({q:"نوع العصبة:",o:T,c:T.indexOf(r.atype),why:r.live.filter(function(k){return r.R[k].asab}).map(function(k){return r.R[k].name+": "+r.AT[r.R[k].asab]}).join("، ")},{keep:1,on:function(ok){if(!ok)ok2=false;next(ok2)}}))}}))}},
+ ts:{t:"تصحيح الانكسار",f:function(host,next){var p,r;do{p=I2.pick(P);r=M.solve(p.i)}while(r.mult<2||r.final>100);var b=document.createElement("div");b.className="box";b.innerHTML='<p>صحّح انكسار المسألة الآتية:</p><span class="sw y" style="align-self:flex-start">'+esc(p.s)+'</span><div class="t2"><table><thead><tr><th></th><th></th><th class="c">أصل المسألة<br>'+r.base+'</th><th class="c">تصحيحها<br><input class="num-in" data-a="'+r.final+'" inputmode="numeric" aria-label="التصحيح"></th></tr></thead><tbody>'+r.groups.map(function(g){return '<tr><td>'+(g.asab?"ع":'<span dir="ltr">'+M.fs(r.R[g.ks[0]].fard)+'</span>')+'</td><td>'+esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+'</td><td class="c">'+g.sh+'</td><td class="c"><input class="num-in" data-a="'+g.fsh+'" inputmode="numeric" aria-label="السهام بعد التصحيح"></td></tr>'}).join("")+'</tbody></table></div><div class="row"><button type="button" class="btn">تحقّق</button></div><div data-f></div>';host.appendChild(b);
+  b.querySelector(".btn").onclick=function(){var ins=[].slice.call(b.querySelectorAll("input")),wr=0;if(ins.some(function(i){return i.value===""})){I2.bad(b);return}ins.forEach(function(i){var ok=+i.value===+i.dataset.a;i.disabled=true;i.classList.add(ok?"ok":"no");if(!ok){wr++;i.insertAdjacentHTML("afterend",' <span class="x">'+i.dataset.a+'</span>')}});
+   b.querySelector("[data-f]").innerHTML='<div class="fb '+(wr?"no":"ok")+'">'+r.broken.map(function(g){return 'سهام '+esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+' ('+g.sh+') على رؤوسهم ('+g.heads+'): '+g.rel+'، فجزء السهم منهم '+g.need}).join(" · ")+'. ثم '+r.base+' × '+r.mult+' = '+r.final+'، وتُضرب سهام كل صنف في '+r.mult+'.</div>';this.remove();if(wr)I2.bad(b);else I2.good(null,5,b);next(!wr)}}},
+ rl:{t:"النسب الأربع",f:function(host,next){var S=[["زوج، أخت شقيقة",2,2],["شقيقتان، أخوان لأم",3,3],["أم، أخت لأم، عم",3,6],["زوج، بنت، عم",4,2],["زوجة، أخت لأم، أخ لأب",4,6],["زوجة، أم، بنت، أخ شقيق",8,6],["زوج، أم، ابن أخ",2,3],["زوجة، بنتان، أخ شقيق",8,3],["زوج، 3 بنات، أخ شقيق",4,3],["أم، بنت، عم",6,2]],q=I2.pick(S),T=["تماثل","تداخل","توافق","تباين"],a=M.rel(q[1],q[2]),b=document.createElement("div");b.className="box";b.innerHTML='<p>صنّف المسألة بحسب ما بين مخارج فرائضها:</p><p class="prob">('+q[0]+')</p><p>المخارج: '+q[1]+' و'+q[2]+'</p>';host.appendChild(b);
+  var H2={"تماثل":"نكتفي بأحدهما","تداخل":"نأخذ الأكبر","توافق":"نضرب أحدهما في وفق الآخر","تباين":"نضرب أحدهما في الآخر"};
+  b.appendChild(I2.mcq({o:T,c:T.indexOf(a),why:a+": "+H2[a]+"، فأصل المسألة "+M.lcm(q[1],q[2])+"."},{keep:1,on:next}))}},
+ or:{t:"ترتيب العصبات",f:function(host,next){var L=["s","ss","f","gf","fb","pb","fn","pn","fu","pu","fc","pc"],sel=I2.shuffle(L).slice(0,4),right=sel.slice().sort(function(a,b){return L.indexOf(a)-L.indexOf(b)}),got=[],b=document.createElement("div");b.className="box";b.innerHTML='<p>رتّب الورثة بحسب قاعدة ترتيب العصبة بالنفس: اضغطهم من الأولى إلى الأبعد.</p><span class="sw y" style="align-self:flex-start">قالب 2016/2017</span><div class="opts">'+sel.map(function(k){return '<button type="button" class="opt" data-k="'+k+'">'+H[k].t+'</button>'}).join("")+'</div><p class="prob" data-o></p><div data-f></div>';host.appendChild(b);
+  b.addEventListener("click",function(e){var x=e.target.closest(".opt");if(!x||x.disabled)return;x.disabled=true;got.push(x.dataset.k);b.querySelector("[data-o]").textContent=got.map(function(k,i){return (i+1)+" "+H[k].t}).join(" ← ");if(got.length===4){var ok=got.join()===right.join();b.querySelector("[data-f]").innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✓ ترتيب صحيح.":"✗ الترتيب الصحيح: "+right.map(function(k,i){return (i+1)+" "+H[k].t}).join(" ← "))+'<br>القاعدة: الجهة (بنوة، أبوة، أخوة، عمومة) ثم الدرجة ثم القوة.</div>';ok?I2.good(null,3,b):I2.bad(b);next(ok)}})}},
+ mx:{t:"اختبار مختلط",f:function(host,next){TP[I2.pick(["sh","hj","as","ts","rl","or"])].f(host,next)}}
+};
+var tk="sh";
+function drawT(){$("tpls").innerHTML=Object.keys(TP).map(function(k){var s=ST[k];return '<button type="button" data-k="'+k+'" aria-pressed="'+(k===tk)+'">'+TP[k].t+(s?'<small>'+s.o+'/'+s.n+'</small>':'')+'</button>'}).join("");var s=ST[tk]||{n:0,o:0,r:0};$("tst").innerHTML='<span>حللت <b>'+s.n+'</b></span><span>صحيحة <b>'+s.o+'</b></span><span>متتالية <b>'+(s.r||0)+'</b>'+((s.r||0)>=5?' 🏅 أتقنت القالب':'')+'</span>'}
+function newQ(){drawT();var o=$("exOut");o.innerHTML="";TP[tk].f(o,function(ok){var s=ST[tk]||{n:0,o:0,r:0};s.n++;if(ok){s.o++;s.r=(s.r||0)+1}else s.r=0;ST[tk]=s;I2.set("mir.tpl",ST);drawT();if(s.r===5)I2.done("mir.tpl."+tk,20,"أتقنت قالب «"+TP[tk].t+"»");var d=document.createElement("div");d.className="row";d.innerHTML='<button type="button" class="btn">سؤال آخر</button>';d.firstChild.onclick=function(){newQ();window.scrollTo(0,$("tpls").offsetTop-120)};o.appendChild(d)})}
+$("tpls").addEventListener("click",function(e){var b=e.target.closest("button");if(b){tk=b.dataset.k;newQ()}});
+
+/* ===== القواعد ===== */
+var RU=[["الزوج","النصف","عدم الفرع الوارث"],["","الربع","وجود الفرع الوارث"],["الزوجة فأكثر","الربع","عدم الفرع الوارث"],["","الثمن","وجود الفرع الوارث"],["الأم","الثلث","عدم الفرع الوارث، وعدم اثنين فأكثر من الإخوة أو الأخوات (من أي جهة)"],["","السدس","وجود الفرع الوارث، أو اثنين فأكثر من الإخوة (ولو محجوبين)"],["","ثلث الباقي","مع الأب وأحد الزوجين، بلا فرع ولا جمع من الإخوة"],["الأب","السدس","وجود الفرع الوارث الذكر"],["","السدس + الباقي","وجود الفرع الوارث الأنثى فقط"],["","الباقي تعصيبًا","عدم الفرع الوارث"],["الجد","كالأب","عند عدم الأب"],["الجدة فأكثر","السدس","عدم الأم والجدة الأقرب"],["البنت","النصف","منفردة بلا معصب"],["","الثلثان","اثنتان فأكثر بلا معصب"],["","تعصيب بالغير","مع الابن"],["بنت الابن","النصف / الثلثان","كالبنت، عند عدم البنت والمعصب والحاجب"],["","السدس","مع البنت المنفردة بلا معصب"],["","تعصيب بالغير","مع ابن الابن، أو الأنزل إذا احتاجت إليه"],["الأخت الشقيقة","النصف / الثلثان","بلا معصب ولا فرع وارث ولا أصل ذكر"],["","تعصيب بالغير","مع الأخ الشقيق"],["","تعصيب مع الغير","مع البنت أو بنت الابن بلا أخ شقيق"],["الأخت لأب","النصف / الثلثان","كالشقيقة عند عدم الشقيقة"],["","السدس","مع الشقيقة المنفردة بلا معصب"],["","تعصيب بالغير / مع الغير","مع الأخ لأب / مع البنت أو بنت الابن بلا شقيقة"],["الأخ أو الأخت لأم","السدس","منفردًا بلا فرع وارث ولا أصل ذكر"],["","الثلث","اثنان فأكثر (بالسوية)"]];
+var HB=[["الجد","الأب"],["الجدة","الأم، والجدة الأقرب"],["ابن الابن","الابن (والأعلى منه)"],["بنت الابن","الابن، والبنتان فأكثر إذا لم يوجد معصب"],["الأخ الشقيق والأخت الشقيقة","الابن، ابن الابن، الأب، الجد"],["الأخ لأم والأخت لأم","الابن، البنت، ابن الابن، بنت الابن، الأب، الجد"],["الأخت لأب","من سبق (غير البنات)، والأخ الشقيق، والشقيقة العاصبة مع الغير، والشقيقتان بلا أخ لأب"],["الأخ لأب","الابن، ابن الابن، الأب، الجد، الأخ الشقيق، الشقيقة العاصبة مع الغير"],["ابن الأخ الشقيق","من سبق، والأخ لأب، والأخت لأب العاصبة مع الغير"],["ابن الأخ لأب ← العم الشقيق ← العم لأب ← ابن العم الشقيق ← ابن العم لأب","كل واحد يحجب من بعده"]];
+$("rulesBody").innerHTML='<div class="box"><h2>من يرث؟ وكم؟</h2><div class="t2"><table><thead><tr><th>الوارث</th><th>النصيب</th><th>الشرط</th></tr></thead><tbody>'+RU.map(function(x){return '<tr><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>'}).join("")+'</tbody></table></div></div>'+
+'<div class="box"><h2>التعصيب</h2><p><b>لغة:</b> قرابة الرجل لأبيه. <b>اصطلاحًا:</b> أهلية الوارث لاستحقاق جميع التركة أو ما تبقى منها بعد أصحاب الفروض، وهو الإرث بلا تقدير معين.</p><div class="grid2"><div class="mini"><b>عصبة بالنفس</b>كل ذي نسب ذكر ليس بينه وبين الميت أنثى. جهاتها أربع: البنوة ثم الأبوة ثم الأخوة ثم العمومة.</div><div class="mini"><b>عصبة بالغير</b>أربع نساء فرضهن النصف والثلثان مع معصبهن: البنت مع الابن، بنت الابن مع ابن الابن، الشقيقة مع الشقيق، الأخت لأب مع الأخ لأب.</div><div class="mini"><b>عصبة مع الغير</b>الشقيقة فأكثر أو الأخت لأب فأكثر مع البنت أو بنت الابن، بلا أخ معصب.</div></div></div>'+
+'<div class="box"><h2>الحجب</h2><p><b>لغة:</b> المنع. <b>اصطلاحًا:</b> منع من قام به سبب الإرث بالكلية، أو من أوفر حظيه. سببه: <b>وصف</b> (كالقاتل: وجوده كعدمه) أو <b>شخص</b>. والحجب بالشخص: <b>نقصان</b> (ينقص نصيبه) أو <b>حرمان</b> (يسقط).</p><div class="t2"><table><thead><tr><th>المحجوب حرمانًا</th><th>من يحجبه</th></tr></thead><tbody>'+HB.map(function(x){return '<tr><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td></tr>'}).join("")+'</tbody></table></div><p class="srcnote">لا يُحجبون حرمانًا أبدًا: الزوجان، الأب، الأم، الابن، البنت.</p><p class="srcnote">قواعد تختصر الجدول: ذكر الفروع يحجب كل الحواشي · ذكر الأصول يحجب كل الحواشي · أنثى الفروع لا تحجب من الحواشي إلا أولاد الأم · أنثى الأصول لا تحجب أحدًا من الحواشي.</p></div>'+
+'<div class="box"><h2>تأصيل المسائل</h2><p>تحصيل أقل عدد يخرج منه فرض المسألة بلا كسر. الأصول السبعة: 2، 3، 4، 6، 8، 12، 24.</p><div class="grid2"><div class="mini"><b>لا صاحب فرض</b>الأصل عدد الرؤوس (الذكر برأسين).</div><div class="mini"><b>صاحب فرض واحد</b>الأصل مقام فرضه.</div><div class="mini"><b>تماثل (2 و2)</b>نكتفي بأحدهما.</div><div class="mini"><b>تداخل (3 و6)</b>نأخذ الأكبر.</div><div class="mini"><b>توافق (4 و6، 8 و6)</b>نضرب أحدهما في وفق الآخر: 12، 24.</div><div class="mini"><b>تباين (2 و3، 8 و3)</b>نضرب أحدهما في الآخر: 6، 24.</div></div></div>'+
+'<div class="box"><h2>تصحيح المسائل</h2><p>المضي بالفريضة إلى أقل عدد ينقسم على الورثة بعدد صحيح.</p><ol class="steps-list"><li><span>ضع الورثة بشكل عمودي، وحدد نصيب كل وارث على اليمين.</span></li><li><span>استخرج أصل المسألة وسهام كل صنف.</span></li><li><span>هل تنقسم السهام على الرؤوس؟ حدد الصنف المنكسر.</span></li><li><span>بين السهام والرؤوس <b>تباين</b>: خذ الرؤوس كاملة. <b>توافق</b>: خذ وفق الرؤوس.</span></li><li><span>إن انكسر على صنفين فانظر بين العددين بالنسب الأربع.</span></li><li><span>اضرب أصل المسألة في الناتج، ثم اضرب سهام كل صنف فيه.</span></li></ol></div>';
+
+var opened={};
+I2.tabs($("tabs"),function(k){if(opened[k])return;opened[k]=1;if(k==="learn"){var f=0;while(ld[f]&&f<LAD.length-1)f++;openLad(f)}if(k==="exam")newQ()});
+drawTree();
+})();
+</script>
+<script src="dlx.js"></script>
+<script src="tm.js"></script>
+</body>
+</html>

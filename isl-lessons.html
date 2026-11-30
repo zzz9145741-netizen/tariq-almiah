@@ -59,7 +59,7 @@
 
 <section id="lesson" hidden></section>
 </main>
-<footer class="site">المحتوى من كتاب العلوم الإسلامية (1) للصف الثاني عشر، الفصل الأول (ط1، 1446هـ/2024م)، ورقم الصفحة مذكور في كل بطاقة. نص الآيات بالرسم العثماني من مصدر قرآني موثّق. معاني الكلمات من ملف معاني الكلمات المعتمد لدى المعلم.</footer>
+<footer class="site">المحتوى من كتاب العلوم الإسلامية (1) للصف الثاني عشر، الفصل الأول (ط1، 1446هـ/2024م)، ورقم الصفحة مذكور في كل بطاقة. نص الآيات بالرسم العثماني من مصدر قرآني موثّق. معاني كلمات الآيات من ملف المعلم، ومعاني كلمات الأحاديث من شرح الكتاب.</footer>
 </div>
 
 <script src="isl-lessons-data.js"></script>
@@ -83,7 +83,7 @@ function renderLesson(n){var l=L.filter(function(x){return x.n===n})[0];if(!l)re
  h+='</header><div data-dl="'+esc("الدرس "+l.n+" "+l.t)+'" data-dl-src="#lessonBody"></div><div id="lessonBody" style="display:flex;flex-direction:column;gap:22px">';
  if(l.s){h+='<div class="sec"><h3>النص: '+esc(A.names[l.s]||"")+' '+l.a[0]+'–'+l.a[1]+'</h3><p class="ayah">'+ayahs(l.s,l.a[0],l.a[1])+'</p></div>'}
  if(l.had){h+='<div class="sec"><h3>نص الحديث (مطلوب حفظه بالسند والمتن)</h3><p class="hadith">'+esc(l.had)+'</p></div>'}
- if(l.voc&&l.voc.length){h+='<div class="sec"><h3>معاني الكلمات</h3><div class="voc">'+l.voc.map(function(v){return '<div><b>'+esc(v[0])+'</b>'+esc(v[1])+'</div>'}).join("")+'</div></div>'}
+ if(l.voc&&l.voc.length){h+='<div class="sec"><h3>معاني الكلمات</h3><div class="voc">'+l.voc.map(function(v){return '<div><b>'+esc(v[0])+'</b>'+esc(v[1])+(v[2]?' <span class="src">(توضيح)</span>':'')+'</div>'}).join("")+'</div>'+(l.voc.some(function(v){return v[2]})?'<p class="src">ما عليه «توضيح» ليس في شرح الكتاب، بل من كتب شروح الحديث (النهاية لابن الأثير، وموسوعة الأحاديث النبوية).</p>':'')+'</div>'}
  h+='<div class="sec"><h3>ما يجب أن تعرفه</h3><div class="keys">'+l.key.map(function(k){return '<div><b>'+esc(k[0])+'</b>'+esc(k[1])+'</div>'}).join("")+'</div></div>';
  if(l.vs&&l.vs.length){h+='<div class="sec"><h3>لا تخلط بينها</h3><div class="vsg">'+l.vs.map(function(v){return '<div><b>'+esc(v[0])+'</b>'+esc(v[1])+'</div>'}).join("")+'</div></div>'}
  if(l.hot&&l.hot.length){h+='<div class="sec"><h3>أفكار القدرات العليا في هذا الدرس</h3><ul class="hot">'+l.hot.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'}

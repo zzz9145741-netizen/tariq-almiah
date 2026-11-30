@@ -25,7 +25,7 @@ textarea{min-height:120px;resize:vertical}
 .drop img{max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--line)}
 .sendrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .send{font:inherit;font-weight:800;padding:12px;border-radius:14px;border:0;cursor:pointer;color:#fff;display:flex;gap:8px;justify-content:center;align-items:center;text-decoration:none}
-.send.wa{background:#1f9d55}.send.cp{background:var(--c-indigo)}.send.db{background:var(--c-slate)}
+.send.cp{background:var(--c-indigo)}.send.db{background:var(--c-slate)}
 .msg{font-weight:700;border-radius:10px;padding:8px 12px}
 .msg.ok{background:var(--good-soft);color:var(--good)}.msg.bad{background:var(--bad-soft);color:var(--bad)}
 .hist{display:flex;flex-direction:column;gap:8px}
@@ -60,11 +60,11 @@ textarea{min-height:120px;resize:vertical}
   <div class="field"><label for="name">اسمك (اختياري)</label><input type="text" id="name" maxlength="40" placeholder="عشان نشكرك 😄"></div>
   <p class="msg bad" id="err" hidden></p>
   <div class="sendrow">
-    <a class="send wa" id="wa" href="#" target="_blank" rel="noopener">📲 أرسل عبر واتساب</a>
+    <button type="button" class="send db" id="db" hidden>📤 أرسل البلاغ</button>
+    <a class="send db" id="lg" href="login.html">🔐 سجّل الدخول لإرسال البلاغ</a>
     <button type="button" class="send cp" id="cp">📋 انسخ البلاغ</button>
-    <button type="button" class="send db" id="db" hidden>📤 أرسل للمشرف مباشرة</button>
   </div>
-  <p class="srcnote" id="how">واتساب: يفتح المحادثة والبلاغ مكتوب جاهز، وأرفق الصورة بنفسك داخل واتساب. النسخ: انسخ البلاغ والصقه وين ما تبغى.</p>
+  <p class="srcnote" id="how">الإرسال المباشر يحتاج حسابًا في الموقع، ويصل البلاغ إلى لوحة المدير فورًا.</p>
   <p class="msg ok" id="ok" hidden></p>
 </form>
 
@@ -73,7 +73,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="hist" id="hist"></div>
 </section>
 </main>
-<footer class="site">البلاغات المرسلة مباشرة تصل لوحة المدير. بلاغات واتساب تصل للرقم الذي يحدده المشرف.</footer>
+<footer class="site">البلاغات تصل إلى لوحة المدير مباشرة.</footer>
 </div>
 
 <script src="tm.js"></script>
@@ -88,10 +88,8 @@ var s=TM.Auth.current();if(s&&!s.admin)$("name").value=s.user;
 function text(){var pg=$("page").options[$("page").selectedIndex].textContent,ty=document.querySelector("input[name=type]:checked").value;
  return "🐞 بلاغ — طريق المئة\nالصفحة: "+pg+"\nالنوع: "+ty+"\nالوصف: "+$("desc").value.trim()+($("name").value.trim()?"\nالاسم: "+$("name").value.trim():"")+(img?"\n📷 مرفق صورة":"")+"\nالتاريخ: "+new Date().toLocaleDateString("ar-OM");}
 function valid(){$("desc").value=TM.clean($("desc").value,2000);$("name").value=TM.clean($("name").value,40);if($("desc").value.trim().length<5){$("err").textContent="اكتب وصف المشكلة أول (5 أحرف على الأقل) ✍️";$("err").hidden=false;TM.wrong($("desc"));return false}$("err").hidden=true;return true}
-function waHref(){var n=String(cfg.whatsapp||"").replace(/[^0-9]/g,"").slice(0,15);return "https://wa.me/"+n+"?text="+encodeURIComponent(text())}
 function remember(via){var h=TM.LS.get("tm.reports",[]);h.unshift({at:Date.now(),page:$("page").value,type:document.querySelector("input[name=type]:checked").value,desc:$("desc").value.trim().slice(0,300),via:via});TM.LS.set("tm.reports",h.slice(0,30));hist();TM.badge("report");}
 function success(m){$("ok").textContent=m;$("ok").hidden=false;TM.sound.win();TM.confetti(100);}
-$("wa").addEventListener("click",function(e){if(!valid()){e.preventDefault();return}this.href=waHref();remember("واتساب");success("انفتح واتساب ✅ "+(img?"لا تنسى ترفق الصورة هناك 📷":"")+" شكرًا لك يا بطل 🙏")});
 $("cp").addEventListener("click",function(){if(!valid())return;var t=text();var done=function(){remember("نسخ");success("انسخ البلاغ ✅ الصقه وأرسله للمعلم. شكرًا لك 🙏")};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fallback)}else fallback();
  function fallback(){$("desc").value=t;$("desc").select();$("err").hidden=false;$("err").className="msg ok";$("err").textContent="ما قدرنا ننسخ تلقائيًا، البلاغ صار في خانة الوصف ومحدد، انسخه بنفسك (Ctrl+C)";}});
@@ -103,12 +101,12 @@ drop.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.fi
 document.addEventListener("paste",function(e){var it=(e.clipboardData||{}).items||[];for(var i=0;i<it.length;i++)if(it[i].type.indexOf("image")===0){setImg(it[i].getAsFile());break}});
 $("rmImg").onclick=function(){img=null;$("prev").hidden=true;$("rmImg").hidden=true;$("file").value="";$("dropTxt").textContent="📷 اضغط هنا لاختيار صورة، أو اسحبها هنا، أو الصقها (Ctrl+V)"};
 // الإرسال المباشر (لمن يملك صلاحية الحفظ)
-TM.cloud.ready.then(function(c){TM.config().then(function(x){cfg=x||{}});if(c.db&&c.write!==false&&c.vid){$("db").hidden=false;$("how").textContent+=" الإرسال المباشر: يصل البلاغ والصورة للوحة المدير فورًا."}});
+TM.cloud.ready.then(function(c){TM.config().then(function(x){cfg=x||{}});if(c.db&&c.write!==false&&c.vid){$("db").hidden=false;$("lg").hidden=true;$("how").textContent="يصل البلاغ إلى لوحة المدير فورًا."}});
 $("db").addEventListener("click",function(){if(!valid())return;var wait=TM.rate("fb",60000);if(wait){$("err").className="msg bad";$("err").textContent="أرسلت بلاغ قبل شوي 😊 انتظر "+wait+" ثانية قبل البلاغ الجاي.";$("err").hidden=false;return}var btn=this;btn.disabled=true;btn.textContent="جاري الإرسال… ⏳";
  var c=TM.cloud,up=img&&window.claude?claude.use("assets").then(function(a){return a?a.upload(img).then(function(r){return r.id}).catch(function(){return null}):null}):Promise.resolve(null);
  up.then(function(aid){var path="feedback/"+c.vid;return c.db.doc(path).get().then(function(sn){var d=sn.exists?JSON.parse(JSON.stringify(sn.data())):{reports:[]};d.reports=(d.reports||[]).slice(-40);d.reports.push({at:Date.now(),page:$("page").value,type:document.querySelector("input[name=type]:checked").value,desc:$("desc").value.trim().slice(0,2000),name:$("name").value.trim().slice(0,40),user:s?s.user:"",img:aid||"",status:"new"});return c.db.doc(path).set(d)})})
- .then(function(){remember("مباشر");success("وصل البلاغ للمشرف ✅ شكرًا لك 🙏");$("desc").value=""}).catch(function(){$("err").className="msg bad";$("err").textContent="ما قدرنا نرسله مباشرة. استخدم واتساب أو النسخ.";$("err").hidden=false;$("db").hidden=true})
- .then(function(){btn.disabled=false;btn.textContent="📤 أرسل للمشرف مباشرة"})});
+ .then(function(){remember("مباشر");success("وصل البلاغ للمشرف ✅ شكرًا لك 🙏");$("desc").value=""}).catch(function(){$("err").className="msg bad";$("err").textContent="ما قدرنا نرسله مباشرة. تأكد من الاتصال وحاول مرة أخرى، أو انسخ البلاغ.";$("err").hidden=false;})
+ .then(function(){btn.disabled=false;btn.textContent="📤 أرسل البلاغ"})});
 function hist(){var h=TM.LS.get("tm.reports",[]);$("histSec").hidden=!h.length;var el=$("hist");el.innerHTML="";h.forEach(function(r){var d=document.createElement("div");d.innerHTML="<b></b> <small></small><p></p>";d.querySelector("b").textContent=r.type;d.querySelector("small").textContent="· "+new Date(r.at).toLocaleDateString("ar-OM")+" · عبر "+r.via;d.querySelector("p").textContent=r.desc;el.appendChild(d)})}
 hist();
 })();

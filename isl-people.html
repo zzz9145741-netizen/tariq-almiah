@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الشخصيات والأدوار · العلوم الإسلامية (1)</title>
+<meta name="description" content="كل شخصيات كتاب العلوم الإسلامية (1) وأدوارها: مجتمعة، أو حسب الدرس، مع خرائط العلاقات وتدريب «من أنا؟». الصف الثاني عشر · معاهد العلوم الإسلامية">
+<meta property="og:title" content="الشخصيات والأدوار · العلوم الإسلامية (1)">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="isl2.css">
+<link rel="stylesheet" href="isl.css">
+<style>
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;scroll-margin-top:140px}
+.pc.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.pc h3{font-size:1.1rem}
+.pc .kd2{font-size:.75rem;font-weight:700;color:var(--accent)}
+.pc ul{margin:0;padding-inline-start:1.2em;font-size:.95rem;gap:3px}
+.pc .rel{display:flex;flex-wrap:wrap;gap:5px}
+.pc .rel button{font:inherit;font-size:.8rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);padding:2px 10px;cursor:pointer;min-height:32px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chain span{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 12px;text-align:center}
+.chain span b{display:block;color:var(--accent)}
+.chain i{font-style:normal;color:var(--muted)}
+input.s{font:inherit;width:100%;max-width:420px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body data-tool="isl-people">
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">طريق المئة</a>
+  <nav aria-label="أقسام الموقع"><a href="isl-people.html" aria-current="page">الشخصيات والأدوار</a></nav>
+</div></header>
+<div class="wrap">
+<header class="hero"><p class="eyebrow">العلوم الإسلامية (1) · أحفظ وأثبّت</p><h1>الشخصيات والأدوار</h1>
+ <div class="brief"><b class="t">باختصار</b><p>الاختبار يسأل: من أشار بجمع القرآن؟ من ترأس اللجنة؟ لمن وُجّه القول؟ هنا كل شخصية في الكتاب ودورها، مجتمعة أو حسب الدرس، والعلاقات بينها، ثم تدريب «من أنا؟».</p></div></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="all">كل الشخصيات</button><button data-t="les">حسب الدرس</button><button data-t="rel">العلاقات</button><button data-t="quiz">من أنا؟</button></div>
+<section class="pane" data-pane="all"><div class="row"><input class="s" id="s" placeholder="ابحث عن شخصية أو دور" aria-label="بحث"></div><div class="chips" id="kinds"></div><div class="ppl" id="pl"></div></section>
+<section class="pane" data-pane="les" hidden><div data-dl="الشخصيات والأدوار حسب الدرس" data-dl-src="#lo"></div><div id="lo" class="pane"></div></section>
+<section class="pane" data-pane="rel" hidden><div id="ro" class="pane"></div></section>
+<section class="pane" data-pane="quiz" hidden><div class="box"><div class="row sb"><h2>من أنا؟</h2><span class="stat" id="qs"></span></div><div id="q"></div></div></section>
+</main>
+<footer class="site">كل الأدوار من كتاب العلوم الإسلامية (1) ونماذج الوزارة.</footer>
+</div>
+<script src="isl-lessons-data.js"></script>
+<script src="isl2.js"></script>
+<script>
+(function(){
+var $=I2.$,esc=I2.esc,LN={};window.ISL_LESSONS.forEach(function(l){LN[l.n]=l.t});
+// k النوع: s صحابي/ة، w من أمهات المؤمنين، f آل بيت وأبناء، t أطفال، r راوٍ وعالم، o أقوام وأعلام من القرآن
+var KN={s:"الصحابة",w:"أزواج النبي ﷺ",f:"بناته وآل بيته",t:"أطفال في السيرة",r:"رواة وعلماء",o:"من القصص القرآني"};
+var P=[
+{i:"ab",n:"أبو بكر الصديق",k:"s",r:[[1,"أمر بجمع القرآن في مصحف واحد بعد حروب المرتدين سنة 12هـ، وبقي المصحف عنده"],[15,"قال: «أطيعوني ما أطعت الله ورسوله، فإذا عصيت الله ورسوله فلا طاعة لي عليكم»"],[23,"صاحب النبي ﷺ ووالد عائشة"]],x:["om","zt","ai","hd"]},
+{i:"om",n:"عمر بن الخطاب",k:"s",r:[[1,"أشار على أبي بكر بجمع القرآن خشية ضياعه، وانتقل المصحف إليه بعد أبي بكر"],[23,"والد حفصة أم المؤمنين"]],x:["ab","hf"]},
+{i:"ot",n:"عثمان بن عفان",k:"s",r:[[1,"أمر بنسخ القرآن في سبعة مصاحف، وإليه ينسب الرسم العثماني"]],x:["hd","zt","hf"]},
+{i:"zt",n:"زيد بن ثابت",k:"s",r:[[1,"رأس لجنتي جمع القرآن زمن أبي بكر ونسخه زمن عثمان؛ اعتمد الحفظ والكتابة ولا يقبل المكتوب إلا بشاهدين، وهو من كتّاب الوحي"]],x:["ab","ot"]},
+{i:"hd",n:"حذيفة بن اليمان",k:"s",r:[[1,"فزع من اختلاف الناس في القراءة فأشار على عثمان بنسخ المصحف: «أدرك الأمة قبل أن يختلفوا في كتابهم»"]],x:["ot"]},
+{i:"ub",n:"أبي بن كعب",k:"s",r:[[1,"من كتّاب الوحي"]],x:["zt"]},
+{i:"al",n:"علي بن أبي طالب",k:"s",r:[[1,"من الخلفاء الراشدين كتّاب الوحي"],[15,"روى قصة السرية التي أمرها أميرها بدخول النار: «إنما الطاعة في المعروف»"],[25,"سمّى أبناءه حربًا، فغيّر النبي ﷺ أسماءهم إلى الحسن والحسين ومحسن"]],x:["fa","hs"]},
+{i:"zh",n:"زيد بن حارثة",k:"s",r:[[9,"تبناه النبي ﷺ قبل تحريم التبني وأعتقه، وهو المقصود بـ«الذي أنعم الله عليه وأنعمت عليه»، زوج زينب بنت جحش ثم طلقها"]],x:["zj"]},
+{i:"zj",n:"زينب بنت جحش",k:"w",r:[[9,"نزلت فيها «وما كان لمؤمن ولا مؤمنة»: استنكفت ثم أطاعت فتزوجت زيدًا، ثم تزوجها النبي ﷺ إبطالًا لآثار التبني"],[23,"من أزواج النبي ﷺ"]],x:["zh"]},
+{i:"kh",n:"خديجة بنت خويلد",k:"w",r:[[23,"أولى زوجاته؛ اختارها لعفتها وحسن خلقها ورجاحة عقلها ورفعة مكانتها، واسته بنفسها ومالها، ورزق منها كل أولاده ما عدا إبراهيم"],[24,"أهدت ابنتها زينب عقدًا يوم زفافها"]],x:["zb","fa","sw"]},
+{i:"sw",n:"سودة بنت زمعة",k:"w",r:[[23,"أول امرأة بنى بها بعد وفاة خديجة؛ مسنة ترملت بعد عودتها من الهجرة إلى الحبشة فرغب أن يواسيها"]],x:["kh","ai"]},
+{i:"ai",n:"عائشة بنت أبي بكر",k:"w",r:[[23,"الزوجة الثالثة، والبكر الوحيدة؛ زواجها إكرام للصديق وتوثيق للعلاقة، وكان يسابقها"],[22,"وصفت حسن معاملته: ما ضرب خادمًا ولا امرأة قط"]],x:["ab","sw"]},
+{i:"hf",n:"حفصة بنت عمر",k:"w",r:[[1,"بقي المصحف عندها بعد عمر، ومن مصحفها نُسخت المصاحف"],[23,"من أزواجه؛ زواجها توثيق للعلاقة بصاحبه عمر"]],x:["om","ot"]},
+{i:"um",n:"أم سلمة",k:"w",r:[[23,"تزوجها شفقة على الأرملة وحفظًا لأولادها وإكرامًا لزوجها الشهيد أبي سلمة"],[24,"استشارها النبي ﷺ يوم الحديبية (حق المرأة السياسي)"]],x:["ob"]},
+{i:"uh",n:"أم حبيبة (رملة بنت أبي سفيان)",k:"w",r:[[23,"تزوجها تأليفًا لقلب والدها أبي سفيان"]],x:["as"]},
+{i:"zk",n:"زينب بنت خزيمة",k:"w",r:[[23,"من أزواج النبي ﷺ"]],x:[]},
+{i:"jw",n:"جويرية بنت الحارث",k:"w",r:[[23,"من أزواج النبي ﷺ"]],x:[]},
+{i:"sf",n:"صفية بنت حيي بن أخطب",k:"w",r:[[23,"من أزواج النبي ﷺ"]],x:[]},
+{i:"mr",n:"مارية القبطية",k:"w",r:[[23,"ذكرها الكتاب ضمن زوجاته؛ وإبراهيم هو الولد الذي لم يكن من خديجة"]],x:[]},
+{i:"my",n:"ميمونة بنت الحارث",k:"w",r:[[23,"آخر أزواج النبي ﷺ"]],x:[]},
+{i:"as",n:"أبو سفيان",k:"s",r:[[23,"والد أم حبيبة؛ كان زواج النبي ﷺ بها تأليفًا لقلبه"]],x:["uh"]},
+{i:"ob",n:"أبو سلمة",k:"s",r:[[23,"زوج أم سلمة الشهيد"]],x:["um"]},
+{i:"fa",n:"فاطمة بنت النبي ﷺ",k:"f",r:[[24,"إذا أقبلت قام لها وأجلسها مكانه؛ طلبت خادمًا فقال: «أعطيك خادمًا وأدع أهل الصفة تطوى بطونهم من الجوع»"]],x:["al","kh"]},
+{i:"zb",n:"زينب بنت النبي ﷺ",k:"f",r:[[24,"افتدت زوجها الأسير بعقد أمها خديجة، فأشفق عليها النبي ﷺ وطلب رد عقدها"],[25,"أم أمامة"]],x:["kh","am"]},
+{i:"uhn",n:"أم هانئ",k:"s",r:[[24,"أجارت رجلًا من المشركين يوم الفتح فقال ﷺ: «قد أجرنا من أجرت وأمنا من أمنت» (حق الإجارة)"]],x:[]},
+{i:"hs",n:"الحسن والحسين ومحسن",k:"t",r:[[25,"غيّر النبي ﷺ أسماءهم من «حرب»: اختيار الاسم الحسن، وكان يأخذ الحسن والحسين إلى المسجد"]],x:["al","fa"]},
+{i:"us",n:"عمر بن أبي سلمة",k:"t",r:[[25,"كانت يده تطيش في الصحفة فقال ﷺ: «يا غلام سم الله، وكل بيمينك، وكل مما يليك» (آداب الطعام)"]],x:["ob","um"]},
+{i:"gh",n:"الغلام عن يمين النبي ﷺ",k:"t",r:[[25,"«يا غلام أتأذن لي أن أعطيه الأشياخ؟» قال: ما كنت لأوثر بفضلي منك أحدًا (إبداء الرأي)"]],x:["ss"]},
+{i:"ss",n:"سهل بن سعد",k:"r",r:[[25,"راوي قصة الغلام والأشياخ"]],x:["gh"]},
+{i:"au",n:"أبو عمير",k:"t",r:[[25,"أخو أنس لأمه؛ مات طيره فواساه النبي ﷺ: «يا أبا عمير ما فعل النغير؟» (ملاطفة الطفل)"]],x:["an"]},
+{i:"am",n:"أمامة بنت أبي العاص",k:"t",r:[[25,"صلى النبي ﷺ وهي على عاتقه (عدم التمييز بين الذكر والأنثى)"]],x:["zb"]},
+{i:"an",n:"أنس بن مالك",k:"r",r:[[17,"راوي حديث الرهط الثلاثة (يسر الإسلام في العبادة)"],[25,"أخو أبي عمير لأمه"]],x:["au"]},
+{i:"io",n:"عبدالله بن عمر",k:"r",r:[[14,"راوي حديث «كلكم راعٍ»"],[15,"راوي حديث «السمع والطاعة»"],[18,"راوي حديث «خمس مهلكات»"]],x:["om"]},
+{i:"ah",n:"أبو هريرة",k:"r",r:[[16,"راوي حديث «لا تحاسدوا»"]],x:[]},
+{i:"nb",n:"النعمان بن بشير",k:"r",r:[[19,"راوي حديث «الحلال بيّن»"]],x:[]},
+{i:"jz",n:"جابر بن زيد",k:"r",r:[[20,"راوي حديث «من أفتى مسألة»، رواه الربيع"]],x:[]},
+{i:"ia",n:"ابن عباس",k:"r",r:[[21,"راوي حديث «لا ضرر ولا ضرار»"],[9,"روى سبب نزول «وما كان لمؤمن ولا مؤمنة»"]],x:["zj"]},
+{i:"im",n:"ابن مسعود",k:"r",r:[[21,"روى قصة الحمّرة وفرخيها: «من فجع هذه بفرخيها؟ ردوهما» (الرفق بالحيوان)"]],x:[]},
+{i:"ath",n:"ابن الأثير",k:"r",r:[[21,"فرّق بين الضرر (فعل الواحد ابتداءً) والضرار (الجزاء عليه)"]],x:[]},
+{i:"hb",n:"الحسن البصري",k:"r",r:[[12,"ذُكر في مثال التدليس: حدثني الحسن البصري عن أنس"]],x:["an"]},
+{i:"mm",n:"محمد بن المثنى العنزي",k:"r",r:[[13,"فهم «صلى إلى عنزة» أنها قبيلته، فهو مثال على خطورة عدم فهم ألفاظ الحديث"]],x:[]},
+{i:"sd",n:"سعد",k:"s",r:[[26,"قال له ﷺ وهو يتوضأ: «ما هذا السرف يا سعد؟» (المحافظة على الماء)"]],x:[]},
+{i:"fr",n:"فرعون",k:"o",r:[[5,"مثال المتكبرين: «ما علمت لكم من إله غيري»، أُغرق"]],x:["qr"]},
+{i:"qr",n:"قارون",k:"o",r:[[5,"تجبر بماله ومنع حق الفقراء: «فخرج على قومه في زينته»، فخُسف به"]],x:["fr"]},
+{i:"sb",n:"أصحاب السبت",k:"o",r:[[3,"احتالوا على صيد الحيتان يوم السبت؛ نجا الناهون عن المنكر وعوقب الظالمون"]],x:[]}
+];
+var BY={};P.forEach(function(p){BY[p.i]=p});
+function card(p,only){return '<div class="pc" id="p-'+p.i+'"><h3>'+esc(p.n)+'</h3><span class="kd2">'+KN[p.k]+'</span><ul>'+p.r.filter(function(r){return !only||r[0]===only}).map(function(r){return '<li>'+esc(r[1])+(only?'':' <a class="src" href="isl-lessons.html#l'+r[0]+'">الدرس '+r[0]+'</a>')+'</li>'}).join("")+'</ul>'+(!only&&p.x.length?'<div class="rel">'+p.x.filter(function(x){return BY[x]}).map(function(x){return '<button type="button" data-go="'+x+'">↔ '+esc(BY[x].n)+'</button>'}).join("")+'</div>':'')+'</div>'}
+var kf="";function all(){var s=$("s").value.trim();$("kinds").innerHTML=[["","الكل"]].concat(Object.keys(KN).map(function(k){return [k,KN[k]]})).map(function(x){return '<button type="button" data-k="'+x[0]+'" aria-pressed="'+(x[0]===kf)+'">'+x[1]+'<small>'+P.filter(function(p){return !x[0]||p.k===x[0]}).length+'</small></button>'}).join("");
+ $("pl").innerHTML=P.filter(function(p){return (!kf||p.k===kf)&&(!s||(p.n+p.r.map(function(r){return r[1]}).join(" ")).indexOf(s)>=0)}).map(function(p){return card(p)}).join("")||'<p class="srcnote">لا توجد نتيجة.</p>'}
+$("s").oninput=all;$("kinds").onclick=function(e){var b=e.target.closest("button");if(b){kf=b.dataset.k;all()}};
+$("pl").onclick=function(e){var b=e.target.closest("[data-go]");if(!b)return;kf="";$("s").value="";all();var c=$("p-"+b.dataset.go);document.querySelectorAll(".pc.hl").forEach(function(x){x.classList.remove("hl")});c.classList.add("hl");c.scrollIntoView({behavior:"smooth",block:"center"})};
+function les(){var h="";Object.keys(LN).map(Number).sort(function(a,b){return a-b}).forEach(function(n){var ps=P.filter(function(p){return p.r.some(function(r){return r[0]===n})});if(ps.length)h+='<div class="box"><h2>الدرس '+n+': '+esc(LN[n])+'</h2><div class="t2"><table><tbody>'+ps.map(function(p){return '<tr><td><b>'+esc(p.n)+'</b></td><td>'+p.r.filter(function(r){return r[0]===n}).map(function(r){return esc(r[1])}).join("؛ ")+'</td></tr>'}).join("")+'</tbody></table></div></div>'});$("lo").innerHTML=h}
+function ch(a){return '<div class="chain">'+a.map(function(x,i){return (i?'<i>←</i>':'')+'<span><b>'+x[0]+'</b>'+x[1]+'</span>'}).join("")+'</div>'}
+function rel(){$("ro").innerHTML=
+'<div class="box"><h2>قصة جمع القرآن ونسخه</h2><h3>الجمع زمن أبي بكر</h3>'+ch([["استشهاد الحفاظ","حروب المرتدين 12هـ"],["عمر","أشار بالجمع"],["أبو بكر","أمر به"],["زيد بن ثابت","رأس اللجنة"]])+'<h3>انتقال المصحف</h3>'+ch([["أبو بكر",""],["عمر",""],["حفصة",""]])+'<h3>النسخ زمن عثمان</h3>'+ch([["اختلاف القراءة","اتساع الدولة"],["حذيفة","أشار بالنسخ"],["عثمان","أمر به"],["زيد بن ثابت","رأس اللجنة"],["مصحف حفصة","نُسخ منه 7"]])+'</div>'+
+'<div class="box"><h2>لا تخلط بينهم</h2><div class="t2"><table><thead><tr><th></th><th>الجمع</th><th>النسخ</th></tr></thead><tbody><tr><td><b>الخليفة</b></td><td>أبو بكر</td><td>عثمان</td></tr><tr><td><b>من أشار</b></td><td>عمر بن الخطاب</td><td>حذيفة بن اليمان</td></tr><tr><td><b>رئيس اللجنة</b></td><td>زيد بن ثابت</td><td>زيد بن ثابت</td></tr><tr><td><b>السبب</b></td><td>استشهاد الحفاظ</td><td>اللحن واختلاف القراءة</td></tr></tbody></table></div><div class="t2"><table><thead><tr><th>يتشابهان</th><th>الفرق</th></tr></thead><tbody><tr><td>زيد بن ثابت / زيد بن حارثة</td><td>الأول رأس لجنة القرآن، والثاني الذي تبناه النبي ﷺ ثم أُبطل التبني</td></tr><tr><td>زينب بنت جحش / بنت خزيمة / بنت النبي ﷺ</td><td>الأولى في إبطال التبني، والثانية من أزواجه، والثالثة ابنته صاحبة العقد</td></tr><tr><td>عمر بن أبي سلمة / عمر بن الخطاب</td><td>الأول الغلام في آداب الطعام، والثاني أشار بجمع القرآن</td></tr><tr><td>أم سلمة / أم حبيبة</td><td>الأولى أرملة الشهيد واستشارها يوم الحديبية، والثانية تأليف لقلب أبي سفيان</td></tr></tbody></table></div></div>'+
+'<div class="box"><h2>أزواج النبي ﷺ بالترتيب</h2>'+ch([["خديجة","الأولى"],["سودة","الثانية"],["عائشة","الثالثة"]])+'<p>ثم: حفصة، زينب بنت خزيمة، أم سلمة، زينب بنت جحش، جويرية، صفية، أم حبيبة، مارية القبطية، وآخرهن ميمونة.</p><h3>مصالح زواجه ﷺ</h3><div class="grid2"><div class="mini"><b>تأليف القلوب</b>أم حبيبة ← أبو سفيان</div><div class="mini"><b>الشفقة على الأرملة وإكرام الشهيد</b>أم سلمة ← أبو سلمة</div><div class="mini"><b>إكرام الصديق</b>عائشة ← أبو بكر، حفصة ← عمر</div><div class="mini"><b>إبطال آثار التبني</b>زينب بنت جحش ← زيد بن حارثة</div><div class="mini"><b>المواساة</b>سودة بنت زمعة</div></div></div>'+
+'<div class="box"><h2>بيت النبي ﷺ</h2><p><b>خديجة</b> ← زينب (ابنتها أمامة) وفاطمة (زوجة علي، وأبناؤهما الحسن والحسين ومحسن).</p></div>'+
+'<div class="box"><h2>الأحاديث الثمانية ورواتها</h2><div class="t2"><table><thead><tr><th>الحديث</th><th>الراوي</th><th>من رواه</th></tr></thead><tbody><tr><td>كلكم راعٍ</td><td>عبدالله بن عمر</td><td>البخاري</td></tr><tr><td>السمع والطاعة</td><td>عبدالله بن عمر</td><td>البخاري</td></tr><tr><td>لا تحاسدوا</td><td>أبو هريرة</td><td>مسلم</td></tr><tr><td>الرهط الثلاثة</td><td>أنس بن مالك</td><td>البخاري</td></tr><tr><td>خمس مهلكات</td><td>عبدالله بن عمر</td><td>ابن ماجه</td></tr><tr><td>الحلال بيّن</td><td>النعمان بن بشير</td><td>مسلم</td></tr><tr><td>من أفتى مسألة</td><td>جابر بن زيد</td><td>الربيع</td></tr><tr><td>لا ضرر ولا ضرار</td><td>ابن عباس</td><td>ابن ماجه</td></tr></tbody></table></div></div>'}
+var bag=[],st=I2.get("ppl",{n:0,o:0});
+function quiz(){if(!bag.length)P.forEach(function(p){p.r.forEach(function(r){if(!/^من (أزواج|كتّاب|الخلفاء)/.test(r[1])&&r[1].length>14)bag.push([p,r])})}),bag=I2.shuffle(bag);var x=bag.pop(),p=x[0],same=I2.shuffle(P.filter(function(o){return o!==p&&o.k===p.k})),oth=I2.shuffle(P.filter(function(o){return o.k!==p.k}));var os=same.concat(oth).slice(0,3);var txt=x[1][1];p.n.split(" ").forEach(function(w){if(w.length>3&&!/بنت|النبي/.test(w))txt=txt.split(w).join("…")});
+ $("qs").innerHTML='<span>صحيحة <b>'+st.o+'</b> من '+st.n+'</span>';var h=$("q");h.innerHTML="";h.appendChild(I2.mcq({q:txt,tag:"الدرس "+x[1][0],o:[p.n].concat(os.map(function(o){return o.n})),c:0,why:p.n+": "+x[1][1]},{on:function(ok){st.n++;if(ok)st.o++;I2.set("ppl",st);$("qs").innerHTML='<span>صحيحة <b>'+st.o+'</b> من '+st.n+'</span>';if(st.o===20)I2.done("ppl",15,"عرفت 20 شخصية");var r=document.createElement("div");r.className="row";r.style.marginTop="8px";r.innerHTML='<button type="button" class="btn">التالي</button>';r.firstChild.onclick=quiz;h.appendChild(r)}}))}
+var op={};I2.tabs($("tabs"),function(k){if(op[k])return;op[k]=1;if(k==="all")all();if(k==="les")les();if(k==="rel")rel();if(k==="quiz")quiz()});
+})();
+</script>
+<script src="dlx.js"></script>
+<script src="tm.js"></script>
+</body>
+</html>

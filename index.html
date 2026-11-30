@@ -75,12 +75,12 @@
 .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .subj{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;border-inline-start:5px solid var(--sc)}
 .subj:hover{border-color:var(--sc)}
-.subj.ar{--sc:#8f5a1e}.subj.isl{--sc:#4d6b45}
+.subj.ar{--sc:#8f5a1e}.subj.isl{--sc:#4d6b45}.subj.isl2{--sc:#7d4336}
 .subj .e{font-size:1.8rem}
 .subj b{font-family:var(--display);font-size:1.3rem;word-spacing:.15em}
 .subj span{color:var(--muted);font-size:.92rem}
 .subj .cnt{color:var(--sc);font-weight:700;font-size:.82rem}
-.doors.isl .door:hover{border-color:#4d6b45}
+.doors.isl .door:hover{border-color:#4d6b45}.doors.isl2 .door:hover{border-color:#7d4336}
 .back{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:600;font-size:.9rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer;align-self:flex-start;text-decoration:none}
 .hero-x.one{grid-template-columns:1fr}
 .view{display:flex;flex-direction:column;gap:14px;scroll-margin-top:80px}
@@ -111,7 +111,8 @@
   <h2 style="font-size:1.35rem">اختر المادة</h2>
   <div class="subjects">
     <a class="subj ar" href="#ar1"><span class="e">✒️</span><b>اللغة العربية (1)</b><span>النصوص، والأدب والنقد، والقراءة، والحفظ.</span><span class="cnt">11 أداة</span></a>
-    <a class="subj isl" href="#isl1"><span class="e">📗</span><b>العلوم الإسلامية (1)</b><span>القرآن الكريم، والحديث الشريف، والسيرة النبوية.</span><span class="cnt">6 أدوات</span></a>
+    <a class="subj isl" href="#isl1"><span class="e">📗</span><b>العلوم الإسلامية (1)</b><span>القرآن الكريم، والحديث الشريف، والسيرة النبوية.</span><span class="cnt">7 أدوات</span></a>
+    <a class="subj isl2" href="#isl2"><span class="e">📕</span><b>العلوم الإسلامية (2)</b><span>العقيدة، والفقه: الزكاة والحج والميراث.</span><span class="cnt">6 أدوات</span></a>
   </div>
   <div class="welcome" id="welcome">
     <h2 id="wTitle">أهلًا وسهلًا بك 👋</h2>
@@ -202,7 +203,7 @@
   <div class="doors isl">
     <a class="door" href="#isl1-learn"><span class="e">📗</span><b>أفهم الدروس</b><span>بطاقة لكل درس من الدروس الستة والعشرين.</span><span class="cnt">أداة واحدة · اضغط للفتح</span></a>
     <a class="door" href="#isl1-skill"><span class="e">🧭</span><b>أتقن طريقة الإجابة</b><span>مفاتيح الأسئلة العليا، ومدرّب المواقف.</span><span class="cnt">أداتان · اضغط للفتح</span></a>
-    <a class="door" href="#isl1-memo"><span class="e">🧠</span><b>أحفظ وأثبّت</b><span>سورة النور كاملة، والأحاديث الثمانية بالسند والمتن.</span><span class="cnt">أداة واحدة · اضغط للفتح</span></a>
+    <a class="door" href="#isl1-memo"><span class="e">🧠</span><b>أحفظ وأثبّت</b><span>سورة النور، والأحاديث الثمانية، والشخصيات والأدوار.</span><span class="cnt">أداتان · اضغط للفتح</span></a>
     <a class="door" href="#isl1-test"><span class="e">📝</span><b>أستعد للاختبار</b><span>تجميعة أسئلة الوزارة، واختبار تجريبي، وشكل الاختبار.</span><span class="cnt">أداتان · اضغط للفتح</span></a>
   </div>
   <div class="first"><b>أول مرة هنا؟ هذا ترتيب مقترح:</b><ol><li><a href="#isl1-test">شكل الاختبار</a></li><li><a href="isl-lessons.html">بطاقات الدروس</a></li><li><a href="isl-keys.html">مفاتيح الأسئلة</a></li><li><a href="isl-situations.html">مدرّب المواقف</a></li><li><a href="isl-memorize.html">الحفظ</a></li><li><a href="isl-bank.html">تجميعة الأسئلة</a></li><li><a href="isl-exam.html">اختبار تجريبي</a></li></ol></div>
@@ -220,12 +221,12 @@
 </section>
 <section class="sec panel" id="isl1-memo" data-view hidden>
   <header><h2>🧠 أحفظ وأثبّت</h2><p>العلوم الإسلامية (1): السؤال الأول 16 درجة كلها حفظ.</p></header>
-  <div class="tools"><a class="tl" href="isl-memorize.html" data-k="isl-memorize"><span class="e">🧠</span><span class="tx"><h3>الحفظ</h3><p>سورة النور في مقاطع قصيرة، والأحاديث الثمانية بالسند والمتن، مع تصحيح كلمة كلمة.</p></span></a></div>
+  <div class="tools"><a class="tl" href="isl-memorize.html" data-k="isl-memorize"><span class="e">🧠</span><span class="tx"><h3>الحفظ</h3><p>سورة النور في مقاطع قصيرة، والأحاديث الثمانية بالسند والمتن، مع تصحيح كلمة كلمة.</p></span></a><a class="tl" href="isl-people.html" data-k="isl-people"><span class="e">👥</span><span class="tx"><h3>الشخصيات والأدوار</h3><p>كل شخصية في الكتاب ودورها، مجتمعة أو حسب الدرس، والعلاقات بينها، وتدريب «من أنا؟».</p></span></a></div>
 </section>
 <section class="sec panel" id="isl1-test" data-view hidden>
   <header><h2>📝 أستعد للاختبار</h2><p>العلوم الإسلامية (1): أسئلة الوزارة الحقيقية مع إجاباتها.</p></header>
   <div class="tools">
-   <a class="tl" href="isl-bank.html" data-k="isl-bank"><span class="e">🗂️</span><span class="tx"><h3>تجميعة أسئلة الوزارة</h3><p>نحو 300 سؤال لكل الدروس: سهلة ومتوسطة وقدرات عليا، مع نماذج الحل. قابلة للتنزيل.</p></span></a>
+   <a class="tl" href="isl-bank.html" data-k="isl-bank"><span class="e">🗂️</span><span class="tx"><h3>تجميعة أسئلة الوزارة</h3><p>310 أسئلة لكل الدروس: سهلة ومتوسطة وقدرات عليا، مع نماذج الحل. قابلة للتنزيل.</p></span></a>
    <a class="tl" href="isl-exam.html" data-k="isl-exam"><span class="e">⏱️</span><span class="tx"><h3>اختبار تجريبي</h3><p>بشكل الوزارة: 70 درجة، ثلاث ساعات، وتصحيح بنموذج الإجابة.</p></span></a>
   </div>
   <div class="block" style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
@@ -240,6 +241,48 @@
     <div><i class="m6"></i><p><b>السيرة النبوية · 10</b><br>الوسطية، والزواج، والمرأة، والطفل، والبيئة.</p></div>
    </div>
    <div class="brief"><b class="t">معلومة توفّر وقتك</b><p>أسئلة كثيرة تتكرر حرفيًا بين السنوات، مثل «وترى كل أمة جاثية» و«خص الأنعام بالذكر». حلّ تجميعة الأسئلة كاملة قبل الاختبار.</p></div>
+  </div>
+</section>
+
+<section class="view" id="isl2" data-view hidden>
+  <button type="button" class="back" data-back="home">→ كل المواد</button>
+  <header class="hero" style="padding-top:8px"><p class="eyebrow">الصف الثاني عشر · الفصل الأول · لطلبة معاهد العلوم الإسلامية</p><h1>العلوم الإسلامية (2)</h1><p class="lede">العقيدة والفقه: 31 درسًا، واختبارات الوزارة من 2014/2015 إلى 2025/2026 مع نماذج إجاباتها.</p></header>
+  <h2 style="font-size:1.25rem">ماذا تريد الآن؟</h2>
+  <div class="doors isl2">
+    <a class="door" href="#isl2-learn"><span class="e">📕</span><b>أفهم الدروس</b><span>مختبر الميراث، ورحلة الحج، وميزان العقيدة.</span><span class="cnt">3 أدوات · اضغط للفتح</span></a>
+    <a class="door" href="#isl2-skill"><span class="e">🌾</span><b>أتقن طريقة الإجابة</b><span>مسائل الزكاة خطوة خطوة مع بيان الخطأ.</span><span class="cnt">أداة واحدة · اضغط للفتح</span></a>
+    <a class="door" href="#isl2-memo"><span class="e">🧠</span><b>أحفظ وأثبّت</b><span>بطاقة لكل درس: عرّف، عدّد، علّل، دلّل، مع مراجعة متباعدة.</span><span class="cnt">أداة واحدة · اضغط للفتح</span></a>
+    <a class="door" href="#isl2-test"><span class="e">📝</span><b>أستعد للاختبار</b><span>بنك أسئلة لكل درس، واختبار تجريبي، والاختبارات النهائية.</span><span class="cnt">أداة واحدة بثلاثة أقسام</span></a>
+  </div>
+  <div class="first"><b>أول مرة هنا؟ هذا ترتيب مقترح:</b><ol><li><a href="isl2-center.html#shape">شكل الاختبار</a></li><li><a href="isl2-lessons.html">بطاقات الدروس</a></li><li><a href="isl2-mizan.html">ميزان العقيدة</a></li><li><a href="isl2-zakat.html">مدرّب الزكاة</a></li><li><a href="isl2-hajj.html">رحلة الحج</a></li><li><a href="isl2-mirath.html">مختبر الميراث</a></li><li><a href="isl2-center.html#mock">اختبار تجريبي</a></li></ol></div>
+</section>
+<section class="sec panel" id="isl2-learn" data-view hidden>
+  <header><h2>📕 أفهم الدروس</h2><p>العلوم الإسلامية (2): الوحدات التي تحتاج فهمًا قبل الحفظ.</p></header>
+  <div class="tools">
+   <a class="tl" href="isl2-mirath.html" data-k="isl2-mirath"><span class="e">⚖️</span><span class="tx"><h3>مختبر الميراث</h3><p>شجرة عائلة تفاعلية: الحجب، والنصيب وسببه، وأصل المسألة، والتصحيح، وتدريب على قوالب الوزارة.</p></span></a>
+   <a class="tl" href="isl2-hajj.html" data-k="isl2-hajj"><span class="e">🕋</span><span class="tx"><h3>رحلة الحج</h3><p>خريطة المواقيت، وأنواع الإحرام، والحج يومًا بيوم، ومواقف «ماذا تفعل لو؟».</p></span></a>
+   <a class="tl" href="isl2-mizan.html" data-k="isl2-mizan"><span class="e">🧭</span><span class="tx"><h3>ميزان العقيدة</h3><p>فرّق بين المتشابهات، وصنّف الآيات والمواقف، واستنتج كما تسأل الوزارة.</p></span></a>
+  </div>
+</section>
+<section class="sec panel" id="isl2-skill" data-view hidden>
+  <header><h2>🌾 أتقن طريقة الإجابة</h2><p>العلوم الإسلامية (2): مسائل الحساب والمواقف.</p></header>
+  <div class="tools">
+   <a class="tl" href="isl2-zakat.html" data-k="isl2-zakat"><span class="e">🌾</span><span class="tx"><h3>مدرّب الزكاة</h3><p>مسائل لا تنتهي في تسعة أبواب بثلاثة مستويات، ويقول لك أين أخطأت.</p></span></a>
+   <a class="tl" href="isl2-mirath.html#exam" data-k="isl2-mirath"><span class="e">⚖️</span><span class="tx"><h3>قوالب أسئلة الميراث</h3><p>النصيب مع التعليل، والحاجب والمحجوب، والأصل ونوع العصبة، والتصحيح.</p></span></a>
+   <a class="tl" href="isl2-mizan.html#apply" data-k="isl2-mizan"><span class="e">🧭</span><span class="tx"><h3>كيف تتمثل؟</h3><p>أسئلة الوزارة التي تطلب موقفك وتطبيقك في العقيدة والأخلاق.</p></span></a>
+  </div>
+</section>
+<section class="sec panel" id="isl2-memo" data-view hidden>
+  <header><h2>🧠 أحفظ وأثبّت</h2><p>العلوم الإسلامية (2): ما تعرفه يعود إليك بعد أيام، وما تنساه يعود قريبًا.</p></header>
+  <div class="tools"><a class="tl" href="isl2-lessons.html" data-k="isl2-lessons"><span class="e">📕</span><span class="tx"><h3>بطاقات الدروس</h3><p>31 بطاقة قابلة للتنزيل، و447 سؤال استرجاع، ومراجعة اليوم، ونقاط ضعفك.</p></span></a></div>
+</section>
+<section class="sec panel" id="isl2-test" data-view hidden>
+  <header><h2>📝 أستعد للاختبار</h2><p>العلوم الإسلامية (2): كل أسئلة الوزارة مع نماذجها، وتُطبع بشكل ورقة الاختبار.</p></header>
+  <div class="tools">
+   <a class="tl" href="isl2-center.html#bank" data-k="isl2-center"><span class="e">🗂️</span><span class="tx"><h3>بنك الأسئلة</h3><p>أسئلة الوزارة تحت كل درس، مع أخطائك واختبار سريع.</p></span></a>
+   <a class="tl" href="isl2-center.html#mock" data-k="isl2-center"><span class="e">⏱️</span><span class="tx"><h3>اختبار تجريبي</h3><p>70 درجة بتوزيع الوزارة، يتغير كل مرة، ويبيّن دروسك الضعيفة.</p></span></a>
+   <a class="tl" href="isl2-center.html#finals" data-k="isl2-center"><span class="e">📚</span><span class="tx"><h3>الاختبارات النهائية</h3><p>14 اختبارًا كاملًا مع نماذجها الرسمية، وما يخص الفصل من اختباري 2020/2021.</p></span></a>
+   <a class="tl" href="isl2-center.html#shape" data-k="isl2-center"><span class="e">📊</span><span class="tx"><h3>شكل الاختبار</h3><p>توزيع الدرجات على الأسئلة والوحدات في كل السنوات.</p></span></a>
   </div>
 </section>
 
@@ -271,8 +314,8 @@ if(TMok&&s){var $=function(id){return document.getElementById(id)};
  $("wBtn").textContent=s.admin?"لوحة المدير":"لوحتي";$("wBtn").href=s.admin?"admin.html":"profile.html";$("wBtn2").textContent="أكمل المذاكرة";}
 // التنقل بثلاثة مستويات في نفس الصفحة: المادة ← أقسامها ← أدوات القسم
 var heroEls=document.querySelectorAll(".hero-x,.salawat,.basmala"),views=[].slice.call(document.querySelectorAll("[data-view]"));
-function parentOf(id){var m=id.match(/^(ar1|isl1)-/);return m?m[1]:"home"}
-views.forEach(function(v){if(v.classList.contains("panel")){var p=parentOf(v.id),b=document.createElement("button");b.type="button";b.className="back";b.textContent="→ أقسام "+(p==="isl1"?"العلوم الإسلامية (1)":"اللغة العربية (1)");b.onclick=function(){location.hash=p};v.insertBefore(b,v.firstChild)}});
+function parentOf(id){var m=id.match(/^(ar1|isl1|isl2)-/);return m?m[1]:"home"}
+views.forEach(function(v){if(v.classList.contains("panel")){var p=parentOf(v.id),b=document.createElement("button");b.type="button";b.className="back";b.textContent="→ أقسام "+(p==="isl2"?"العلوم الإسلامية (2)":p==="isl1"?"العلوم الإسلامية (1)":"اللغة العربية (1)");b.onclick=function(){location.hash=p};v.insertBefore(b,v.firstChild)}});
 document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=function(){location.hash=b.getAttribute("data-back")}});
 function show(id){if(!views.some(function(v){return v.id===id}))id="home";
  views.forEach(function(v){v.hidden=v.id!==id});

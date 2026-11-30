@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدرّب الزكاة · العلوم الإسلامية (2)</title>
+<meta name="description" content="مدرّب مسائل الزكاة: الذهب والفضة والتجارة والمستغلات والزروع والأنعام وزكاة الفطر، بمستويات ثلاثة وبيان الخطأ خطوة خطوة. العلوم الإسلامية (2) · الصف الثاني عشر · معاهد العلوم الإسلامية">
+<meta property="og:title" content="مدرّب الزكاة · العلوم الإسلامية (2)">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="isl.css">
+<link rel="stylesheet" href="isl2.css">
+</head>
+<body data-tool="isl2-zakat">
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">طريق المئة</a>
+  <nav aria-label="أقسام الموقع"><a href="isl2-zakat.html" aria-current="page">مدرّب الزكاة</a></nav>
+</div></header>
+<div class="wrap">
+<header class="hero"><p class="eyebrow">العلوم الإسلامية (2) · أتقن طريقة الإجابة · الدروس 17–21</p><h1>مدرّب الزكاة</h1>
+ <div class="brief"><b class="t">باختصار</b><p>كل مسألة زكاة ثلاثة أسئلة: <b>هل بلغ النصاب؟ كم المقدار؟ كم الناتج؟</b> المدرّب يعطيك مسائل لا تنتهي، ويقول لك أين أخطأت بالضبط.</p></div></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="train">المدرّب</button><button data-t="who">لمن تُعطى؟</button><button data-t="sit">مواقف الوزارة</button><button data-t="rules">القواعد</button></div>
+<section class="pane" data-pane="train">
+ <div class="box"><div class="chips" id="cats"></div><div class="row sb"><div class="chips" id="lv"></div><span class="stat" id="st"></span></div></div>
+ <div id="q"></div>
+ <div class="box" id="errB" hidden><h3>أكثر ما تخطئ فيه</h3><div id="errs"></div></div>
+</section>
+<section class="pane" data-pane="who" hidden><div class="box"><div class="row sb"><h2>تحل له الزكاة أو لا تحل؟</h2><span class="stat" id="whS"></span></div><div id="whQ"></div></div></section>
+<section class="pane" data-pane="sit" hidden><div class="box"><h2>مواقف الزكاة في اختبارات الوزارة</h2><p class="kbd">أجب أولًا، ثم اكشف نموذج الإجابة.</p></div><div id="sitO" class="pane"></div></section>
+<section class="pane" data-pane="rules" hidden><div data-dl="قواعد الزكاة" data-dl-src="#rb"></div><div id="rb" class="pane"></div></section>
+</main>
+<footer class="site">الأنصبة والمقادير من كتاب العلوم الإسلامية (2)، الدروس 17–21. مسائل المدرّب تدريبية على قواعد الكتاب، ومواقف الوزارة منقولة من الاختبارات مع نماذجها.</footer>
+</div>
+<script src="isl2-exams-data.js"></script>
+<script src="isl2.js"></script>
+<script>
+(function(){
+var $=I2.$,esc=I2.esc,R=I2.rnd,P=I2.pick;
+function fmt(x){return String(Math.round(x*1000)/1000)}
+function near(a,b){return Math.abs(a-b)<Math.max(.02,Math.abs(b)*.002)}
+/* ===== الأنعام ===== */
+var CM=[[25,35,"بنت مخاض (أو ابن لبون)","حولية"],[36,45,"بنت لبون","ثنية"],[46,60,"حقة","رباعية"],[61,75,"جذعة","سداسية"],[76,90,"بنتا لبون","ثنيتان"],[91,120,"حقتان","رباعيتان"]];
+var SH=["","شاة واحدة","شاتان","ثلاث شياه","أربع شياه","خمس شياه","ست شياه","سبع شياه","ثماني شياه","تسع شياه"];
+function camel(n,cow){var c=cow?3:2;if(n<5)return "لا زكاة فيها";if(n<25)return SH[Math.floor(n/5)];for(var i=0;i<CM.length;i++)if(n>=CM[i][0]&&n<=CM[i][1])return CM[i][c];
+ var t=Math.floor(n/10)*10;for(var b=0;b<=t/50;b++){if((t-50*b)%40===0){var a=(t-50*b)/40;return combo(a,b,cow)}}return ""}
+function combo(a,b,cow){var A=cow?["ثنية","ثنيتان","ثنيات"]:["بنت لبون","بنتا لبون","بنات لبون"],B=cow?["رباعية","رباعيتان","رباعيات"]:["حقة","حقتان","حقاق"];function w(n,x){return n===1?x[0]:n===2?x[1]:n+" "+x[2]}return [b?w(b,B):"",a?w(a,A):""].filter(Boolean).join(" و")}
+function sheep(n){return n<40?"لا زكاة فيها":n<=120?SH[1]:n<=200?SH[2]:n<400?SH[3]:(Math.floor(n/100)<10?SH[Math.floor(n/100)]:Math.floor(n/100)+" شياه")}
+function anim(t,n,cow,lv){var f=t==="sheep"?sheep:function(x){return camel(x,cow)},a=f(n),pool=[];(t==="sheep"?[20,45,130,210,250,405,520,615]:[3,6,11,16,22,30,40,50,65,80,100,121,130,140,150,160,170,180]).forEach(function(x){var v=f(x);if(v!==a&&pool.indexOf(v)<0)pool.push(v)});
+ return {o:[a].concat(I2.shuffle(pool).slice(0,3)),c:0,a:a}}
+/* ===== المولّدات: تعيد {q, steps:[...], ans, unit, errs:[[قيمة,تشخيص]], mc?} ===== */
+var G={
+gold:{t:"الذهب والفضة",f:function(lv){var s=lv>1&&Math.random()<.5,nis=s?595:85,w=lv===1?P([0,1])?R(nis+5,nis*4):R(Math.floor(nis*.4),nis-5):R(Math.floor(nis*.5),nis*5),pr=s?P([.5,1]):P([10,15,20,25]),nm=s?"الفضة":"الذهب";
+ var money=lv>1;var v=w>=nis?(money?w*pr/40:w/40):0;
+ return {q:(lv===3?"تملك امرأة حليًّا تلبسه وزنه ":"تملك امرأة ")+"("+w+") غرامًا من "+nm+(money?"، وقيمة الغرام "+pr+" ريال":"")+"، وحال عليها الحول. كم زكاتها"+(money?" بالريال؟":" بالغرام؟"),ans:v,unit:money?"ريال":"غرام",zero:w<nis,steps:["نصاب "+nm+" "+nis+" غرامًا، وعندها "+w+(w>=nis?": بلغ النصاب.":": لم يبلغ النصاب، فلا زكاة.")].concat(w>=nis?[(money?"القيمة: "+w+" × "+pr+" = "+fmt(w*pr)+" ريال. ":"")+"المقدار ربع العشر (÷40): "+(money?fmt(w*pr):w)+" ÷ 40 = "+fmt(v)]:[]).concat(lv===3?["الحلي يزكى سواء كان ملبوسًا أو غير ملبوس."]:[]),
+ errs:[[(money?w*pr:w)/10,"قسمت على 10 (عشر الزروع). النقدان ربع العشر ÷40."],[(money?w*pr:w)/20,"قسمت على 20. النقدان ÷40."],[w/40,money?"حسبت بالغرامات، والمطلوب بالريال.":""],[w*pr/40,"المال لم يبلغ النصاب، فلا زكاة فيه."],[w/40,"لم يبلغ النصاب."],[w*pr*.25,"ربع العشر 2.5% وليس 25%."]]}}},
+money:{t:"النقود والتجارة",f:function(lv){var g=P([20,25,30]),nis=85*g;
+ if(lv===1){var m=P([2000,3000,4000,5000,6000,8000,10000,12000]);return {q:"يملك رجل ("+m+") ريال عماني حال عليها الحول (وقد بلغت النصاب). كم زكاتها؟",ans:m/40,unit:"ريال",steps:["بلغ النصاب.","ربع العشر: "+m+" ÷ 40 = "+m/40],errs:[[m/10,"هذا العشر. النقود ÷40."],[m/20,"هذا نصف العشر. النقود ÷40."],[m/4,"25% خطأ؛ ربع العشر 2.5%."],[m/100,"ليست 1%؛ بل 2.5% (÷40)."]]}}
+ if(lv===2){var mm=R(6,60)*100,ok=mm>=nis;return {q:"يملك رجل ("+mm+") ريال حال عليها الحول، وغرام الذهب اليوم بـ("+g+") ريالًا. كم زكاتها؟",ans:ok?mm/40:0,zero:!ok,unit:"ريال",steps:["نصاب النقود قيمة 85 غرام ذهب: 85 × "+g+" = "+nis+" ريال.",ok?"المال بلغ النصاب.":"المال أقل من النصاب، فلا زكاة."].concat(ok?["الزكاة: "+mm+" ÷ 40 = "+fmt(mm/40)]:[]),errs:[[mm/40,"لم تتحقق من النصاب: 85 × "+g+" = "+nis+"."],[mm/10,"هذا العشر. النقود ÷40."]]}}
+ var goods=R(4,30)*1000,cash=R(1,6)*500,fur=R(2,9)*200,car=R(2,6)*1000;return {q:"تاجر عنده بضاعة للبيع قيمتها ("+goods+") ريال، ورفوف وأدوات كهربائية قيمتها ("+fur+") ريال، وسيارة نقل للمحل قيمتها ("+car+") ريال، ونقود ("+cash+") ريال، وحال الحول. كم زكاته؟",ans:(goods+cash)/40,unit:"ريال",steps:["يُقوَّم المعد للبيع فقط؛ لا تحسب الرفوف والأدوات ووسائل النقل.","الوعاء: "+goods+" + "+cash+" = "+(goods+cash),"الزكاة: "+(goods+cash)+" ÷ 40 = "+fmt((goods+cash)/40)],errs:[[(goods+cash+fur+car)/40,"حسبت الرفوف والسيارة، وهي لا تعد للبيع."],[(goods+cash+fur)/40,"حسبت الرفوف والأدوات، وهي لا تعد للبيع."],[(goods+cash+car)/40,"حسبت وسيلة النقل، وهي لا تعد للبيع."],[goods/40,"نسيت ضم النقود."],[(goods+cash)/10,"هذا العشر. التجارة ÷40."]]}}},
+must:{t:"المستغلات",f:function(lv){var n=R(2,lv===1?5:12),r=P([100,120,150,200,250]),price=R(8,30)*10000,y=n*r*12,o=lv===3?R(2,9)*500:0;
+ if(lv===1){var inc=R(2,9)*1000;return {q:"يملك رجل سيارة أجرة قيمتها (8000) ريال، وبقي عنده من دخلها آخر الحول ("+inc+") ريال (بالغة النصاب). كم زكاته؟",ans:inc/40,unit:"ريال",steps:["المستغلات: الزكاة في الدخل لا في العين.",inc+" ÷ 40 = "+inc/40],errs:[[(inc+8000)/40,"أضفت قيمة السيارة؛ الزكاة في دخلها فقط."],[8000/40,"زكيت قيمة السيارة؛ الزكاة في دخلها."]]}}
+ return {q:"يملك رجل عمارة قيمتها ("+price+") ريال فيها ("+n+") شقق، إيجار الشقة ("+r+") ريال شهريًا، وبقي دخل السنة كاملًا"+(o?"، وعنده مال آخر ("+o+") ريال حال عليه الحول":"")+". كم زكاته؟ (الذهب بلغ نصابه)",ans:(y+o)/40,unit:"ريال",steps:["الزكاة في العائد لا في عين العمارة.","دخل السنة: "+n+" × "+r+" × 12 = "+y].concat(o?["يضم المال الآخر: "+y+" + "+o+" = "+(y+o)]:[]).concat(["الزكاة: "+(y+o)+" ÷ 40 = "+fmt((y+o)/40)]),errs:[[(y+price+o)/40,"أضفت قيمة العمارة؛ العين لا زكاة فيها."],[(y+price)/40,"أضفت قيمة العمارة؛ العين لا زكاة فيها."],[price/40,"زكيت قيمة العمارة؛ الزكاة في دخلها."],[n*r/40,"حسبت شهرًا واحدًا؛ اضرب في 12."],[y/40,o?"نسيت ضم المال الآخر.":""]]}}},
+grain:{t:"الزروع",f:function(lv){var k=P([["القمح",653],["الأرز",615]]),unit=lv===3?P(["كغ","وسق","صاع"]):"كغ",ir=P([["بماء السماء",10],["بماء العيون",10],["بماء الأفلاج والأنهار",10],["بالمضخات",20],["بالآلات",20]]),nis=unit==="كغ"?k[1]:unit==="وسق"?5:300,q=unit==="كغ"?(Math.random()<.3?R(3,6)*100:R(7,40)*100):unit==="وسق"?R(3,14):R(20,80)*10,ok=q>=nis,v=ok?q/ir[1]:0;
+ return {q:"جنى مزارع ("+q+") "+unit+" من "+k[0]+" المسقي "+ir[0]+". كم زكاته؟",ans:v,zero:!ok,unit:unit,steps:["نصاب "+k[0]+" خمسة أوسق = 300 صاع"+(unit==="كغ"?" ≈ "+k[1]+" كغ":"")+"، وعنده "+q+" "+unit+(ok?": بلغ النصاب.":": لم يبلغ النصاب، فلا زكاة.")].concat(ok?[ir[1]===10?"سُقي بلا كلفة: العشر (÷10).":"سُقي بكلفة الآلات: نصف العشر (÷20).",q+" ÷ "+ir[1]+" = "+fmt(v)]:[]).concat(["لا يشترط الحول: «وآتوا حقه يوم حصاده»."]),errs:[[q/(ir[1]===10?20:10),ok?(ir[1]===10?"قسمت على 20؛ المسقي بلا كلفة فيه العشر ÷10.":"قسمت على 10؛ المسقي بالمضخات فيه نصف العشر ÷20."):"لم يبلغ النصاب."],[q/40,"÷40 للنقود والتجارة؛ الزروع ÷10 أو ÷20."],[q/ir[1],"لم يبلغ النصاب، فلا زكاة."]]}}},
+camel:{t:"الإبل",f:function(lv){var n=lv===1?R(3,35):lv===2?R(25,120):R(100,185),m=anim("camel",n,false);return {q:"يملك رجل ("+n+") من الإبل السائمة حال عليها الحول. ماذا يخرج؟",mc:m,steps:[n<5?"نصاب الإبل خمس.":n<25?"في كل خمس شاة: "+n+" ÷ 5 = "+Math.floor(n/5)+".":n<=120?"انظر جدول الإبل: "+m.a+".":"بعد 121: في كل 40 بنت لبون وفي كل 50 حقة. نأخذ "+Math.floor(n/10)*10+" ونقسمها."]}}},
+cow:{t:"البقر",f:function(lv){var n=lv===1?R(3,35):lv===2?R(25,120):R(100,185),m=anim("cow",n,true);return {q:"يملك رجل ("+n+") من البقر السائمة حال عليها الحول. ماذا يخرج؟",mc:m,steps:[n<5?"نصاب البقر خمس كالإبل.":n<25?"البقر كالإبل: في كل خمس شاة.":n<=120?"زكاة البقر كالإبل: "+m.a+".":"بعد 121: في كل 40 ثنية وفي كل 50 رباعية."]}}},
+sheep:{t:"الغنم",f:function(lv){var n=lv===1?R(25,210):lv===2?R(100,420):R(190,760),m=anim("sheep",n);
+ if(lv===3&&Math.random()<.35)return {q:"اشترى رجل ("+R(20,38)+") شاة ليتاجر بها، وبلغت قيمتها النصاب وحال الحول. كيف يزكيها؟",mc:{o:["زكاة عروض التجارة","زكاة الغنم: شاة","لا زكاة فيها لأنها دون الأربعين","العشر"],c:0},steps:["الأنعام المتخذة للتجارة تزكى زكاة عروض التجارة."]};
+ return {q:"يملك رجل ("+n+") من الغنم السائمة حال عليها الحول. ماذا يخرج؟",mc:m,steps:["40–120 شاة، 121–200 شاتان، 201–399 ثلاث شياه، 400 فأكثر في كل مائة شاة."]}}},
+fitr:{t:"زكاة الفطر",f:function(lv){var w=R(1,lv>1?2:1),k=R(2,9),sv=R(0,1),ind=lv>1?R(0,3):0,mar=lv>1?R(0,2):0,fet=lv>2?R(0,1):0,par=lv>2?R(0,2):0,v=1+w+k+par;
+ var L=[];if(w)L.push(w===1?"زوجة":"زوجتان");L.push(k+" أولاد يعولهم");if(ind)L.push((ind===1?"ابن مستقل عنه في السكنى":ind===2?"ابنان مستقلان عنه في السكنى":ind+" أبناء مستقلون عنه في السكنى"));if(mar)L.push(mar===1?"ابنة متزوجة":"ابنتان متزوجتان");if(sv)L.push("عاملة منزل");if(par)L.push(par===1?"أم يعولها":"أبوان يعولهما");if(fet)L.push("وزوجته حامل");
+ var all=1+w+k+sv+ind+mar+par+fet;
+ return {q:"لدى سالم: "+L.join("، ")+". كم صاعًا يخرج عن زكاة الفطر؟",ans:v,unit:"صاع",steps:["يخرج عن نفسه (1) وزوجاته ("+w+") وأولاده الذين يعولهم ("+k+")"+(par?" ووالديه الذين يعولهم ("+par+")":"")+" = "+v+" أصوع."].concat(sv?["لا تجب عن عاملة المنزل."]:[]).concat(ind||mar?["لا تجب عن الأبناء المستقلين ولا الابنة المتزوجة."]:[]).concat(fet?["لا تجب عن الجنين."]:[]),errs:[[v-1,"نسيت نفسه."],[v+sv,sv?"لا تجب عن عاملة المنزل.":""],[all,"حسبت من لا يعولهم."],[v+ind+mar,"لا تجب عن المستقلين والمتزوجة."],[v+fet,"لا تجب عن الجنين."]]}}}
+};
+var KS=Object.keys(G),cat="mix",lv=I2.get("zk.lv",1),S=I2.get("zk.s",{n:0,o:0,r:0}),ER=I2.get("zk.err",{}),CS=I2.get("zk.c",{});
+function head(){$("cats").innerHTML=[["mix","مختلط"]].concat(KS.map(function(k){return [k,G[k].t]})).map(function(x){var c=CS[x[0]];return '<button type="button" data-k="'+x[0]+'" aria-pressed="'+(x[0]===cat)+'">'+x[1]+(c?'<small>'+c.o+'/'+c.n+'</small>':'')+'</button>'}).join("");$("lv").innerHTML=["سهل","متوسط","متقدم"].map(function(t,i){return '<button type="button" data-l="'+(i+1)+'" aria-pressed="'+(lv===i+1)+'">'+t+'</button>'}).join("");$("st").innerHTML='<span>حللت <b>'+S.n+'</b></span><span>صحيحة <b>'+S.o+'</b></span><span>متتالية <b>'+S.r+'</b></span>';var es=Object.keys(ER).sort(function(a,b){return ER[b]-ER[a]}).slice(0,4);$("errB").hidden=!es.length;$("errs").innerHTML=es.map(function(e){return '<p>• '+esc(e)+' <span class="kbd">('+ER[e]+')</span></p>'}).join("")}
+function rec(k,ok,er){S.n++;CS[k]=CS[k]||{n:0,o:0};CS[k].n++;if(ok){S.o++;S.r++;CS[k].o++}else S.r=0;if(er)ER[er]=(ER[er]||0)+1;I2.set("zk.s",S);I2.set("zk.c",CS);I2.set("zk.err",ER);if(S.r===10)I2.done("zk.10",25,"عشر مسائل زكاة متتالية صحيحة 🏅");head()}
+function nq(){head();var k=cat==="mix"?P(KS):cat,q=G[k].f(lv),h=$("q");h.innerHTML='<div class="box"><span class="sw y" style="align-self:flex-start">'+G[k].t+'</span><p class="prob">'+esc(q.q)+'</p><div data-b></div><div data-f aria-live="polite"></div></div>';var b=h.querySelector("[data-b]"),f=h.querySelector("[data-f]");
+ function sol(ok,msg){f.innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✓ صحيح.":"✗ "+esc(msg||"ليست صحيحة."))+'</div><ol class="steps-list" style="margin:8px 0">'+q.steps.map(function(s){return '<li><span>'+esc(s)+'</span></li>'}).join("")+'</ol><div class="row"><button type="button" class="btn">مسألة أخرى</button></div>';f.querySelector(".btn").onclick=nq}
+ if(q.mc){b.appendChild(I2.mcq({o:q.mc.o,c:q.mc.c},{on:function(ok,i){rec(k,ok,ok?null:"زكاة "+G[k].t+": راجع الجدول");sol(ok,"الصواب: "+q.mc.o[q.mc.c])}}));return}
+ b.innerHTML='<div class="row"><label>الزكاة = <input class="num-in" inputmode="decimal" aria-label="الزكاة"></label><span>'+q.unit+'</span><button type="button" class="btn" data-ok>تحقّق</button><button type="button" class="btn ghost" data-no>لا زكاة فيها</button></div>';
+ var inp=b.querySelector("input");function chk(val){var ok=q.zero?val===0:near(val,q.ans),msg="",er=null;if(!ok){var e=(q.errs||[]).filter(function(x){return x[1]&&near(val,x[0])})[0];if(val===0&&!q.zero)msg="المال بلغ النصاب ففيه زكاة.";else if(e)msg=e[1];else msg="راجع الخطوات.";er=e?e[1]:(val===0?"ظننت أن لا زكاة وقد بلغ النصاب":null)}b.querySelectorAll("button,input").forEach(function(x){x.disabled=true});inp.classList.add(ok?"ok":"no");if(ok)I2.good(null,3,h);else I2.bad(h);rec(k,ok,er);sol(ok,msg)}
+ b.querySelector("[data-ok]").onclick=function(){var v=parseFloat(String(inp.value).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace("٫",".").replace(",","."));if(isNaN(v)){I2.bad(inp);return}chk(v)};b.querySelector("[data-no]").onclick=function(){chk(0)};inp.onkeydown=function(e){if(e.key==="Enter")b.querySelector("[data-ok]").click()}}
+$("cats").onclick=function(e){var b=e.target.closest("button");if(b){cat=b.dataset.k;nq()}};$("lv").onclick=function(e){var b=e.target.closest("button");if(b){lv=+b.dataset.l;I2.set("zk.lv",lv);nq()}};
+/* ===== لمن تعطى ===== */
+var W=[["رجل لا يملك قوت يومه",1,"من الفقراء"],["رجل يملك قليلًا لا يكفيه",1,"من المساكين"],["موظف يجمع الزكاة وهو غني",1,"من العاملين عليها ولو كان غنيًا"],["رجل أسلم قريبًا ولم يرسخ الإيمان في قلبه",1,"من المؤلفة قلوبهم (أوقف عمر سهمهم لما قويت شوكة الإسلام)"],["مدين عجز عن دينه الذي تحمله في أعمال البر",1,"من الغارمين"],["تاجر احترق محله فلحقته ديون",1,"من الغارمين: وقع في كارثة"],["مدين بسبب الإسراف والمعصية",0,"الغارم في معصية أو إسراف لا يعطى"],["مسافر انقطع عن ماله وهو غني في بلده",1,"ابن السبيل، يعطى بقدر ما يبلغه وطنه"],["شاب قوي قادر على الكسب",0,"«ولا لذي مرة سوي»"],["عامل فقير غير مسلم",0,"الزكاة خاصة بالمسلمين"],["زوجة المزكي الفقيرة",0,"نفقتها واجبة على زوجها"],["أب المزكي المحتاج",0,"نفقته واجبة على ابنه"],["زوج فقير تعطيه زوجته زكاتها",1,"يجوز؛ لأنها غير ملزمة بالنفقة عليه"],["رجل غني",0,"«لا تحل الصدقة لغني»"],["فقير من آل بيت النبي ﷺ",0,"«إنا آل محمد لا تحل لنا الصدقة»"],["فقير من أشراف قبيلة قريش (ليس من بني هاشم)",1,"يحل صرفها لمن كان فقيرًا من أشراف قريش (2015/2016)"],["شراء أسلحة للمجاهدين",1,"في سبيل الله"],["بناء مدرسة أو مستشفى لتقوية المسلمين",1,"في سبيل الله (كما في الكتاب)"],["وليمة عزاء",0,"ليست من المصارف الثمانية"],["ملحد فقير",0,"لا تحل للكفرة والملاحدة ولو كانوا من أهل الذمة"]];
+var bag=[],wS=I2.get("zk.w",{n:0,o:0});
+function whq(){if(!bag.length)bag=I2.shuffle(W);var x=bag.pop(),h=$("whQ");$("whS").innerHTML='<span>صحيحة <b>'+wS.o+'</b> من '+wS.n+'</span>';h.innerHTML="";h.appendChild(I2.mcq({q:x[0],o:["تحل له / تصرف فيه","لا تحل له / لا تصرف فيه"],c:x[1]?0:1,why:x[2]},{keep:1,on:function(ok){wS.n++;if(ok)wS.o++;I2.set("zk.w",wS);$("whS").innerHTML='<span>صحيحة <b>'+wS.o+'</b> من '+wS.n+'</span>';var r=document.createElement("div");r.className="row";r.style.marginTop="8px";r.innerHTML='<button type="button" class="btn">التالي</button>';r.firstChild.onclick=whq;h.appendChild(r)}}))}
+/* ===== مواقف الوزارة ===== */
+function sit(){var h="",s={};window.ISL2_EXAMS.forEach(function(e){e.q.forEach(function(q){if(q.l>=17&&q.l<=20&&q.t==="es"&&q.sk==="a"&&!s[q.q]){s[q.q]=1;h+='<details class="qx"><summary><span class="qt">'+esc(q.q)+'</span><span class="tags"><span class="sw y">'+e.y+' '+(e.r===1?"د1":"د2")+'</span></span><span class="reveal">اضغط لرؤية نموذج الوزارة</span></summary><div class="aw"><p>'+esc(q.a)+'</p></div></details>'}})});$("sitO").innerHTML=h}
+/* ===== القواعد ===== */
+$("rb").innerHTML='<div class="box"><h2>الأنصبة والمقادير</h2><div class="t2"><table><thead><tr><th>الصنف</th><th>النصاب</th><th>المقدار</th><th>الوقت</th></tr></thead><tbody><tr><td><b>الذهب</b></td><td>85 غرامًا</td><td>ربع العشر ÷40</td><td>تمام الحول</td></tr><tr><td><b>الفضة</b></td><td>595 غرامًا</td><td>÷40</td><td>تمام الحول</td></tr><tr><td><b>النقود وعروض التجارة</b></td><td>قيمة 85 غرام ذهب</td><td>÷40 (بلا الرفوف والأثاث ووسائل النقل)</td><td>تمام الحول</td></tr><tr><td><b>المستغلات</b></td><td>قيمة 85 غرام ذهب</td><td>÷40 من الدخل لا العين</td><td>تمام الحول</td></tr><tr><td><b>الزروع</b></td><td>5 أوسق = 300 صاع (قمح 653 كغ، أرز 615 كغ)</td><td>بلا كلفة ÷10، بالآلات ÷20</td><td>يوم الحصاد</td></tr><tr><td><b>الفطر</b></td><td>—</td><td>صاع عن كل من يعوله</td><td>من غروب آخر رمضان إلى قبل صلاة العيد</td></tr></tbody></table></div></div><div class="box"><h2>الإبل والبقر</h2><div class="t2"><table><thead><tr><th>العدد</th><th>الإبل</th><th>البقر</th></tr></thead><tbody><tr><td>5–24</td><td>شاة عن كل خمس</td><td>شاة عن كل خمس</td></tr>'+CM.map(function(c){return '<tr><td>'+c[0]+'–'+c[1]+'</td><td>'+c[2]+'</td><td>'+c[3]+'</td></tr>'}).join("")+'<tr><td>121 فأكثر</td><td>كل 40 بنت لبون، كل 50 حقة</td><td>كل 40 ثنية، كل 50 رباعية</td></tr></tbody></table></div></div><div class="box"><h2>الغنم</h2><div class="t2"><table><tbody><tr><td>40–120</td><td>شاة</td></tr><tr><td>121–200</td><td>شاتان</td></tr><tr><td>201–399</td><td>ثلاث شياه</td></tr><tr><td>400 فأكثر</td><td>في كل مائة شاة</td></tr></tbody></table></div><p class="srcnote">شروط زكاة الأنعام: سائمة، مستغناة عن الأمهات، ليست للحمل (قتوبة)، ليست للركوب (جارة).</p></div>';
+window.__zk={G:G,camel:camel,sheep:sheep,near:near};
+var op={};I2.tabs($("tabs"),function(k){if(op[k])return;op[k]=1;if(k==="train")nq();if(k==="who")whq();if(k==="sit")sit()});
+})();
+</script>
+<script src="dlx.js"></script>
+<script src="tm.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بطاقات الدروس · العلوم الإسلامية (2)</title>
+<meta name="description" content="بطاقة لكل درس من 31 درسًا في العلوم الإسلامية (2): عرّف، عدّد، وضّح، علّل، دلّل، قارن، مع استرجاع ومراجعة متباعدة. الصف الثاني عشر · معاهد العلوم الإسلامية">
+<meta property="og:title" content="بطاقات الدروس · العلوم الإسلامية (2)">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="isl.css">
+<link rel="stylesheet" href="isl2.css">
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.lgrid a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px}
+.lgrid a:hover{border-color:var(--accent)}
+.lgrid .no{flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.lgrid .tx{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.lgrid .progress{height:5px}
+.unit2{display:flex;flex-direction:column;gap:8px}
+.unit2>h2{font-size:1.15rem}
+.kd{display:flex;flex-direction:column;gap:8px}
+.kd>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.kd b.h{display:block;color:var(--accent)}
+.kd ol{margin:4px 0 0;padding-inline-start:1.5em;gap:2px}
+.fc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:220px}
+.fc .ty{font-size:.8rem;font-weight:700;color:var(--accent)}
+.fc .fq{font-family:var(--display);font-size:1.25rem;word-spacing:.15em;line-height:1.7}
+.fc .fa{border-top:1px dashed var(--line);padding-top:10px}
+.slot{display:flex;gap:8px;align-items:center;border:1px dashed var(--line);border-radius:10px;padding:6px 12px;min-height:42px;cursor:pointer;background:var(--bg);font:inherit;color:var(--ink);text-align:start;width:100%}
+.slot.on{border-style:solid;background:var(--good-soft);cursor:default}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate button{font:inherit;font-weight:600;min-height:48px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:var(--bg);color:var(--ink)}
+.rate .r0{background:var(--bad-soft);color:var(--bad)}.rate .r1{background:var(--gold-soft);color:var(--gold)}.rate .r2{background:var(--good-soft);color:var(--good)}
+</style>
+</head>
+<body data-tool="isl2-lessons">
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">طريق المئة</a>
+  <nav aria-label="أقسام الموقع"><a href="isl2-lessons.html" aria-current="page">بطاقات الدروس</a></nav>
+</div></header>
+<div class="wrap">
+<main>
+<section id="list" class="pane">
+  <header class="hero"><p class="eyebrow">العلوم الإسلامية (2) · أفهم الدروس</p><h1>بطاقات الدروس</h1>
+   <div class="brief"><b class="t">باختصار</b><p>31 درسًا، كل درس مرتب كما يسأل الاختبار: <b>عرّف، عدّد، وضّح، علّل، دلّل، قارن</b>. اقرأ البطاقة، ثم اضغط «اختبر نفسك»: ما تعرفه يعود إليك بعد أيام، وما تنساه يعود قريبًا، فيثبت كله قبل الاختبار.</p></div></header>
+  <div class="box"><div class="row sb"><h2>مراجعة اليوم</h2><span class="stat" id="st"></span></div><div class="row"><button type="button" class="btn" id="goDue">ابدأ المراجعة</button><button type="button" class="btn ghost" id="goWeak">نقاط ضعفي</button></div></div>
+  <div id="units" class="pane"></div>
+</section>
+<section id="lesson" class="pane" hidden></section>
+<section id="quiz" class="pane" hidden></section>
+</main>
+<footer class="site">المحتوى من كتاب العلوم الإسلامية (2) ونماذج إجابات الوزارة. أرقام الصفحات من طبعة الكتاب التجريبية 2016م، وقد تختلف في طبعة أخرى. نص الآيات بالرسم العثماني من مصدر قرآني موثّق.</footer>
+</div>
+<script src="isl2-lessons-data.js"></script>
+<script src="isl2-ayat.js"></script>
+<script src="isl2-exams-data.js"></script>
+<script src="isl2.js"></script>
+<script>
+(function(){
+var L=window.ISL2_LESSONS,U=window.ISL2_UNITS,A=window.ISL2_AYAT,$=I2.$,esc=I2.esc;
+var qn={};window.ISL2_EXAMS.forEach(function(e){e.q.forEach(function(q){qn[q.l]=(qn[q.l]||0)+1})});
+function ayah(ref){var m=ref.match(/^(\d+):(\d+)(?:-(\d+))?$/);if(!m)return null;var o="";for(var i=+m[2];i<=+(m[3]||m[2]);i++){var t=A.t[m[1]+":"+i];if(t)o+=esc(t)+' <span class="an">'+i+'</span> '}return '<p class="ayah" style="font-size:1.15rem">'+o+'</p><span class="src">'+esc(A.n[m[1]]||"")+' '+m[2]+(m[3]?"–"+m[3]:"")+'</span>'}
+function evH(x){return ayah(x)||'<p class="hadith" style="font-size:1.08rem">'+esc(x)+'</p>'}
+/* ===== البطاقات ===== */
+var C=[];L.forEach(function(l){var i=0;function add(ty,q,a,x){C.push(Object.assign({id:l.n+"."+ty+"."+(i++),l:l.n,ty:ty,q:q,a:a},x||{}))}
+ (l.def||[]).forEach(function(d){add("def","عرّف: "+d[0],d[1])});(l.list||[]).forEach(function(d){add("list",d[0],null,{items:d[1]})});(l.exp||[]).forEach(function(d){add("exp",d[0],d[1])});(l.why||[]).forEach(function(d){add("why","علّل: "+d[0],d[1])});
+ (l.ev||[]).forEach(function(d){add("ev","دلّل على: "+d[0],d[1],{ev:1})});(l.vs||[]).forEach(function(d){add("vs","قارن: "+d[0],null,{vs:d})})});
+var TY={def:"تعريف",list:"تعداد",exp:"توضيح",why:"تعليل",ev:"دليل",vs:"مقارنة"};
+var S=I2.get("srs",{}),IV=[0,1,3,7,14,30];
+function today(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)}
+function due(){var t=today();return C.filter(function(c){return S[c.id]&&S[c.id].d<=t})}
+function weak(){return C.filter(function(c){var s=S[c.id];return s&&(s.w||0)>=1&&s.b<3}).sort(function(a,b){return (S[b.id].w-S[a.id].w)})}
+function mastery(n){var cs=C.filter(function(c){return c.l===n}),k=cs.filter(function(c){return S[c.id]&&S[c.id].b>=2}).length;return Math.round(100*k/cs.length)}
+function rate(c,r){var s=S[c.id]||{b:0,w:0};if(r===2)s.b=Math.min(5,s.b+1);else if(r===1)s.b=Math.max(1,s.b-0);else{s.b=0;s.w=(s.w||0)+1}s.d=today()+(r===2?IV[s.b]:r===1?1:0);S[c.id]=s;I2.set("srs",S)}
+/* ===== القائمة ===== */
+function renderList(){var d=due().length,w=weak().length,kn=C.filter(function(c){return S[c.id]&&S[c.id].b>=2}).length;
+ $("st").innerHTML='<span>حان وقتها <b>'+d+'</b></span><span>أتقنتها <b>'+kn+'</b> من '+C.length+'</span>';$("goDue").textContent=d?"راجع "+d+" بطاقة":"ابدأ ببطاقات جديدة";$("goWeak").disabled=!w;$("goWeak").textContent="نقاط ضعفي ("+w+")";
+ $("units").innerHTML=U.map(function(u){return '<div class="unit2"><h2>'+esc(u.t)+'</h2><div class="lgrid">'+L.filter(function(l){return l.u===u.k}).map(function(l){var m=mastery(l.n);return '<a href="#l'+l.n+'"><span class="no">'+l.n+'</span><span class="tx"><span>'+esc(l.t)+'</span><span class="progress" title="'+m+'%"><i style="width:'+m+'%"></i></span></span></a>'}).join("")+'</div></div>'}).join("")}
+/* ===== الدرس ===== */
+function vsT(v){return '<div class="t2"><table><thead><tr><th>'+esc(v[0])+'</th><th>'+esc(v[2][0])+'</th><th>'+esc(v[2][1])+'</th></tr></thead><tbody>'+v[1].map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'}).join("")+'</tbody></table></div>'}
+function sec(t,h){return h?'<div class="box"><h3>'+t+'</h3>'+h+'</div>':""}
+var TOOL={f3:["isl2-mirath.html","مختبر الميراث"],f2:["isl2-hajj.html","رحلة الحج"],f1:["isl2-zakat.html","مدرّب الزكاة"],a1:["isl2-mizan.html","ميزان العقيدة"],a2:["isl2-mizan.html","ميزان العقيدة"],a3:["isl2-mizan.html","ميزان العقيدة"],a4:["isl2-mizan.html","ميزان العقيدة"],a5:["isl2-mizan.html","ميزان العقيدة"]};
+function renderLesson(n){var l=L.filter(function(x){return x.n===n})[0];if(!l)return show("list");var u=U.filter(function(x){return x.k===l.u})[0],i=L.indexOf(l),cs=C.filter(function(c){return c.l===n}),tl=TOOL[l.u];
+ var h='<button type="button" class="back" id="toList">→ كل الدروس</button><header class="hero"><p class="eyebrow">'+esc(u.t)+' · الدرس '+n+' · الكتاب ص '+esc(l.p)+'</p><h1>'+esc(l.t)+'</h1><div class="brief"><b class="t">الفكرة في جملة</b><p>'+esc(l.idea)+'</p></div></header>';
+ h+='<div class="row"><button type="button" class="btn" id="qz">اختبر نفسك ('+cs.length+' بطاقة)</button><a class="btn ghost" href="isl2-center.html#bank/'+n+'">أسئلة الوزارة ('+(qn[n]||0)+')</a><a class="btn ghost" href="'+tl[0]+'">'+tl[1]+'</a></div>';
+ h+='<div data-dl="'+esc("الدرس "+n+" "+l.t)+'" data-dl-src="#lb"></div><div id="lb" class="pane">';
+ h+=sec("عرّف",(l.def||[]).length?'<div class="kd">'+l.def.map(function(d){return '<div><b class="h">'+esc(d[0])+'</b>'+esc(d[1])+'</div>'}).join("")+'</div>':"");
+ h+=sec("عدّد",(l.list||[]).length?'<div class="kd">'+l.list.map(function(d){return '<div><b class="h">'+esc(d[0])+' ('+d[1].length+')</b><ol>'+d[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol></div>'}).join("")+'</div>':"");
+ h+=sec("وضّح وطبّق",(l.exp||[]).length?'<div class="kd">'+l.exp.map(function(d){return '<div><b class="h">'+esc(d[0])+'</b>'+esc(d[1])+'</div>'}).join("")+'</div>':"");
+ h+=sec("علّل",(l.why||[]).length?'<div class="kd">'+l.why.map(function(d){return '<div><b class="h">'+esc(d[0])+'</b>'+esc(d[1])+'</div>'}).join("")+'</div>':"");
+ h+=sec("قارن",(l.vs||[]).map(vsT).join(""));
+ h+=sec("دلّل",(l.ev||[]).length?'<div class="kd">'+l.ev.map(function(d){return '<div><b class="h">'+esc(d[0])+'</b>'+evH(d[1])+'</div>'}).join("")+'</div>':"");
+ h+='</div><nav class="row sb">'+(L[i-1]?'<a class="back" href="#l'+L[i-1].n+'">→ '+esc(L[i-1].t)+'</a>':'<span></span>')+(L[i+1]?'<a class="back" href="#l'+L[i+1].n+'">'+esc(L[i+1].t)+' ←</a>':'')+'</nav>';
+ $("lesson").innerHTML=h;$("toList").onclick=function(){location.hash=""};$("qz").onclick=function(){start(cs,"الدرس "+n+": "+l.t,"#l"+n)};if(window.TMDLX)TMDLX.mount($("lesson").querySelector("[data-dl]"));show("lesson")}
+/* ===== الاسترجاع ===== */
+function start(cs,title,back){if(!cs.length)return;var t=today();var q=cs.slice().sort(function(a,b){var x=S[a.id],y=S[b.id];return (x?x.d:t-.5)-(y?y.d:t-.5)}),n=0,tot=q.length,again=0,ok=0;show("quiz");
+ function card(){var host=$("quiz");if(!q.length){host.innerHTML='<button type="button" class="back" id="qb">→ رجوع</button><div class="box"><h2>أنهيت الجولة 🎉</h2><p>'+esc(title)+': عرفت '+ok+' من '+tot+' من أول مرة'+(again?'، وأعدت '+again+' بطاقة':'')+'.</p><p class="kbd">البطاقات التي عرفتها ستعود بعد أيام، والتي نسيتها تظهر في «مراجعة اليوم».</p></div>';$("qb").onclick=bk;I2.done("cards:"+title+":"+today(),10,"أنهيت جولة استرجاع");return}
+  var c=q[0],lt=L.filter(function(l){return l.n===c.l})[0];
+  host.innerHTML='<div class="row sb"><button type="button" class="back" id="qb">→ رجوع</button><span class="stat"><span>باقي <b>'+q.length+'</b></span></span></div><div class="progress"><i style="width:'+Math.round(100*(1-q.length/Math.max(tot,q.length)))+'%"></i></div><div class="fc"><span class="ty">'+TY[c.ty]+' · '+esc(lt.t)+'</span><p class="fq">'+esc(c.ty==="list"?"عدّد: "+c.q+" ("+c.items.length+")":c.q)+'</p><p class="kbd">حاول أن تجيب بصوتك أو كتابةً، ثم اكشف.</p><div class="fa" id="fa"></div><div id="rt" hidden><p class="kbd">كيف كانت إجابتك؟</p><div class="rate"><button type="button" class="r0">لم أعرفها</button><button type="button" class="r1">ناقصة</button><button type="button" class="r2">عرفتها</button></div></div></div>';
+  $("qb").onclick=bk;var fa=$("fa");
+  if(c.ty==="list"){var left=c.items.length;fa.innerHTML=c.items.map(function(x,i){return '<button type="button" class="slot" data-i="'+i+'" data-snd="none">'+(i+1)+'. اكشف</button>'}).join("")+'<button type="button" class="btn ghost" id="all" style="margin-top:8px">اكشف الكل</button>';
+   function rev(b){if(b.classList.contains("on"))return;b.classList.add("on");b.textContent=(+b.dataset.i+1)+". "+c.items[+b.dataset.i];left--;if(!left){$("rt").hidden=false;$("all").hidden=true}}
+   fa.onclick=function(e){var b=e.target.closest(".slot");if(b)rev(b);if(e.target.id==="all")fa.querySelectorAll(".slot").forEach(rev)}}
+  else{fa.innerHTML='<button type="button" class="btn" id="sh">اكشف الإجابة</button>';$("sh").onclick=function(){fa.innerHTML=c.vs?vsT(c.vs):c.ev?evH(c.a):'<p>'+esc(c.a)+'</p>';$("rt").hidden=false}}
+  host.querySelector(".rate").onclick=function(e){var b=e.target.closest("button");if(!b)return;var r=b.className==="r2"?2:b.className==="r1"?1:0;rate(c,r);q.shift();if(r===2){if(!c._again)ok++;I2.snd("correct")}else{c._again=1;if(r===0){again++;q.splice(Math.min(4,q.length),0,c)}I2.snd("tap")}card()}}
+ function bk(){if(back&&location.hash===back){renderLesson(+back.slice(2))}else{location.hash=back||"";route()}}
+ card();window.scrollTo(0,0)}
+$("goDue").onclick=function(){var d=due();if(!d.length)d=C.filter(function(c){return !S[c.id]}).slice(0,15);start(d.slice(0,40),"مراجعة اليوم","")};
+$("goWeak").onclick=function(){start(weak().slice(0,30),"نقاط ضعفي","")};
+function show(w){["list","lesson","quiz"].forEach(function(k){$(k).hidden=k!==w});window.scrollTo(0,0);if(w==="list")renderList()}
+function route(){var m=(location.hash||"").match(/^#l(\d+)$/);if(m)renderLesson(+m[1]);else show("list")}
+window.addEventListener("hashchange",route);window.addEventListener("load",function(){if(window.TMDLX){var x=$("lesson").querySelector("[data-dl]");if(x)TMDLX.mount(x)}});route();
+})();
+</script>
+<script src="dlx.js"></script>
+<script src="tm.js"></script>
+</body>
+</html>

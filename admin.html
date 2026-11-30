@@ -46,17 +46,8 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 </section>
 
 <section class="block">
-  <h2>الإعدادات</h2>
-  <form class="panel" id="cfgForm">
-    <label for="wa"><b>رقم واتساب لاستقبال البلاغات</b> <small class="lede">(مع رمز الدولة، مثل 9689XXXXXXX)</small></label>
-    <div class="row"><input type="tel" id="wa" inputmode="numeric" placeholder="9689XXXXXXX" style="flex:1 1 220px"><button class="btn" type="submit">احفظ</button></div>
-    <p class="st" id="cfgSt"></p>
-  </form>
-</section>
-
-<section class="block">
   <h2>البلاغات 🐞</h2>
-  <p class="srcnote">تظهر هنا البلاغات المرسلة «مباشرة». بلاغات واتساب تصلك على الرقم أعلاه.</p>
+  <p class="srcnote">تظهر هنا البلاغات المرسلة «مباشرة».</p>
   <div class="row"><button class="btn ghost" type="button" id="showDone">أظهر المنجزة أيضًا</button></div>
   <div id="reps" class="block"></div>
 </section>
@@ -88,9 +79,7 @@ TM.cloud.ready.then(function(c){
  if((c.user||c.fb)&&!c.admin){$("main").hidden=true;$("gate").hidden=false;$("gate").querySelector("p").textContent="هذه اللوحة لصاحب الموقع فقط. سجّل الدخول بحساب المدير.";$("cloudSt").hidden=true;return}
  if(!c.db){$("cloudSt").className="srcnote ana";$("cloudSt").textContent="قاعدة البيانات غير متصلة. تأكد من الاتصال بالإنترنت ومن ملف إعدادات Firebase.";return}
  $("cloudSt").textContent=c.write===false?"متصل بقاعدة البيانات (قراءة فقط في هذا العرض).":"متصل بقاعدة البيانات ✅";
- TM.config().then(function(x){$("wa").value=(x&&x.whatsapp)||""});
  loadReps();loadStudents();});
-$("cfgForm").onsubmit=function(e){e.preventDefault();var n=$("wa").value.replace(/[^0-9]/g,"");TM.config().then(function(x){x=Object.assign({},x,{whatsapp:n,updated:Date.now()});return TM.setConfig(x)}).then(function(ok){$("cfgSt").className="st "+(ok?"ok":"bad");$("cfgSt").textContent=ok?"تم الحفظ ✅ البلاغات بتوصل لهذا الرقم.":"ما قدرنا نحفظ. تأكد أنك فاتح الموقع بحسابك (صاحب الموقع) في claude.ai.";ok&&TM.sound.correct()})};
 function loadReps(){var db=TM.cloud.db;db.collection("feedback").get().then(function(q){reports=[];q.docs.forEach(function(d){var data=d.data()||{};(data.reports||[]).forEach(function(r,i){reports.push({doc:d.id,i:i,r:r})})});reports.sort(function(a,b){return b.r.at-a.r.at});drawReps()}).catch(function(){$("reps").innerHTML='<p class="st bad">ما قدرنا نقرأ البلاغات.</p>'})}
 function drawReps(){var el=$("reps");el.innerHTML="";var n=0;reports.forEach(function(x){if(x.r.status!=="done")n++;if(!showDone&&x.r.status==="done")return;var d=document.createElement("div");d.className="rep"+(x.r.status==="done"?" done":"");d.innerHTML='<div class="meta"><span class="ty"></span><span class="pg"></span><span>'+new Date(Number(x.r.at)||0).toLocaleString("ar-OM")+'</span><span class="nm"></span></div><p class="ds"></p>'+(/^[0-9a-f]{32}$/.test(String(x.r.img||""))?'<img alt="صورة البلاغ" loading="lazy" src="/_blob/'+x.r.img+'">':'')+'<div class="row"><button class="btn ghost" type="button">'+(x.r.status==="done"?"أرجعه جديد":"تم الإصلاح ✅")+'</button></div>';
  d.querySelector(".ty").textContent=x.r.type;d.querySelector(".pg").textContent=x.r.page;d.querySelector(".nm").textContent=x.r.name||x.r.user||"بدون اسم";d.querySelector(".ds").textContent=x.r.desc;

@@ -38,7 +38,7 @@ select{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--l
   <h1>تجميعة أسئلة الوزارة</h1>
   <div class="brief"><b class="t">باختصار</b>
     <p>كل الأسئلة هنا جاءت فعلًا في اختبارات الوزارة من 2014/2015 إلى 2025/2026، مرتبة حسب الدرس، ومقسمة إلى ثلاثة مستويات: <b>سهلة</b> (حفظ وتذكّر)، و<b>متوسطة</b> (فهم وتطبيق على مواقف)، و<b>قدرات عليا</b> (تحليل وتعليل ورد وتقويم). أسئلة الاختيار وصح/خطأ: اضغط الخيار فتظهر لك النتيجة. باقي الأسئلة: حاول الإجابة أولًا، ثم اضغط على السؤال لترى الجواب.</p>
-    <p>الإجابة المعلّمة <span class="sw w">نموذج الوزارة</span> منقولة من نموذج الإجابة الرسمي. وإذا لم يتوفر نموذج للسنة، فالإجابة من <span class="sw b">الكتاب</span> مع رقم الصفحة، أو من نموذج سنة أخرى جاء فيها السؤال نفسه.</p>
+    <p>الإجابة المعلّمة <span class="sw w">نموذج الوزارة</span> منقولة من نموذج الإجابة الرسمي. وإذا لم يتوفر نموذج للسنة، فالإجابة من <span class="sw b">الكتاب</span> مع رقم الدرس، أو من نموذج سنة أخرى جاء فيها السؤال نفسه.</p>
   </div>
 </header>
 
@@ -50,12 +50,13 @@ select{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--l
   <div class="chips" id="skills"></div>
   <span class="count" id="count"></span>
 </section>
-<div data-dl="تجميعة أسئلة الوزارة" data-dl-build="islBankSheet"></div>
+<div id="pr"></div>
 <div id="out" style="display:flex;flex-direction:column;gap:24px"></div>
 </main>
 <footer class="site">المصادر: امتحانات دبلوم التعليم العام والعلوم الإسلامية للعلوم الإسلامية (1) الفصل الأول ونماذج إجاباتها الرسمية (2014/2015، 2015/2016 بدوريه، 2019/2020 بدوريه، 2021/2022، 2024/2025، 2025/2026)، وامتحان 2016/2017، وكتاب العلوم الإسلامية (1). استُبعد امتحان 2020/2021 لأنه على منهج مختلف.</footer>
 </div>
 
+<script src="exam-print.js"></script>
 <script src="isl-lessons-data.js"></script>
 <script src="isl-bank-data.js"></script>
 <script>
@@ -65,7 +66,7 @@ var SK={r:"حفظ",u:"فهم",a:"تطبيق",n:"تحليل",e:"تقويم"},LV={
 var LVN={e:["سهلة","حفظ وتذكّر: تعريفات وأسماء ونقاط من الكتاب"],m:["متوسطة","فهم وشرح وتطبيق على مواقف من الحياة"],h:["قدرات عليا","تحليل وتعليل ودلالة واستنتاج، ورد ونقاش وتقويم"]};
 var $=function(id){return document.getElementById(id)},cur=0,sk="all";
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function srcTag(q){if(q.w)return '<span class="sw w">نموذج الوزارة '+esc(q.src.replace(/^و\s*/,"")||q.y)+'</span>';var m=q.src.match(/ك ص\s*([\d\-–]+)/);return '<span class="sw b">الكتاب'+(m?' ص '+m[1]:'')+'</span>'}
+function srcTag(q){if(q.w)return '<span class="sw w">نموذج الوزارة '+esc(q.src.replace(/^و\s*/,"")||q.y)+'</span>';return '<span class="sw b">الكتاب، الدرس '+q.l+'</span>'}
 // أسئلة الاختيار وصح/خطأ: خيارات تُضغط، وتظهر الإجابة بعد الاختيار
 function optsOf(q){if(q.o)return {o:q.o,c:q.c};if(/^صح.خطأ/.test(q.q))return {o:["صح","خطأ"],c:/^صح/.test(q.a)?0:1};return null}
 function item(q){var op=optsOf(q);if(op)return '<div class="qx mc" data-c="'+op.c+'"><span class="qt">'+esc(q.q)+'</span><span class="tags"><span class="sw y">'+esc(q.y)+'</span><span class="sk">'+SK[q.s]+'</span></span><div class="opts">'+op.o.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div class="aw" hidden><p>'+esc(q.a)+'</p><span>'+srcTag(q)+'</span></div></div>';
@@ -85,6 +86,8 @@ $("out").addEventListener("click",function(e){var b=e.target.closest(".opt");if(
 sel.onchange=function(){cur=+sel.value;try{history.replaceState(null,"",cur?"#l"+cur:location.pathname)}catch(e){}render()};
 var m=(location.hash||"").match(/^#l(\d+)$/);if(m){cur=+m[1];sel.value=String(cur)}
 render();
+function pt(q){if(q.o)return {t:"mc",q:q.q.replace(/^اختر:\s*/,""),o:q.o,c:q.c};if(/^صح.خطأ:/.test(q.q))return {t:"tf",q:q.q.replace(/^صح.خطأ:\s*/,""),c:/^صح/.test(q.a)?0:1};if(/^أكمل:/.test(q.q))return {t:"f",q:q.q.replace(/^أكمل:\s*/,"")};return {t:"es",q:q.q}}
+EXP.mount($("pr"),function(){var qs=list().map(function(q){var x=pt(q);x.a=q.a;x.m=x.t==="mc"?1:2;return x}),l=cur?L.filter(function(x){return x.n===cur})[0]:null;return {subject:"العلوم الإسلامية (1)",title:l?"أسئلة الدرس "+l.n+": "+l.t:"تجميعة أسئلة الوزارة",sub:"من اختبارات الوزارة السابقة",time:"مفتوح",total:qs.reduce(function(a,q){return a+q.m},0),note:"تجميعة للتدريب من موقع طريق المئة. الدرجات تقديرية.",sections:[["mc","أولًا: الاختيار من متعدد"],["f","ثانيًا: أكمل"],["tf","ثالثًا: صح أو خطأ"],["es","رابعًا: الأسئلة المقالية"]].map(function(g){var it=qs.filter(function(q){return q.t===g[0]});it.forEach(function(q,i){q.no=i+1});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it}}).filter(function(s){return s.items.length})}});
 // نسخة التنزيل: كل الأسئلة مع الإجابات مكشوفة
 window.islBankSheet=function(){var d=document.createElement("div");var qs=list();var lessons=cur?[cur]:L.map(function(l){return l.n});
  lessons.forEach(function(n){var lq=qs.filter(function(q){return q.l===n});if(!lq.length)return;var l=L.filter(function(x){return x.n===n})[0];var s=document.createElement("section");s.style.marginBottom="16px";
