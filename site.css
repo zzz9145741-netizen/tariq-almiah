@@ -280,3 +280,22 @@ canvas.tm-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:
 .motto.m-proverb p{font-family:var(--quote);font-size:1.1rem}
 .motto.m-challenge{--mi:"🎯"}
 .motto:hover{transform:translateY(-1px)}
+
+/* ===== تنسيقات عامة موحّدة (2026-11-30) ===== */
+/* حقول الإدخال والقوائم: شكل واحد في كل الصفحات، والصفحة تقدر تغيّره بقواعدها */
+:where(select,input[type=text],input[type=number],input[type=search],input[type=tel],input[type=email],input[type=date],input[type=password],textarea){font:inherit;color:var(--ink);background-color:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;max-width:100%;transition:border-color .15s,box-shadow .15s}
+:where(select,input,textarea):hover:not(:disabled){border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+:where(select,input,textarea):focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;cursor:pointer;padding-inline-end:36px!important;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%)!important;background-position:left 18px center,left 13px center!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important}
+:where(select) option{background:var(--paper);color:var(--ink)}
+:where(select,input,textarea):disabled{opacity:.7;cursor:default}
+::placeholder{color:var(--muted);opacity:.8}
+/* اختيار النص بلون الموقع */
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+/* زر الرجوع لأعلى الصفحة: يظهر بعد النزول */
+.tm-top{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:29;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:1.25rem;font-weight:700;box-shadow:var(--shadow);cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.tm-top.on{opacity:1;transform:none;pointer-events:auto}
+.tm-top:hover{border-color:var(--accent);color:var(--accent)}
+@media print{.tm-top{display:none!important}}
+/* الجداول والصور لا تخرج عن عرض الشاشة */
+img,video{max-width:100%;height:auto}

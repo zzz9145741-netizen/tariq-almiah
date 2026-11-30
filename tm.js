@@ -265,6 +265,7 @@ function openDrawer(){if(document.querySelector(".tm-drawer"))return;SND.open();
  d.innerHTML=html;document.body.appendChild(d);var w=d.querySelector(".who");if(w)w.textContent=session.user;
  function close(){SND.close();d.remove();document.removeEventListener("keydown",onk)}function onk(e){if(e.key==="Escape")close()}
  d.querySelector(".shade").onclick=close;d.querySelector(".close").onclick=close;document.addEventListener("keydown",onk);d.querySelector(".close").focus();}
+function toTop(){var b=document.createElement("button");b.type="button";b.className="tm-top";b.setAttribute("aria-label","إلى أعلى الصفحة");b.title="إلى أعلى الصفحة";b.innerHTML="↑";b.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};document.body.appendChild(b);var on=false,t=0;function chk(){t=0;var v=window.scrollY>700;if(v!==on){on=v;b.classList.toggle("on",v)}}window.addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(chk)},{passive:true});chk()}
 function fab(){if(KEY==="feedback"||KEY==="login")return;var a=document.createElement("a");a.className="tm-fab";a.href="feedback.html";a.innerHTML="🐞 <span>بلّغ عن خطأ</span>";a.onclick=function(){LS.set("tm.from",{file:FILE,at:Date.now()})};document.body.appendChild(a);}
 
 /* ---------- العبارات في أماكنها ---------- */
@@ -305,7 +306,7 @@ function autoHooks(){
 
 /* ---------- التشغيل ---------- */
 function visit(){var p=Prog.load();p.visits[KEY]=(p.visits[KEY]||0)+1;LS.set(Prog.key(),p)}
-function start(){buildBar();fab();autoHooks();visit();clickSounds();breaks();
+function start(){buildBar();fab();toTop();autoHooks();visit();clickSounds();breaks();
  var go=function(){mottos();if(KEY!=="login")greet()};
  if(window.TM_PHRASES)go();else TM.loadScript(SCRIPT_BASE+"phrases.js").then(go).catch(go);
  var un=function(){ac();document.removeEventListener("pointerdown",un)};document.addEventListener("pointerdown",un);

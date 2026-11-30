@@ -31,11 +31,37 @@
 .per .bd{font-size:.72rem;font-weight:700;color:var(--muted)}
 .per.in .bd{color:var(--good)}
 .step{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
-.step>h3{display:flex;gap:8px;align-items:center;font-size:1.08rem}
+.step>h3{display:flex;gap:8px;align-items:center;font-size:1.08rem;font-family:var(--body);word-spacing:normal;scroll-margin-top:130px}
 .step>h3 i{font-style:normal;background:var(--accent);color:var(--accent-ink);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--body);font-size:.9rem;flex:0 0 auto}
 .hr{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:4px 10px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:6px}
-.hr:last-of-type{border:0}
+.hr:last-child{border:0}
 .hr .w{grid-column:1/-1;font-size:.9rem;color:var(--muted)}
+/* اختيار النصيب: أزرار بدل القائمة المنسدلة */
+.hrs{display:flex;flex-direction:column;gap:10px}
+.hrs .hr{display:flex;flex-direction:column;align-items:stretch;gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);scroll-margin-top:140px;transition:border-color .2s,background .2s}
+.hrs .hr>b{font-size:1.05rem}
+.hrs .hr:has(.ch[aria-checked="true"]){border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.hrs .hr.miss{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
+.hrs .hr.ok{border-color:var(--good);background:var(--good-soft)}
+.hrs .hr.no{border-color:var(--bad)}
+.hrs .hr .w{color:var(--ink);font-size:.92rem;line-height:1.8}
+.pk{display:flex;flex-wrap:wrap;gap:8px 14px}
+.pg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pgl{font-size:.72rem;font-weight:700;color:var(--muted);padding-inline-end:2px}
+.ch{font:inherit;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.ch i{font-style:normal;font-weight:700;color:var(--accent);font-size:1.05rem;line-height:1}
+.ch:hover:not(:disabled){border-color:var(--accent)}
+.ch:active:not(:disabled){transform:scale(.96)}
+.ch[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.ch[aria-checked="true"] i{color:inherit}
+.ch.blk[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ch:disabled{cursor:default;opacity:.45}
+.ch.ans{opacity:1;background:var(--good);border-color:var(--good);color:#fff;font-weight:700}
+.ch.wr{opacity:1;background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.ch.ans i,.ch.wr i{color:inherit}
+.row.chk{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;box-shadow:var(--shadow);align-self:flex-start}
+@media (max-width:520px){.pk,.pg{gap:5px}.pgl{display:none}.pk .pg+.pg{padding-inline-start:0}.ch{min-height:36px;padding:3px 10px;font-size:.86rem;gap:4px}.hrs .hr{padding:8px 10px}}
+@media (min-width:700px){.hrs .hr{display:grid;grid-template-columns:110px 1fr;align-items:center}.hrs .hr .w{grid-column:1/-1}}
 .x{color:var(--bad);font-weight:700}.g{color:var(--good);font-weight:700}
 .lad{display:flex;gap:6px;flex-wrap:wrap}
 .lad button{font:inherit;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
@@ -138,20 +164,35 @@ function explain(host,inp){var r=M.solve(inp),st=stepsHtml(r),n=0;host.innerHTML
  bt.onclick=add;add();return r}
 /* ===== الحل الذاتي: given=عدد الخطوات المعطاة ===== */
 var OPTS=["النصف","الربع","الثمن","الثلثان","الثلث","السدس","السدس + الباقي","ثلث الباقي","الباقي تعصيبًا","محجوب"];
+// أزرار النصيب بدل القائمة المنسدلة: ثلاث مجموعات (فروض، تعصيب، حجب)
+var FR={"النصف":"½","الربع":"¼","الثمن":"⅛","الثلثان":"⅔","الثلث":"⅓","السدس":"⅙","محجوب":"✕"};
+var PG=[["فرض",OPTS.slice(0,6)],["تعصيب",OPTS.slice(6,9)],["حجب",OPTS.slice(9)]];
+function pickHtml(k){return '<div class="pk" role="radiogroup" aria-label="نصيب '+esc(k)+'">'+PG.map(function(g){return '<div class="pg"><span class="pgl">'+g[0]+'</span>'+g[1].map(function(o){return '<button type="button" class="ch'+(o==="محجوب"?" blk":"")+'" role="radio" aria-checked="false" data-v="'+o+'">'+(FR[o]?"<i>"+FR[o]+"</i>":"")+''+o+'</button>'}).join("")+'</div>'}).join("")+'</div>'}
+// تمرير لطيف: لا يحرّك الصفحة إلا إذا كان الصف خارج الشاشة
+function softScroll(el,force){var b=el.getBoundingClientRect(),top=130,h=window.innerHeight;if(force||b.top<top||b.bottom>h-20)el.scrollIntoView({behavior:"smooth",block:b.height>h-top?"start":"center"})}
 function ansOf(x){return x.blocked?"محجوب":x.rem?"ثلث الباقي":x.fard?(x.asab?"السدس + الباقي":M.fname(x.fard)):"الباقي تعصيبًا"}
 function selfSolve(host,inp,given,onDone,src){var r=M.solve(inp),st=stepsHtml(r),err=0;
  host.innerHTML='<div class="box"><p class="prob">'+esc(title(inp))+'</p>'+(src?'<span class="sw y" style="align-self:flex-start">'+esc(src)+'</span>':'')+'</div><div class="pane" data-w></div>';var w=host.querySelector("[data-w]");
- function card(no,t,h){var d=document.createElement("div");d.className="step";d.innerHTML='<h3><i>'+no+'</i>'+t+'</h3>'+h;w.appendChild(d);return d}
+ function card(no,t,h){var d=document.createElement("div");d.className="step";d.innerHTML='<h3><i>'+no+'</i>'+t+'</h3>'+h;w.appendChild(d);if(w.children.length>1){clearTimeout(w._sc);w._sc=setTimeout(function(){var b=d.getBoundingClientRect();if(b.top>window.innerHeight*.6||b.top<100)d.querySelector("h3").scrollIntoView({behavior:"smooth",block:"start"})},120)}return d}
  var all=M.ORD.filter(function(k){return r.R[k]});
  function finish(){var d=document.createElement("div");d.className="fb "+(err?"info":"ok");d.textContent=err?"أكملت المسألة. راجع ما أخطأت فيه ثم أعد المحاولة بمسألة أخرى.":"أحسنت! حللتها كاملة بلا خطأ.";w.appendChild(d);I2.done("mir:"+JSON.stringify(inp),err?4:8,err?"":"حللت مسألة ميراث كاملة");if(onDone)onDone(err)}
  function s1(){ // الحجب والأنصبة
   if(given>=2){card(1,st[0].t,st[0].h);card(2,st[1].t,st[1].h);return s2()}
   if(given>=1)card(1,st[0].t,st[0].h);
   var ks=given>=1?r.live:all;
-  var d=card(given>=1?2:1,given>=1?"نصيب كل وارث":"حدد: من يُحجب؟ وكم نصيب الباقين؟",ks.map(function(k){return '<div class="hr"><b>'+esc(r.R[k].name)+'</b><select class="sel" data-k="'+k+'"><option value="">اختر</option>'+OPTS.map(function(o){return '<option>'+o+'</option>'}).join("")+'</select><span class="w" hidden></span></div>'}).join("")+'<div class="row"><button type="button" class="btn">تحقّق</button></div>');
-  d.querySelector(".btn").onclick=function(){var miss=0,wrong=0;d.querySelectorAll("select").forEach(function(s){if(!s.value)miss++});if(miss){I2.bad(d);return}
-   d.querySelectorAll("select").forEach(function(s){var x=r.R[s.dataset.k],a=ansOf(x),ok=s.value===a;s.disabled=true;s.classList.add(ok?"ok":"no");var ww=s.parentNode.querySelector(".w");ww.hidden=false;ww.innerHTML=(ok?'<span class="g">✓</span> ':'<span class="x">✗ الصواب: '+esc(a)+'</span> — ')+(x.blocked?'محجوب بـ'+esc(H[x.blocked].t)+': ':'')+esc(x.why);if(!ok)wrong++});
-   err+=wrong;if(wrong)I2.bad(d);else I2.good(null,3,d);this.remove();s2()}}
+  var d=card(given>=1?2:1,given>=1?"نصيب كل وارث":"حدد: من يُحجب؟ وكم نصيب الباقين؟",'<p class="kbd">اضغط على نصيب كل وارث، ثم «تحقّق».</p><div class="hrs">'+ks.map(function(k){return '<div class="hr" data-k="'+k+'"><b>'+esc(r.R[k].name)+'</b>'+pickHtml(r.R[k].name)+'<span class="w" hidden></span></div>'}).join("")+'</div><div class="row chk"><button type="button" class="btn">تحقّق</button><span class="kbd" data-n></span></div>');
+  var rows=[].slice.call(d.querySelectorAll(".hr")),cnt=d.querySelector("[data-n]");
+  function val(h){var c=h.querySelector('.ch[aria-checked="true"]');return c?c.dataset.v:""}
+  function count(){var n=rows.filter(function(h){return val(h)}).length;cnt.textContent="اخترت "+n+" من "+rows.length}count();
+  d.querySelector(".hrs").addEventListener("click",function(e){var c=e.target.closest(".ch");if(!c||c.disabled)return;var h=c.closest(".hr");
+   h.querySelectorAll(".ch").forEach(function(x){x.setAttribute("aria-checked",x===c?"true":"false")});h.classList.remove("miss");count();
+   var nx=rows.filter(function(x){return !val(x)})[0];if(nx&&rows.indexOf(nx)>rows.indexOf(h))softScroll(nx)});
+  d.querySelector(".chk .btn").onclick=function(){var wrong=0,miss=rows.filter(function(h){return !val(h)});
+   if(miss.length){miss.forEach(function(h){h.classList.add("miss")});cnt.innerHTML='<span class="x">باقي '+miss.length+' بدون اختيار</span>';softScroll(miss[0],true);I2.bad(d);return}
+   rows.forEach(function(h){var x=r.R[h.dataset.k],a=ansOf(x),v=val(h),ok=v===a;h.classList.add(ok?"ok":"no");
+    h.querySelectorAll(".ch").forEach(function(c){c.disabled=true;if(c.dataset.v===a)c.classList.add("ans");else if(c.dataset.v===v)c.classList.add("wr")});
+    var ww=h.querySelector(".w");ww.hidden=false;ww.innerHTML=(ok?'<span class="g">✓ صحيح</span> — ':'<span class="x">✗ الصواب: '+esc(a)+'</span> — ')+(x.blocked?'محجوب بـ'+esc(H[x.blocked].t)+': ':'')+esc(x.why);if(!ok)wrong++});
+   err+=wrong;if(wrong)I2.bad(d);else I2.good(null,3,d);this.parentNode.remove();s2()}}
  function s2(){if(given>=3){card(3,st[2].t,st[2].h);return s3()}
   var d=card(3,"أصل المسألة",'<p class="kbd">مقامات الفروض: '+(r.dens.length?r.dens.join("، "):"لا يوجد صاحب فرض (عدد الرؤوس)")+'</p><div class="row"><label>أصل المسألة = <input class="num-in" inputmode="numeric"></label><button type="button" class="btn">تحقّق</button></div><div data-f></div>');
   d.querySelector(".btn").onclick=function(){var i=d.querySelector("input"),ok=+i.value===r.base;if(!i.value)return;i.disabled=true;i.classList.add(ok?"ok":"no");d.querySelector("[data-f]").innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✓ ":"✗ أصل المسألة "+r.base+". ")+esc(r.baseWhy)+'</div>'+flagBox(r);if(!ok){err++;I2.bad(d)}else I2.good(null,2,d);this.remove();if(r.flag)return finish();s3()}}
