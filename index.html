@@ -58,6 +58,11 @@
 .first li a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.9rem}
 .first li a:hover{border-color:var(--accent)}
 .first li+li::before{content:"←";color:var(--muted);margin-inline-end:6px}
+.bugnote{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:10px 14px;font-size:.93rem;line-height:1.7}
+.bugnote .e{font-size:1.3rem}
+.bugnote .go{margin-inline-start:auto;font-weight:700;color:var(--accent);white-space:nowrap}
+.bugnote:hover{border-color:var(--accent);border-style:solid}
+@media (max-width:520px){.bugnote{flex-wrap:wrap}.bugnote .go{margin-inline-start:0}}
 
 .marks{display:flex;height:42px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .marks div{display:grid;place-items:center;font-weight:700;font-size:.88rem;min-width:0;color:var(--ink);border-inline-start:1px solid var(--paper)}
@@ -114,6 +119,7 @@
     <a class="subj isl" href="#isl1"><span class="e">📗</span><b>العلوم الإسلامية (1)</b><span>القرآن الكريم، والحديث الشريف، والسيرة النبوية.</span><span class="cnt">7 أدوات</span></a>
     <a class="subj isl2" href="#isl2"><span class="e">📕</span><b>العلوم الإسلامية (2)</b><span>العقيدة، والفقه: الزكاة والحج والميراث.</span><span class="cnt">6 أدوات</span></a>
   </div>
+  <a class="bugnote" href="feedback.html"><span class="e">🐞</span><span><b>لقيت خطأ؟</b> الموقع جديد وقد يفوتنا شيء. إذا شفت معلومة غلط أو شيئًا لا يعمل، صوّره وأرسله لنا، وكل بلاغ يفيد كل الطلاب.</span><span class="go">بلّغ الآن ←</span></a>
   <div class="welcome" id="welcome">
     <h2 id="wTitle">أهلًا وسهلًا بك 👋</h2>
     <p id="wText">أنشئ حسابًا في ثوانٍ لتُحفظ نقاطك وتقدّمك، أو تابع ضيفًا.</p>
@@ -133,6 +139,7 @@
     <a class="door" href="#ar1-memo"><span class="e">🧠</span><b>أحفظ وأثبّت</b><span>مقاطع الحفظ المطلوبة، وبطاقات المراجعة السريعة.</span><span class="cnt">أداتان · اضغط للفتح</span></a>
     <a class="door" href="#ar1-test"><span class="e">📝</span><b>أستعد للاختبار</b><span>بنك الأسئلة والاختبارات التجريبية بشكل الوزارة.</span><span class="cnt">أداتان · اضغط للفتح</span></a>
   </div>
+  <a class="bugnote" href="feedback.html?s=ar1"><span class="e">🐞</span><span><b>لقيت خطأ؟</b> إذا لاحظت خطأ في أي درس أو أداة من اللغة العربية (1)، أرسل لنا بلاغًا مع صورة ونصلحه بسرعة.</span><span class="go">بلّغ الآن ←</span></a>
   <div class="first">
     <b>أول مرة هنا؟ هذا ترتيب مقترح:</b>
     <ol>
@@ -206,6 +213,7 @@
     <a class="door" href="#isl1-memo"><span class="e">🧠</span><b>أحفظ وأثبّت</b><span>سورة النور، والأحاديث الثمانية، والشخصيات والأدوار.</span><span class="cnt">أداتان · اضغط للفتح</span></a>
     <a class="door" href="#isl1-test"><span class="e">📝</span><b>أستعد للاختبار</b><span>تجميعة أسئلة الوزارة، واختبار تجريبي، وشكل الاختبار.</span><span class="cnt">أداتان · اضغط للفتح</span></a>
   </div>
+  <a class="bugnote" href="feedback.html?s=isl1"><span class="e">🐞</span><span><b>لقيت خطأ؟</b> إذا لاحظت خطأ في أي درس أو أداة من العلوم الإسلامية (1)، أرسل لنا بلاغًا مع صورة ونصلحه بسرعة.</span><span class="go">بلّغ الآن ←</span></a>
   <div class="first"><b>أول مرة هنا؟ هذا ترتيب مقترح:</b><ol><li><a href="#isl1-test">شكل الاختبار</a></li><li><a href="isl-lessons.html">بطاقات الدروس</a></li><li><a href="isl-keys.html">مفاتيح الأسئلة</a></li><li><a href="isl-situations.html">مدرّب المواقف</a></li><li><a href="isl-memorize.html">الحفظ</a></li><li><a href="isl-bank.html">تجميعة الأسئلة</a></li><li><a href="isl-exam.html">اختبار تجريبي</a></li></ol></div>
 </section>
 <section class="sec panel" id="isl1-learn" data-view hidden>
@@ -254,6 +262,7 @@
     <a class="door" href="#isl2-memo"><span class="e">🧠</span><b>أحفظ وأثبّت</b><span>بطاقة لكل درس: عرّف، عدّد، علّل، دلّل، مع مراجعة متباعدة.</span><span class="cnt">أداة واحدة · اضغط للفتح</span></a>
     <a class="door" href="#isl2-test"><span class="e">📝</span><b>أستعد للاختبار</b><span>بنك أسئلة لكل درس، واختبار تجريبي، والاختبارات النهائية.</span><span class="cnt">أداة واحدة بثلاثة أقسام</span></a>
   </div>
+  <a class="bugnote" href="feedback.html?s=isl2"><span class="e">🐞</span><span><b>لقيت خطأ؟</b> إذا لاحظت خطأ في أي درس أو أداة من العلوم الإسلامية (2)، أرسل لنا بلاغًا مع صورة ونصلحه بسرعة.</span><span class="go">بلّغ الآن ←</span></a>
   <div class="first"><b>أول مرة هنا؟ هذا ترتيب مقترح:</b><ol><li><a href="isl2-center.html#shape">شكل الاختبار</a></li><li><a href="isl2-lessons.html">بطاقات الدروس</a></li><li><a href="isl2-mizan.html">ميزان العقيدة</a></li><li><a href="isl2-zakat.html">مدرّب الزكاة</a></li><li><a href="isl2-hajj.html">رحلة الحج</a></li><li><a href="isl2-mirath.html">مختبر الميراث</a></li><li><a href="isl2-center.html#mock">اختبار تجريبي</a></li></ol></div>
 </section>
 <section class="sec panel" id="isl2-learn" data-view hidden>

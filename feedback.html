@@ -10,22 +10,33 @@
 <link rel="stylesheet" href="site.css">
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.fcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
-.field{display:flex;flex-direction:column;gap:6px}
-.field>label,.field>.label{font-weight:700}
-select,textarea,input[type=text]{font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-select:focus,textarea:focus,input:focus{outline:none;border-color:var(--accent)}
-textarea{min-height:120px;resize:vertical}
-.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
-.types label{display:flex;gap:8px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600}
-.types input{accent-color:var(--accent);width:18px;height:18px}
-.types label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:center}
-.drop.over{border-color:var(--accent);background:var(--accent-soft)}
-.drop img{max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--line)}
+.fcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--shadow)}
+.stp{display:flex;flex-direction:column;gap:10px;scroll-margin-top:120px}
+.stp[hidden]{display:none}
+.stp>h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--body);font-size:1.1rem;word-spacing:normal}
+.stp>h2 i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:.95rem;flex:0 0 auto}
+.stp>h2 small{color:var(--muted);font-weight:500;font-size:.82rem}
+.stp+.stp{border-top:1px dashed var(--line);padding-top:16px}
+.subj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.subj button{font:inherit;font-weight:700;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:start;min-height:56px}
+.subj button span{font-size:1.4rem}
+.subj button:hover{border-color:var(--accent)}
+.subj button[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.lbl2{font-weight:700;font-size:.92rem}
+.lbl2 small{color:var(--muted);font-weight:500}
+.where{font-size:.9rem;background:var(--accent-soft);border-radius:10px;padding:6px 12px;align-self:flex-start}
+textarea{min-height:90px;resize:vertical;width:100%}
+input[type=text]{width:100%}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:22px 16px;text-align:center;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:center;background:var(--bg)}
+.drop b{color:var(--ink);font-size:1.05rem}
+.drop .big{font-size:2.2rem;line-height:1}
+.drop.over,.drop:hover{border-color:var(--accent)}
+.drop.has{border-style:solid;border-color:var(--good)}
+.drop img{max-width:100%;max-height:300px;border-radius:10px;border:1px solid var(--line)}
 .sendrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .send{font:inherit;font-weight:800;padding:12px;border-radius:14px;border:0;cursor:pointer;color:#fff;display:flex;gap:8px;justify-content:center;align-items:center;text-decoration:none}
 .send.cp{background:var(--c-indigo)}.send.db{background:var(--c-slate)}
+.send[disabled]{opacity:.6;cursor:default}
 .msg{font-weight:700;border-radius:10px;padding:8px 12px}
 .msg.ok{background:var(--good-soft);color:var(--good)}.msg.bad{background:var(--bad-soft);color:var(--bad)}
 .hist{display:flex;flex-direction:column;gap:8px}
@@ -40,32 +51,37 @@ textarea{min-height:120px;resize:vertical}
 <header class="hero">
   <p class="eyebrow">ساعدنا نخلّي الموقع مئة بالمئة</p>
   <h1><span class="emo">🐞</span>بلّغ عن خطأ</h1>
-  <div class="brief"><b class="t">باختصار</b><p>لقيت معلومة غلط، أو كلمة مكتوبة خطأ، أو شي ما يشتغل؟ اكتب لنا هنا وأرفق صورة إن تقدر. كل بلاغ يساعد كل الطلاب، وتاخذ عليه وسام 🐞.</p></div>
+  <div class="brief"><b class="t">باختصار</b><p>ثلاث خطوات: اختر <b>المادة</b>، ثم <b>الدرس أو الأداة</b> اللي فيها الخطأ، ثم <b>صوّر الخطأ</b>. كل بلاغ يساعد كل الطلاب، وتاخذ عليه وسام 🐞.</p></div>
 </header>
 
 <main>
 <form class="fcard" id="form" novalidate>
-  <div class="field"><label for="page">في أي صفحة؟</label><select id="page"></select></div>
-  <div class="field"><span class="label">نوع المشكلة</span>
-    <div class="types">
-      <label><input type="radio" name="type" value="معلومة أو إجابة غلط" checked> معلومة أو إجابة غلط ❌</label>
-      <label><input type="radio" name="type" value="خطأ إملائي أو نص ناقص"> خطأ إملائي أو نص ناقص ✏️</label>
-      <label><input type="radio" name="type" value="شي ما يشتغل"> شي ما يشتغل ⚙️</label>
-      <label><input type="radio" name="type" value="اقتراح"> اقتراح 💡</label>
-    </div></div>
-  <div class="field"><label for="desc">اشرح لنا المشكلة</label><textarea id="desc" placeholder="مثال: في صفحة النابغة، معنى كلمة «أنصب» مكتوب غلط، والصحيح..."></textarea></div>
-  <div class="field"><span class="label">صورة للخطأ (اختياري)</span>
-    <label class="drop" id="drop" for="file"><span id="dropTxt">📷 اضغط هنا لاختيار صورة، أو اسحبها هنا، أو الصقها (Ctrl+V)</span><img id="prev" alt="معاينة الصورة" hidden><input type="file" id="file" accept="image/*" hidden></label>
-    <button type="button" class="btn ghost" id="rmImg" hidden>شيل الصورة</button></div>
-  <div class="field"><label for="name">اسمك (اختياري)</label><input type="text" id="name" maxlength="40" placeholder="عشان نشكرك 😄"></div>
-  <p class="msg bad" id="err" hidden></p>
-  <div class="sendrow">
-    <button type="button" class="send db" id="db" hidden>📤 أرسل البلاغ</button>
-    <a class="send db" id="lg" href="login.html">🔐 سجّل الدخول لإرسال البلاغ</a>
-    <button type="button" class="send cp" id="cp">📋 انسخ البلاغ</button>
-  </div>
-  <p class="srcnote" id="how">الإرسال المباشر يحتاج حسابًا في الموقع، ويصل البلاغ إلى لوحة المدير فورًا.</p>
-  <p class="msg ok" id="ok" hidden></p>
+  <section class="stp" id="st1">
+    <h2><i>1</i>في أي مادة؟</h2>
+    <div class="subj" id="subj" role="radiogroup" aria-label="المادة"></div>
+  </section>
+  <section class="stp" id="st2" hidden>
+    <h2><i>2</i>وين الخطأ؟ <small>اختر الدرس أو الأداة، أو الاثنين</small></h2>
+    <span class="lbl2" id="lesLbl">الدرس</span><select id="lesson"></select>
+    <span class="lbl2">الأداة</span><select id="page"></select>
+  </section>
+  <section class="stp" id="st3" hidden>
+    <h2><i>3</i>صوّر الخطأ</h2>
+    <label class="drop" id="drop" for="file"><span class="big">📷</span><b id="dropTxt">اضغط هنا لتصوير الخطأ أو اختيار صورة</b><span id="dropSub">أو اسحب الصورة هنا، أو الصقها (Ctrl+V)</span><img id="prev" alt="معاينة الصورة" hidden><input type="file" id="file" accept="image/*" hidden></label>
+    <button type="button" class="btn ghost" id="rmImg" hidden>شيل الصورة</button>
+    <span class="lbl2">ملاحظة <small>(اختيارية، مثل: الإجابة الصحيحة كذا)</small></span>
+    <textarea id="desc" aria-label="ملاحظة" placeholder="مثال: نصيب الأم مكتوب الثلث، والصحيح السدس لوجود الفرع الوارث."></textarea>
+    <input type="text" id="name" maxlength="40" placeholder="اسمك (اختياري) عشان نشكرك 😄" aria-label="اسمك">
+    <p class="where" id="where" hidden></p>
+    <p class="msg bad" id="err" hidden></p>
+    <div class="sendrow">
+      <button type="button" class="send db" id="db" hidden>📤 أرسل البلاغ</button>
+      <a class="send db" id="lg" href="login.html">🔐 سجّل الدخول لإرسال البلاغ</a>
+      <button type="button" class="send cp" id="cp">📋 انسخ البلاغ</button>
+    </div>
+    <p class="srcnote" id="how">الإرسال المباشر يحتاج حسابًا في الموقع، ويصل البلاغ مع الصورة إلى لوحة المدير فورًا.</p>
+    <p class="msg ok" id="ok" hidden></p>
+  </section>
 </form>
 
 <section class="block" id="histSec" hidden>
@@ -77,37 +93,82 @@ textarea{min-height:120px;resize:vertical}
 </div>
 
 <script src="tm.js"></script>
+<script src="picker.js"></script>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-var img=null,cfg={};
-var from=TM.LS.get("tm.from",null);
-TM.TOOLS.concat([{f:"text-saffat.html",t:"نص: إبراهيم الخليل"},{f:"text-buruj.html",t:"نص: البروج"},{f:"text-safina.html",t:"نص: حديث السفينة"},{f:"text-tahur.html",t:"نص: الطهور"},{f:"text-hassan.html",t:"نص: حسان"},{f:"text-banat.html",t:"نص: بانت سعاد"},{f:"text-nabigha.html",t:"نص: النابغة"},{f:"text-adi.html",t:"نص: عدي بن زيد"},{f:"other",t:"صفحة ثانية"}]).forEach(function(t){if(t.f==="feedback.html"||t.f==="profile.html")return;var o=document.createElement("option");o.value=t.f;o.textContent=t.t;$("page").appendChild(o)});
-if(from&&Date.now()-from.at<36e5){$("page").value=from.file}
+var img=null,imgUrl="",subj=null;
+// المواد: أدواتها من قائمة الموقع، ودروسها من ملفات الدروس (تُحمَّل عند الحاجة)
+var TEXTS=[["text-saffat.html","إبراهيم الخليل (الصافات)"],["text-buruj.html","البروج"],["text-safina.html","حديث السفينة"],["text-tahur.html","الطهور"],["text-hassan.html","حسان بن ثابت"],["text-banat.html","بانت سعاد"],["text-nabigha.html","النابغة"],["text-adi.html","عدي بن زيد"]];
+var SUBJ=[
+ {k:"ar1",t:"اللغة العربية (1)",e:"✒️",lesLbl:"النص",tools:function(f){return !/^isl/.test(f)},texts:1},
+ {k:"isl1",t:"العلوم الإسلامية (1)",e:"📗",lesLbl:"الدرس",tools:function(f){return /^isl-/.test(f)},data:"isl-lessons-data.js",L:"ISL_LESSONS",U:"ISL_UNITS"},
+ {k:"isl2",t:"العلوم الإسلامية (2)",e:"📕",lesLbl:"الدرس",tools:function(f){return /^isl2-/.test(f)},data:"isl2-lessons-data.js",L:"ISL2_LESSONS",U:"ISL2_UNITS"},
+ {k:"gen",t:"الموقع عمومًا",e:"🌐",gen:1}];
+var GEN=[["index.html","الصفحة الرئيسية"],["profile.html","لوحتي وتقدّمي"],["login.html","الدخول والحساب"],["other","صفحة ثانية"]];
+function subjOf(f){if(!f)return null;if(/^isl2-/.test(f))return "isl2";if(/^isl-/.test(f))return "isl1";if(GEN.some(function(g){return g[0]===f}))return "gen";if(/^text-/.test(f)||TM.TOOLS.some(function(t){return t.f===f}))return "ar1";return null}
+function opt(v,t){var o=document.createElement("option");o.value=v;o.textContent=t;return o}
+function loadData(s){return new Promise(function(res){if(!s.data||window[s.L])return res();var sc=document.createElement("script");sc.src=s.data;sc.onload=res;sc.onerror=res;document.head.appendChild(sc)})}
+$("subj").innerHTML=SUBJ.map(function(s){return '<button type="button" role="radio" aria-checked="false" data-k="'+s.k+'"><span>'+s.e+'</span>'+s.t+'</button>'}).join("");
+$("subj").addEventListener("click",function(e){var b=e.target.closest("button");if(b)pickSubj(b.dataset.k,null,true)});
+function pickSubj(k,file,user){var s=SUBJ.filter(function(x){return x.k===k})[0];if(!s)return;subj=s;
+ $("subj").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-checked",b.dataset.k===k?"true":"false")});
+ loadData(s).then(function(){
+  var L=$("lesson"),P=$("page"),lesOn=!s.gen;L.innerHTML="";P.innerHTML="";
+  $("lesLbl").hidden=!lesOn;L.dataset.off=lesOn?"":"1";
+  if(lesOn){L.appendChild(opt("","غير محدد"));$("lesLbl").textContent=s.lesLbl;
+   if(s.texts)TEXTS.forEach(function(x){L.appendChild(opt("t:"+x[0],x[1]))});
+   else{var LL=window[s.L]||[],UU=window[s.U]||[];UU.forEach(function(u){var g=document.createElement("optgroup");g.label=u.t;LL.filter(function(l){return l.u===u.k}).forEach(function(l){g.appendChild(opt("l:"+l.n,l.n+". "+l.t))});if(g.children.length)L.appendChild(g)})}}
+  P.appendChild(opt("","غير محدد"));
+  (s.gen?GEN.map(function(g){return {f:g[0],t:g[1]}}):TM.TOOLS.filter(function(t){return t.f!=="index.html"&&t.f!=="profile.html"&&t.f!=="feedback.html"&&s.tools(t.f)})).forEach(function(t){P.appendChild(opt(t.f,t.t))});
+  if(file){if(/^text-/.test(file))L.value="t:"+file;else P.value=file}
+  if(!L._pick)Pick(L,{label:"الدرس"});else L._pick.refresh();if(!P._pick)Pick(P,{label:"الأداة"});else P._pick.refresh();
+  L._pick.el.hidden=!lesOn;
+  $("st2").hidden=false;$("st3").hidden=false;where();
+  if(user)setTimeout(function(){$("st2").scrollIntoView({behavior:"smooth",block:"start"})},60)})}
+["lesson","page"].forEach(function(id){$(id).addEventListener("change",function(){where();$("err").hidden=true})});
+function lesTxt(){var L=$("lesson");return L.dataset.off||!L.value?"":L.options[L.selectedIndex].textContent}
+function pageTxt(){var P=$("page");return P.value?P.options[P.selectedIndex].textContent:""}
+function whereTxt(){return [subj?subj.t:"",lesTxt()?(subj.lesLbl+": "+lesTxt()):"",pageTxt()].filter(Boolean).join(" · ")}
+function where(){$("where").hidden=!subj;$("where").textContent="📍 "+whereTxt()}
+// اختيار مسبق: من الرابط (?s=isl2&f=...) أو من آخر صفحة كان فيها الطالب
+var q=new URLSearchParams(location.search),from=TM.LS.get("tm.from",null),ff=q.get("f")||(from&&Date.now()-from.at<36e5?from.file:null),sk=q.get("s")||subjOf(ff);
+if(sk)pickSubj(sk,ff,false);
 var s=TM.Auth.current();if(s&&!s.admin)$("name").value=s.user;
-function text(){var pg=$("page").options[$("page").selectedIndex].textContent,ty=document.querySelector("input[name=type]:checked").value;
- return "🐞 بلاغ — طريق المئة\nالصفحة: "+pg+"\nالنوع: "+ty+"\nالوصف: "+$("desc").value.trim()+($("name").value.trim()?"\nالاسم: "+$("name").value.trim():"")+(img?"\n📷 مرفق صورة":"")+"\nالتاريخ: "+new Date().toLocaleDateString("ar-OM");}
-function valid(){$("desc").value=TM.clean($("desc").value,2000);$("name").value=TM.clean($("name").value,40);if($("desc").value.trim().length<5){$("err").textContent="اكتب وصف المشكلة أول (5 أحرف على الأقل) ✍️";$("err").hidden=false;TM.wrong($("desc"));return false}$("err").hidden=true;return true}
-function remember(via){var h=TM.LS.get("tm.reports",[]);h.unshift({at:Date.now(),page:$("page").value,type:document.querySelector("input[name=type]:checked").value,desc:$("desc").value.trim().slice(0,300),via:via});TM.LS.set("tm.reports",h.slice(0,30));hist();TM.badge("report");}
+function text(){return "🐞 بلاغ — طريق المئة\nالمكان: "+whereTxt()+($("desc").value.trim()?"\nالملاحظة: "+$("desc").value.trim():"")+($("name").value.trim()?"\nالاسم: "+$("name").value.trim():"")+(img?"\n📷 مرفق صورة (أرسلها مع البلاغ)":"")+"\nالتاريخ: "+new Date().toLocaleDateString("ar-OM");}
+function fail(m,el){$("err").className="msg bad";$("err").textContent=m;$("err").hidden=false;TM.wrong(el||$("err"));(el||$("err")).scrollIntoView({behavior:"smooth",block:"center"});return false}
+function valid(){$("desc").value=TM.clean($("desc").value,2000);$("name").value=TM.clean($("name").value,40);
+ if(!subj)return fail("اختر المادة أول 👆",$("st1"));
+ if(!subj.gen&&!lesTxt()&&!pageTxt())return fail("اختر الدرس أو الأداة اللي فيها الخطأ 👆",$("st2"));
+ if(subj.gen&&!pageTxt())return fail("اختر الصفحة اللي فيها الخطأ 👆",$("st2"));
+ if(!img&&$("desc").value.trim().length<5)return fail("صوّر الخطأ، أو اكتب ملاحظة قصيرة عنه 📷",$("drop"));
+ $("err").hidden=true;return true}
+function remember(via){var h=TM.LS.get("tm.reports",[]);h.unshift({at:Date.now(),page:$("page").value,where:whereTxt(),type:"بلاغ",desc:$("desc").value.trim().slice(0,300),img:!!img,via:via});TM.LS.set("tm.reports",h.slice(0,30));hist();TM.badge("report");}
 function success(m){$("ok").textContent=m;$("ok").hidden=false;TM.sound.win();TM.confetti(100);}
-$("cp").addEventListener("click",function(){if(!valid())return;var t=text();var done=function(){remember("نسخ");success("انسخ البلاغ ✅ الصقه وأرسله للمعلم. شكرًا لك 🙏")};
+$("cp").addEventListener("click",function(){if(!valid())return;var t=text();var done=function(){remember("نسخ");success("انسخ البلاغ ✅ الصقه وأرسله للمعلم"+(img?" مع الصورة":"")+". شكرًا لك 🙏")};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fallback)}else fallback();
- function fallback(){$("desc").value=t;$("desc").select();$("err").hidden=false;$("err").className="msg ok";$("err").textContent="ما قدرنا ننسخ تلقائيًا، البلاغ صار في خانة الوصف ومحدد، انسخه بنفسك (Ctrl+C)";}});
-// الصورة
-function setImg(f){if(!f||!/^image\/(png|jpe?g|webp|gif|heic|heif|bmp)$/i.test(f.type)){if(f){$("err").textContent="ارفع صورة فقط (PNG أو JPG) 📷";$("err").hidden=false}return}if(f.size>15*1024*1024){$("err").textContent="الصورة كبيرة واجد. اختر صورة أصغر من 15 ميجا.";$("err").hidden=false;return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var sc=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){img=b;$("prev").src=URL.createObjectURL(b);$("prev").hidden=false;$("dropTxt").textContent="✅ تم إرفاق الصورة. اضغط لتغييرها";$("rmImg").hidden=false;TM.click()},"image/jpeg",.85)};im.src=r.result};r.readAsDataURL(f)}
+ function fallback(){$("desc").value=t;$("desc").select();$("err").hidden=false;$("err").className="msg ok";$("err").textContent="ما قدرنا ننسخ تلقائيًا، البلاغ صار في خانة الملاحظة ومحدد، انسخه بنفسك (Ctrl+C)";}});
+// الصورة: تُصغَّر وتُضغط لتُحفظ مع البلاغ نفسه (حتى 170 ك.ب تقريبًا)
+var DROP0=$("dropTxt").textContent,SUB0=$("dropSub").textContent;
+function setImg(f){if(!f||!/^image\/(png|jpe?g|webp|gif|heic|heif|bmp)$/i.test(f.type)){if(f)fail("ارفع صورة فقط (PNG أو JPG) 📷",$("drop"));return}if(f.size>15*1024*1024){fail("الصورة كبيرة واجد. اختر صورة أصغر من 15 ميجا.",$("drop"));return}
+ var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var max=1200,url="";for(var tries=0;tries<6;tries++){var sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);url=c.toDataURL("image/jpeg",tries<2?.72:.6);if(url.length<175000)break;max=Math.round(max*.8)}
+  imgUrl=url;img=true;$("prev").src=url;$("prev").hidden=false;$("drop").classList.add("has");$("dropTxt").textContent="✅ تم إرفاق الصورة";$("dropSub").textContent="اضغط لتغييرها";$("rmImg").hidden=false;$("err").hidden=true;TM.click()};im.onerror=function(){fail("ما قدرنا نقرأ الصورة. جرّب صورة ثانية (PNG أو JPG).",$("drop"))};im.src=r.result};r.readAsDataURL(f)}
 $("file").addEventListener("change",function(){setImg(this.files[0])});
 var drop=$("drop");["dragenter","dragover"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add("over")})});["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove("over")})});
 drop.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];setImg(f)});
 document.addEventListener("paste",function(e){var it=(e.clipboardData||{}).items||[];for(var i=0;i<it.length;i++)if(it[i].type.indexOf("image")===0){setImg(it[i].getAsFile());break}});
-$("rmImg").onclick=function(){img=null;$("prev").hidden=true;$("rmImg").hidden=true;$("file").value="";$("dropTxt").textContent="📷 اضغط هنا لاختيار صورة، أو اسحبها هنا، أو الصقها (Ctrl+V)"};
-// الإرسال المباشر (لمن يملك صلاحية الحفظ)
-TM.cloud.ready.then(function(c){TM.config().then(function(x){cfg=x||{}});if(c.db&&c.write!==false&&c.vid){$("db").hidden=false;$("lg").hidden=true;$("how").textContent="يصل البلاغ إلى لوحة المدير فورًا."}});
-$("db").addEventListener("click",function(){if(!valid())return;var wait=TM.rate("fb",60000);if(wait){$("err").className="msg bad";$("err").textContent="أرسلت بلاغ قبل شوي 😊 انتظر "+wait+" ثانية قبل البلاغ الجاي.";$("err").hidden=false;return}var btn=this;btn.disabled=true;btn.textContent="جاري الإرسال… ⏳";
- var c=TM.cloud,up=img&&window.claude?claude.use("assets").then(function(a){return a?a.upload(img).then(function(r){return r.id}).catch(function(){return null}):null}):Promise.resolve(null);
- up.then(function(aid){var path="feedback/"+c.vid;return c.db.doc(path).get().then(function(sn){var d=sn.exists?JSON.parse(JSON.stringify(sn.data())):{reports:[]};d.reports=(d.reports||[]).slice(-40);d.reports.push({at:Date.now(),page:$("page").value,type:document.querySelector("input[name=type]:checked").value,desc:$("desc").value.trim().slice(0,2000),name:$("name").value.trim().slice(0,40),user:s?s.user:"",img:aid||"",status:"new"});return c.db.doc(path).set(d)})})
- .then(function(){remember("مباشر");success("وصل البلاغ للمشرف ✅ شكرًا لك 🙏");$("desc").value=""}).catch(function(){$("err").className="msg bad";$("err").textContent="ما قدرنا نرسله مباشرة. تأكد من الاتصال وحاول مرة أخرى، أو انسخ البلاغ.";$("err").hidden=false;})
+$("rmImg").onclick=function(){img=null;imgUrl="";$("prev").hidden=true;$("prev").removeAttribute("src");$("rmImg").hidden=true;$("file").value="";$("drop").classList.remove("has");$("dropTxt").textContent=DROP0;$("dropSub").textContent=SUB0};
+// الإرسال المباشر (لمن عنده حساب)
+TM.cloud.ready.then(function(c){if(c.db&&c.write!==false&&c.vid){$("db").hidden=false;$("lg").hidden=true;$("how").textContent="يصل البلاغ مع الصورة إلى لوحة المدير فورًا."}});
+$("db").addEventListener("click",function(){if(!valid())return;var wait=TM.rate("fb",60000);if(wait){fail("أرسلت بلاغ قبل شوي 😊 انتظر "+wait+" ثانية قبل البلاغ الجاي.");return}var btn=this;btn.disabled=true;btn.textContent="جاري الإرسال… ⏳";
+ var c=TM.cloud,path="feedback/"+c.vid;
+ c.db.doc(path).get().then(function(sn){var d=sn.exists?JSON.parse(JSON.stringify(sn.data())):{reports:[]};d.reports=(d.reports||[]).slice(-40);
+  // نحتفظ بصور آخر 3 بلاغات سابقة فقط حتى لا يتجاوز المستند حد قاعدة البيانات (1 ميجا)
+  var withImg=0;for(var i=d.reports.length-1;i>=0;i--){if(/^data:/.test(d.reports[i].img||"")){withImg++;if(withImg>3)d.reports[i].img=""}}
+  d.reports.push({at:Date.now(),subject:subj.t,lesson:lesTxt(),page:$("page").value,where:whereTxt(),type:"بلاغ",desc:$("desc").value.trim().slice(0,2000),name:$("name").value.trim().slice(0,40),user:s?s.user:"",img:imgUrl||"",status:"new"});return c.db.doc(path).set(d)})
+ .then(function(){remember("مباشر");success("وصل البلاغ للمشرف ✅ شكرًا لك 🙏");$("desc").value="";$("rmImg").click()}).catch(function(){fail("ما قدرنا نرسله مباشرة. تأكد من الاتصال وحاول مرة أخرى، أو انسخ البلاغ.")})
  .then(function(){btn.disabled=false;btn.textContent="📤 أرسل البلاغ"})});
-function hist(){var h=TM.LS.get("tm.reports",[]);$("histSec").hidden=!h.length;var el=$("hist");el.innerHTML="";h.forEach(function(r){var d=document.createElement("div");d.innerHTML="<b></b> <small></small><p></p>";d.querySelector("b").textContent=r.type;d.querySelector("small").textContent="· "+new Date(r.at).toLocaleDateString("ar-OM")+" · عبر "+r.via;d.querySelector("p").textContent=r.desc;el.appendChild(d)})}
+function hist(){var h=TM.LS.get("tm.reports",[]);$("histSec").hidden=!h.length;var el=$("hist");el.innerHTML="";h.forEach(function(r){var d=document.createElement("div");d.innerHTML="<b></b> <small></small><p></p>";d.querySelector("b").textContent=r.where||r.type;d.querySelector("small").textContent="· "+new Date(r.at).toLocaleDateString("ar-OM")+" · عبر "+r.via+(r.img?" · 📷":"");d.querySelector("p").textContent=r.desc;el.appendChild(d)})}
 hist();
 })();
 </script>

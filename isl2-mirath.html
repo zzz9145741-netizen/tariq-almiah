@@ -45,22 +45,8 @@
 .hrs .hr.ok{border-color:var(--good);background:var(--good-soft)}
 .hrs .hr.no{border-color:var(--bad)}
 .hrs .hr .w{color:var(--ink);font-size:.92rem;line-height:1.8}
-.pk{display:flex;flex-wrap:wrap;gap:8px 14px}
-.pg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.pgl{font-size:.72rem;font-weight:700;color:var(--muted);padding-inline-end:2px}
-.ch{font:inherit;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
-.ch i{font-style:normal;font-weight:700;color:var(--accent);font-size:1.05rem;line-height:1}
-.ch:hover:not(:disabled){border-color:var(--accent)}
-.ch:active:not(:disabled){transform:scale(.96)}
-.ch[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
-.ch[aria-checked="true"] i{color:inherit}
-.ch.blk[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.ch:disabled{cursor:default;opacity:.45}
-.ch.ans{opacity:1;background:var(--good);border-color:var(--good);color:#fff;font-weight:700}
-.ch.wr{opacity:1;background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
-.ch.ans i,.ch.wr i{color:inherit}
 .row.chk{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;box-shadow:var(--shadow);align-self:flex-start}
-@media (max-width:520px){.pk,.pg{gap:5px}.pgl{display:none}.pk .pg+.pg{padding-inline-start:0}.ch{min-height:36px;padding:3px 10px;font-size:.86rem;gap:4px}.hrs .hr{padding:8px 10px}}
+@media (max-width:520px){.hrs .hr{padding:8px 10px}}
 @media (min-width:700px){.hrs .hr{display:grid;grid-template-columns:110px 1fr;align-items:center}.hrs .hr .w{grid-column:1/-1}}
 .x{color:var(--bad);font-weight:700}.g{color:var(--good);font-weight:700}
 .lad{display:flex;gap:6px;flex-wrap:wrap}
@@ -200,7 +186,7 @@ function selfSolve(host,inp,given,onDone,src){var r=M.solve(inp),st=stepsHtml(r)
   var rows=r.groups.map(function(g,gi){return '<div class="hr"><b>'+esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+'</b><label>السهام من '+r.base+': <input class="num-in" data-a="'+g.sh+'" inputmode="numeric"></label></div>'}).join("");
   var d=card(4,"سهام كل صنف من أصل المسألة",rows+'<div class="row"><button type="button" class="btn">تحقّق</button></div><div data-f></div>');
   d.querySelector(".btn").onclick=function(){var w2=chk(d);if(w2<0)return;err+=w2;this.remove();s4()}}
- function chk(d){var ins=[].slice.call(d.querySelectorAll("input")),wr=0;if(ins.some(function(i){return i.value===""})){I2.bad(d);return -1}ins.forEach(function(i){var ok=+i.value===+i.dataset.a;i.disabled=true;i.classList.add(ok?"ok":"no");if(!ok){wr++;i.insertAdjacentHTML("afterend",' <span class="x">'+i.dataset.a+'</span>')}});if(wr)I2.bad(d);else I2.good(null,2,d);return wr}
+ function chk(d){var ins=[].slice.call(d.querySelectorAll("input")),wr=0;if(ins.some(function(i){return i.value===""})){I2.bad(d);return -1}ins.forEach(function(i){var ok=+i.value===+i.dataset.a;i.disabled=true;i.classList.add(ok?"ok":"no");if(!ok){wr++;i.insertAdjacentHTML("afterend",'<span class="fix">الصواب '+i.dataset.a+'</span>')}});if(wr)I2.bad(d);else I2.good(null,2,d);return wr}
  function s4(){var need=r.mult>1;var d=card(5,"هل تحتاج إلى تصحيح؟",'<div class="row"><button type="button" class="btn ghost" data-v="1">نعم، فيها انكسار</button><button type="button" class="btn ghost" data-v="0">لا، تنقسم بلا كسر</button></div><div data-f></div>');
   d.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){var ok=(b.dataset.v==="1")===need;d.querySelectorAll("[data-v]").forEach(function(x){x.disabled=true});if(!ok){err++;I2.bad(d)}else I2.good(null,2,d);
    if(!need){d.querySelector("[data-f]").innerHTML='<div class="fb '+(ok?"ok":"no")+'">كل صنف تنقسم سهامه على رؤوسه، فلا تصحيح.</div>';card("✓","الحل كاملًا",st[3].h);return finish()}
@@ -235,6 +221,18 @@ var HJ=[ // [المثال, حاجب, محجوب, نوع, المصدر]
  ["أب، ابن، ابنتان، جد","أب","جد","حرمان","2019/2020 د1"],["بنت، أخوات شقيقات، أخت لأب","أخوات شقيقات","أخت لأب","حرمان","2019/2020 د1"],["ابنتان، أختان لأب، ابن أخ شقيق","أختان لأب","ابن أخ شقيق","حرمان","2019/2020 د1"]];
 var WHY={far:"لوجود الفرع الوارث",nofar:"لعدم وجود الفرع الوارث",sib:"لتعدد الإخوة",one:"للانفراد وعدم المعصب والحاجب",many:"للتعدد وعدم المعصب",tak:"تكملةً للثلثين",with:"لأنها عصبة مع الغير",self:"لأنه أقرب العصبة بالنفس",asl:"محجوب بالأصل الذكر",fr:"محجوب بالفرع الوارث"};
 function catOf(x,k){if(x.blocked)return ["asl","fr","far","nofar"];var w=x.why,c=[];if(/الفرع/.test(w))c.push("far","nofar");if(/انفراد/.test(w))c.push("one");if(/تعدد/.test(w)){c.push("many","sib")}if(/تكملة/.test(w))c.push("tak","one");if(/مع الغير/.test(w))c.push("with");if(/بالنفس|الباقي/.test(w))c.push("self");if(k==="mo")c.push("far","nofar","sib");if(k==="mb"||k==="ms")c.push("one","many","nofar");if(k==="s"||k==="ss")c.push("self");return c}
+// شرح تصحيح الانكسار خطوة خطوة (بلا اختصار مخلّ ولا إطالة)
+function tsExplain(r){var nm=function(g){return esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))},gcd=function(a,b){return b?gcd(b,a%b):a};
+ var s1=r.groups.map(function(g){if(!g.broken)return '<li>'+nm(g)+': '+g.sh+' ÷ '+g.heads+(g.heads>1?' رؤوس':' رأس')+' = '+(g.sh/g.heads)+' ← تنقسم ✓</li>';
+  var d=gcd(g.sh,g.heads);return '<li><b>'+nm(g)+': '+g.sh+' ÷ '+g.heads+' لا تنقسم ← انكسار.</b> بين السهام ('+g.sh+') والرؤوس ('+g.heads+') '+g.rel+'، '+(g.rel==="تباين"?'فجزء السهم = عدد الرؤوس كاملًا = <b>'+g.need+'</b>':g.rel==="تداخل"?'فجزء السهم = الرؤوس ÷ السهام = '+g.heads+' ÷ '+g.sh+' = <b>'+g.need+'</b>':'فجزء السهم = وفق الرؤوس = '+g.heads+' ÷ '+d+' = <b>'+g.need+'</b>')+'.</li>'}).join("");
+ var HR={"تماثل":"نكتفي بأحدهما","تداخل":"نأخذ الأكبر","توافق":"نضرب أحدهما في وفق الآخر","تباين":"نضرب أحدهما في الآخر"},s2=(r.headRel||[]).map(function(h){return '<li>بين '+h[0]+' و'+h[1]+' '+h[2]+'، ف'+HR[h[2]]+' = <b>'+h[3]+'</b>.</li>'}).join("");
+ var s4=r.groups.map(function(g){var one=g.fsh/g.heads,ks=g.ks;return '<li>'+nm(g)+': '+g.sh+' × '+r.mult+' = <b>'+g.fsh+'</b>'+(g.heads>1&&!(ks.length>1)?' (لكل فرد '+one+')':'')+(ks.length>1?' ('+ks.map(function(k){return esc(r.R[k].name)+': '+r.R[k].fsh}).join("، ")+')':'')+'</li>'}).join("");
+ return '<div class="sol"><b>الحل خطوة خطوة</b><ol>'
+  +'<li><b>افحص كل صنف:</b> هل تنقسم سهامه من الأصل ('+r.base+') على عدد رؤوسه؟<ul>'+s1+'</ul></li>'
+  +(s2?'<li><b>أكثر من صنف منكسر:</b> نقارن بين أجزاء السهم:<ul>'+s2+'</ul>فجزء السهم للمسألة كلها = <b>'+r.mult+'</b>.</li>':'')
+  +'<li><b>التصحيح</b> = أصل المسألة × جزء السهم = '+r.base+' × '+r.mult+' = <b>'+r.final+'</b>.</li>'
+  +'<li><b>سهام كل صنف بعد التصحيح</b> = سهامه في الأصل × جزء السهم:<ul>'+s4+'</ul>والمجموع '+r.final+' ✓</li>'
+  +'</ol></div>'}
 var TP={
  sh:{t:"النصيب مع التعليل",f:function(host,next){var p,r,ks;do{p=I2.pick(P);r=M.solve(p.i);ks=M.ORD.filter(function(k){return r.R[k]})}while(ks.length<3);var two=I2.shuffle(ks).slice(0,2),n=0,okAll=true;
   host.innerHTML='<div class="box"><p>حدد نصيب كل من (<b>'+two.map(function(k){return esc(r.R[k].name)}).join("، و")+'</b>) مع التعليل:</p><p class="prob">'+esc(title(p.i))+'</p><span class="sw y" style="align-self:flex-start">'+esc(p.s)+'</span></div>';
@@ -246,8 +244,8 @@ var TP={
  as:{t:"الأصل ونوع العصبة",f:function(host,next){var p,r;do{p=I2.pick(P);r=M.solve(p.i)}while(!r.atype);var b=document.createElement("div");b.className="box";b.innerHTML='<p>استخرج أصل المسألة مع تحديد نوع العصبة:</p><p class="prob">('+esc(list(p.i))+')</p><span class="sw y" style="align-self:flex-start">'+esc(p.s)+'</span>';host.appendChild(b);var ok2=true,o=I2.shuffle([2,3,4,6,8,12,24].filter(function(x){return x!==r.base})).slice(0,3);
   b.appendChild(I2.mcq({q:"أصل المسألة:",o:[String(r.base)].concat(o.map(String)),c:0,why:r.baseWhy},{on:function(ok){if(!ok)ok2=false;var T=["عصبة بالنفس","عصبة بالغير","عصبة مع الغير"];b.appendChild(I2.mcq({q:"نوع العصبة:",o:T,c:T.indexOf(r.atype),why:r.live.filter(function(k){return r.R[k].asab}).map(function(k){return r.R[k].name+": "+r.AT[r.R[k].asab]}).join("، ")},{keep:1,on:function(ok){if(!ok)ok2=false;next(ok2)}}))}}))}},
  ts:{t:"تصحيح الانكسار",f:function(host,next){var p,r;do{p=I2.pick(P);r=M.solve(p.i)}while(r.mult<2||r.final>100);var b=document.createElement("div");b.className="box";b.innerHTML='<p>صحّح انكسار المسألة الآتية:</p><span class="sw y" style="align-self:flex-start">'+esc(p.s)+'</span><div class="t2"><table><thead><tr><th></th><th></th><th class="c">أصل المسألة<br>'+r.base+'</th><th class="c">تصحيحها<br><input class="num-in" data-a="'+r.final+'" inputmode="numeric" aria-label="التصحيح"></th></tr></thead><tbody>'+r.groups.map(function(g){return '<tr><td>'+(g.asab?"ع":'<span dir="ltr">'+M.fs(r.R[g.ks[0]].fard)+'</span>')+'</td><td>'+esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+'</td><td class="c">'+g.sh+'</td><td class="c"><input class="num-in" data-a="'+g.fsh+'" inputmode="numeric" aria-label="السهام بعد التصحيح"></td></tr>'}).join("")+'</tbody></table></div><div class="row"><button type="button" class="btn">تحقّق</button></div><div data-f></div>';host.appendChild(b);
-  b.querySelector(".btn").onclick=function(){var ins=[].slice.call(b.querySelectorAll("input")),wr=0;if(ins.some(function(i){return i.value===""})){I2.bad(b);return}ins.forEach(function(i){var ok=+i.value===+i.dataset.a;i.disabled=true;i.classList.add(ok?"ok":"no");if(!ok){wr++;i.insertAdjacentHTML("afterend",' <span class="x">'+i.dataset.a+'</span>')}});
-   b.querySelector("[data-f]").innerHTML='<div class="fb '+(wr?"no":"ok")+'">'+r.broken.map(function(g){return 'سهام '+esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+' ('+g.sh+') على رؤوسهم ('+g.heads+'): '+g.rel+'، فجزء السهم منهم '+g.need}).join(" · ")+'. ثم '+r.base+' × '+r.mult+' = '+r.final+'، وتُضرب سهام كل صنف في '+r.mult+'.</div>';this.remove();if(wr)I2.bad(b);else I2.good(null,5,b);next(!wr)}}},
+  b.querySelector(".btn").onclick=function(){var ins=[].slice.call(b.querySelectorAll("input")),wr=0;if(ins.some(function(i){return i.value===""})){I2.bad(b);return}var miss=[];ins.forEach(function(i){var ok=+i.value===+i.dataset.a;i.disabled=true;i.classList.add(ok?"ok":"no");if(!ok){wr++;miss.push([i.getAttribute("aria-label")==="التصحيح"?"التصحيح":"سهام "+i.closest("tr").children[1].textContent,i.value,i.dataset.a]);i.insertAdjacentHTML("afterend",'<span class="fix">الصواب '+i.dataset.a+'</span>')}});
+   b.querySelector("[data-f]").innerHTML=(wr?'<div class="fb no"><b>أين الخطأ؟</b><ul class="fx">'+miss.map(function(m){return '<li>'+esc(m[0])+': كتبت <s>'+esc(m[1])+'</s> والصواب <b>'+m[2]+'</b></li>'}).join("")+'</ul></div>':'<div class="fb ok">✓ أحسنت، تصحيحك صحيح كله.</div>')+tsExplain(r);this.remove();if(wr)I2.bad(b);else I2.good(null,5,b);next(!wr)}}},
  rl:{t:"النسب الأربع",f:function(host,next){var S=[["زوج، أخت شقيقة",2,2],["شقيقتان، أخوان لأم",3,3],["أم، أخت لأم، عم",3,6],["زوج، بنت، عم",4,2],["زوجة، أخت لأم، أخ لأب",4,6],["زوجة، أم، بنت، أخ شقيق",8,6],["زوج، أم، ابن أخ",2,3],["زوجة، بنتان، أخ شقيق",8,3],["زوج، 3 بنات، أخ شقيق",4,3],["أم، بنت، عم",6,2]],q=I2.pick(S),T=["تماثل","تداخل","توافق","تباين"],a=M.rel(q[1],q[2]),b=document.createElement("div");b.className="box";b.innerHTML='<p>صنّف المسألة بحسب ما بين مخارج فرائضها:</p><p class="prob">('+q[0]+')</p><p>المخارج: '+q[1]+' و'+q[2]+'</p>';host.appendChild(b);
   var H2={"تماثل":"نكتفي بأحدهما","تداخل":"نأخذ الأكبر","توافق":"نضرب أحدهما في وفق الآخر","تباين":"نضرب أحدهما في الآخر"};
   b.appendChild(I2.mcq({o:T,c:T.indexOf(a),why:a+": "+H2[a]+"، فأصل المسألة "+M.lcm(q[1],q[2])+"."},{keep:1,on:next}))}},
