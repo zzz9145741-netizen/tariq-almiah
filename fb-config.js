@@ -7,6 +7,6 @@ window.TM_FB = {
   storageBucket: "tariq-almiah-42a56.firebasestorage.app",
   messagingSenderId: "454977119852",
   appId: "1:454977119852:web:772cc5b425f76db1811a49",
-  // إيميل حساب المدير في Firebase ← Authentication. يدخل به المدير في الموقع باسم المستخدم mudeer
-  adminEmail: "zxzx9145741@gmail.com"
+  // إيميل حساب المدير في Firebase ← Authentication. يدخل به المدير في الموقع باسم المستخدم zaid
+  adminEmail: "zzz9145741@gmail.com"
 };

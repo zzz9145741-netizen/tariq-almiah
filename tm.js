@@ -106,7 +106,7 @@ function salt16(){var a=new Uint8Array(16);crypto.getRandomValues(a);return hex(
 function same(a,b){a=String(a);b=String(b);if(a.length!==b.length)return false;var r=0;for(var i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0}
 function verify(rec,pass){if(rec.it)return pbkdf2(pass,rec.salt,rec.it).then(function(h){return same(h,rec.hash)});return sha(rec.salt+":"+pass).then(function(h){return same(h,rec.hash)})}
 function uid(name){return "u"+hex(new TextEncoder().encode(String(name).toLowerCase())).slice(0,120)}
-var ADMIN={user:"mudeer",salt:"bbaea0691163819ea2af1465fdabe1b3",it:210000,hash:""};
+var ADMIN={user:"zaid",salt:"bbaea0691163819ea2af1465fdabe1b3",it:210000,hash:""};
 
 /* ---------- قاعدة البيانات ---------- */
 var cloud={db:null,user:null,vid:null,write:null,admin:false,ready:null,fb:false};
@@ -130,7 +130,7 @@ function vaultUpdate(fn){vaultQ=vaultQ.then(function(){return cloud.ready}).then
 function vaultGet(){return cloud.ready.then(function(){if(!cloud.vid)return null;return cGet("vault/"+cloud.vid)})}
 
 /* ---------- الحسابات ---------- */
-var RESERVED=/^(mudeer|admin|administrator|root|system|null|undefined|guest|ضيف|مدير|المدير|مشرف|المشرف|__proto__|prototype|constructor)$/i;
+var RESERVED=/^(zaid|mudeer|admin|administrator|root|system|null|undefined|guest|ضيف|مدير|المدير|مشرف|المشرف|__proto__|prototype|constructor)$/i;
 var WEAK=["123456","1234567","12345678","123456789","1234567890","111111","000000","654321","abc123","abcdef","password","passw0rd","qwerty","qwerty123","123123","112233","121212","696969","iloveyou","oman123","oman2026","asdfgh"];
 function validName(u){return /^[A-Za-z0-9_.ء-ي٠-٩]{3,20}$/.test(u)&&!RESERVED.test(u)&&!/^[._]|[._]$/.test(u)}
 function passProblem(p,user){p=String(p||"");if(p.length<8)return "كلمة المرور 8 أحرف على الأقل.";if(p.length>64)return "كلمة المرور طويلة جدًا (64 حرفًا كحد أقصى).";if(WEAK.indexOf(p.toLowerCase())>=0||/^(.)\1+$/.test(p))return "كلمة المرور سهلة جدًا ويمكن تخمينها 😅 اختر غيرها.";if(user&&p.toLowerCase().indexOf(String(user).toLowerCase())>=0)return "لا تحط اسم المستخدم داخل كلمة المرور.";if(!/[0-9]/.test(p)||!/[^0-9]/.test(p))return "خلّ كلمة المرور فيها حروف وأرقام مع بعض.";return ""}

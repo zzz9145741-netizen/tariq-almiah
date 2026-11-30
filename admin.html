@@ -62,6 +62,18 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
   <h2>أدوات المشرف</h2>
   <div class="row"><a class="btn" href="review.html">قائمة مراجعة المعلم 📋</a><a class="btn ghost" href="index.html">الموقع 🏠</a><button class="btn ghost" type="button" id="out">تسجيل خروج</button></div>
 </section>
+
+<section class="block">
+  <h2>كلمة مرور المدير 🔑</h2>
+  <p class="srcnote">اسم دخول المدير: <b>zaid</b>. غيّر كلمة المرور من هنا (تحتاج كلمة المرور الحالية).</p>
+  <form id="pwF" class="block" autocomplete="off" style="max-width:420px">
+    <label>كلمة المرور الحالية<input type="password" id="pwOld" autocomplete="current-password" required></label>
+    <label>كلمة المرور الجديدة<input type="password" id="pwNew" autocomplete="new-password" minlength="8" required></label>
+    <label>أعد كتابة الجديدة<input type="password" id="pwNew2" autocomplete="new-password" minlength="8" required></label>
+    <div class="row"><button class="btn" type="submit">غيّر كلمة المرور</button></div>
+    <p class="srcnote" id="pwMsg" role="status"></p>
+  </form>
+</section>
 </main>
 <footer class="site">لوحة المدير · طريق المئة</footer>
 </div>
@@ -73,6 +85,12 @@ var $=function(id){return document.getElementById(id)};
 if(!TM.Auth.isAdmin()){$("gate").hidden=false;$("cloudSt").hidden=true;return}
 $("main").hidden=false;
 $("out").onclick=function(){TM.Auth.logout();location.href="login.html"};
+$("pwF").onsubmit=function(e){e.preventDefault();var m=$("pwMsg"),o=$("pwOld").value,n=$("pwNew").value,n2=$("pwNew2").value;
+ if(n.length<8){m.textContent="كلمة المرور الجديدة لازم 8 أحرف على الأقل.";return}
+ if(n!==n2){m.textContent="الكلمتان الجديدتان مو متطابقتين.";return}
+ var u=window.firebase&&firebase.auth().currentUser;if(!u||!u.email){m.textContent="سجّل خروج وادخل مرة ثانية بحساب المدير، بعدين جرّب.";return}
+ m.textContent="جاري التغيير…";
+ u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o)).then(function(){return u.updatePassword(n)}).then(function(){m.textContent="تم ✅ كلمة المرور الجديدة شغّالة من الحين.";$("pwF").reset()}).catch(function(er){var c=er&&er.code||"";m.textContent=(c==="auth/wrong-password"||c==="auth/invalid-credential"||c==="auth/invalid-login-credentials")?"كلمة المرور الحالية غلط.":c==="auth/weak-password"?"كلمة المرور الجديدة ضعيفة.":c==="auth/too-many-requests"?"محاولات كثيرة، انتظر شوي وجرّب.":"ما زبط التغيير ("+c+")."})};
 var acc=TM.LS.get("tm.accounts2",{});$("kLocal").textContent=Object.keys(acc).length;
 var showDone=false,reports=[];
 TM.cloud.ready.then(function(c){
