@@ -24,6 +24,9 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 .kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;border-top:4px solid var(--c)}
 .kpi b{display:block;font-family:var(--display);font-size:1.7rem;font-variant-numeric:tabular-nums}
 .kpi span{color:var(--muted);font-size:.85rem}
+.vbar{display:grid;grid-template-columns:minmax(90px,170px) 1fr auto;gap:10px;align-items:center;font-size:.9rem}
+.vbar i{display:block;height:12px;border-radius:6px;background:var(--c-indigo);min-width:3px}
+.vbar b{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body data-tool="admin">
@@ -43,6 +46,21 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
   <div class="kpi" style="--c:var(--c-coral)"><b id="kRep">0</b><span>بلاغات جديدة</span></div>
   <div class="kpi" style="--c:var(--c-green)"><b id="kAct">0</b><span>نشطين آخر 7 أيام</span></div>
   <div class="kpi" style="--c:var(--c-sun)"><b id="kLocal">0</b><span>حسابات على هذا الجهاز</span></div>
+</section>
+
+<section class="block">
+  <h2>زيارات الموقع 👀</h2>
+  <div class="kpis">
+    <div class="kpi" style="--c:var(--c-indigo)"><b id="vDev">…</b><span>أجهزة دخلت الموقع (تقريبًا عدد الأشخاص)</span></div>
+    <div class="kpi" style="--c:var(--c-green)"><b id="vSes">…</b><span>مرات الدخول للموقع</span></div>
+    <div class="kpi" style="--c:var(--c-sun)"><b id="vPg">…</b><span>صفحات انفتحت</span></div>
+    <div class="kpi" style="--c:var(--c-coral)"><b id="vDay">…</b><span>أجهزة دخلت اليوم</span></div>
+  </div>
+  <p class="srcnote" id="vNote">جاري قراءة الزيارات…</p>
+  <h3>مرات الدخول، آخر 14 يومًا</h3>
+  <div id="vDays" class="block" style="gap:6px"></div>
+  <h3>أكثر الصفحات فتحًا</h3>
+  <div id="vPages" class="block" style="gap:6px"></div>
 </section>
 
 <section class="block">
@@ -97,7 +115,18 @@ TM.cloud.ready.then(function(c){
  if((c.user||c.fb)&&!c.admin){$("main").hidden=true;$("gate").hidden=false;$("gate").querySelector("p").textContent="هذه اللوحة لصاحب الموقع فقط. سجّل الدخول بحساب المدير.";$("cloudSt").hidden=true;return}
  if(!c.db){$("cloudSt").className="srcnote ana";$("cloudSt").textContent="قاعدة البيانات غير متصلة. تأكد من الاتصال بالإنترنت ومن ملف إعدادات Firebase.";return}
  $("cloudSt").textContent=c.write===false?"متصل بقاعدة البيانات (قراءة فقط في هذا العرض).":"متصل بقاعدة البيانات ✅";
- loadReps();loadStudents();});
+ loadVisits();loadReps();loadStudents();});
+var PG={login:"الدخول",feedback:"بلّغ عن خطأ",profile:"لوحتي","text-adi":"نص: أرقت لمكفهر","text-banat":"نص: بانت سعاد","text-buruj":"نص: سورة البروج","text-hassan":"نص: عفت ذات الأصابع","text-nabigha":"نص: أتاني أبيت اللعن","text-saffat":"نص: إبراهيم الخليل","text-safina":"نص: القائم على حدود الله","text-tahur":"نص: الطهور شطر الإيمان"};
+function pageName(k){if(PG[k])return PG[k];var t=TM.TOOLS.filter(function(x){return x.f===k+".html"})[0];if(!t)return k;return t.t+(/^isl2-/.test(k)?" (إسلامية 2)":/^isl-/.test(k)?" (إسلامية 1)":"")}
+function bars(el,rows){el.innerHTML="";var mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat(1));rows.forEach(function(r){var d=document.createElement("div");d.className="vbar";d.innerHTML="<span></span><div><i></i></div><b></b>";d.querySelector("span").textContent=r[0];d.querySelector("i").style.width=(r[1]/mx*100)+"%";d.querySelector("b").textContent=r[1];el.appendChild(d)})}
+function loadVisits(){TM.cloud.db.collection("stats").get().then(function(q){
+ var D={},T={v:0,s:0,n:0},P={},first="";q.docs.forEach(function(d){var x=d.data()||{};D[d.id]=x;if(!first||d.id<first)first=d.id;["v","s","n"].forEach(function(f){T[f]+=Number(x[f])||0});var p=x.p||{};Object.keys(p).forEach(function(k){P[k]=(P[k]||0)+(Number(p[k])||0)})});
+ var day=function(i){return new Date(Date.now()+4*36e5-i*864e5).toISOString().slice(0,10)},t=D[day(0)]||{};
+ $("vDev").textContent=T.n;$("vSes").textContent=T.s;$("vPg").textContent=T.v;$("vDay").textContent=Number(t.u)||0;
+ $("vNote").textContent=first?"العدّ بدأ من "+new Date(first+"T12:00:00Z").toLocaleDateString("ar-OM",{day:"numeric",month:"long",year:"numeric"})+". زياراتك أنت كمدير ما تنحسب.":"ما فيه زيارات مسجّلة للحين. العدّ يبدأ من أول زائر.";
+ var R=[];for(var i=0;i<14;i++){var k=day(i);if(first&&k>=first)R.push([i===0?"اليوم":i===1?"أمس":new Date(k+"T12:00:00Z").toLocaleDateString("ar-OM",{weekday:"short",day:"numeric",month:"short"}),Number((D[k]||{}).s)||0])}bars($("vDays"),R);
+ bars($("vPages"),Object.keys(P).map(function(k){return [pageName(k),P[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,12));
+ }).catch(function(){["vDev","vSes","vPg","vDay"].forEach(function(i){$(i).textContent="—"});$("vNote").textContent="ما قدرنا نقرأ الزيارات."})}
 function loadReps(){var db=TM.cloud.db;db.collection("feedback").get().then(function(q){reports=[];q.docs.forEach(function(d){var data=d.data()||{};(data.reports||[]).forEach(function(r,i){reports.push({doc:d.id,i:i,r:r})})});reports.sort(function(a,b){return b.r.at-a.r.at});drawReps()}).catch(function(){$("reps").innerHTML='<p class="st bad">ما قدرنا نقرأ البلاغات.</p>'})}
 function drawReps(){var el=$("reps");el.innerHTML="";var n=0;reports.forEach(function(x){if(x.r.status!=="done")n++;if(!showDone&&x.r.status==="done")return;var d=document.createElement("div");d.className="rep"+(x.r.status==="done"?" done":"");d.innerHTML='<div class="meta"><span class="ty"></span><span class="pg"></span><span>'+new Date(Number(x.r.at)||0).toLocaleString("ar-OM")+'</span><span class="nm"></span></div><p class="ds"></p>'+(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(String(x.r.img||""))?'<a target="_blank" rel="noopener"><img alt="صورة البلاغ" loading="lazy"></a>':/^[0-9a-f]{32}$/.test(String(x.r.img||""))?'<img alt="صورة البلاغ" loading="lazy" src="/_blob/'+x.r.img+'">':'')+'<div class="row"><button class="btn ghost" type="button">'+(x.r.status==="done"?"أرجعه جديد":"تم الإصلاح ✅")+'</button></div>';
  d.querySelector(".ty").textContent=x.r.type;d.querySelector(".pg").textContent=x.r.where||x.r.page;var di=d.querySelector("a>img");if(di){di.src=x.r.img;di.parentNode.onclick=function(e){e.preventDefault();var w=window.open();if(w){w.document.write("<img style=\"max-width:100%\" src=\""+x.r.img+"\">")}}}d.querySelector(".nm").textContent=x.r.name||x.r.user||"بدون اسم";d.querySelector(".ds").textContent=x.r.desc;

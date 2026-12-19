@@ -305,7 +305,16 @@ function autoHooks(){
 
 /* ---------- التشغيل ---------- */
 function visit(){var p=Prog.load();p.visits[KEY]=(p.visits[KEY]||0)+1;LS.set(Prog.key(),p)}
-function start(){buildBar();fab();toTop();autoHooks();visit();clickSounds();breaks();
+/* عدّاد الزيارات: أرقام مجمّعة لكل يوم في stats/{اليوم} بدون أي معلومة عن الزائر.
+   v فتح صفحات · s زيارات (زيارة جديدة بعد 30 دقيقة توقف) · u أجهزة اليوم · n أجهزة أول مرة · p لكل صفحة */
+function countVisit(){if(KEY==="admin"||KEY==="review"||!/\.github\.io$/.test(location.hostname))return;
+ cloud.ready.then(function(){if(!FB)return;
+  if(cloud.admin||isAdmin()){LS.set("tm.nostat",1);return}
+  if(LS.get("tm.nostat",0))return;
+  var now=Date.now(),day=new Date(now+4*36e5).toISOString().slice(0,10),pg=FILE.replace(".html","").toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(pg))return;
+  var m=LS.get("tm.stat",null)||{},inc=firebase.firestore.FieldValue.increment,one=inc(1),zero=inc(0),p={};p[pg]=one;
+  return FB.db.doc("stats/"+day).set({v:one,s:now-(m.at||0)>18e5?one:zero,u:m.day===day?zero:one,n:m.day?zero:one,k:pg,p:p},{merge:true}).then(function(){LS.set("tm.stat",{at:now,day:day})})}).catch(function(){})}
+function start(){buildBar();fab();toTop();autoHooks();visit();countVisit();clickSounds();breaks();
  var go=function(){mottos();if(KEY!=="login")greet()};
  if(window.TM_PHRASES)go();else TM.loadScript(SCRIPT_BASE+"phrases.js").then(go).catch(go);
  var un=function(){ac();document.removeEventListener("pointerdown",un)};document.addEventListener("pointerdown",un);
