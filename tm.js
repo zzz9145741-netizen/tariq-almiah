@@ -46,8 +46,9 @@ var SUBJECTS={
   {f:"isl2-lessons.html",k:"isl2-lessons",t:"بطاقات الدروس",e:"📕",g:"memo"},
   {f:"isl2-center.html",k:"isl2-center",t:"مركز الاختبارات",e:"📝",g:"test"}]},
  ar2:{t:"اللغة العربية (2)",home:"index.html#ar2",groups:[
-  {k:"test",t:"أستعد للاختبار"},{k:"me",t:"حسابي"}],
+  {k:"learn",t:"أتعلّم"},{k:"test",t:"أستعد للاختبار"},{k:"me",t:"حسابي"}],
   tools:[
+  {f:"ar2-signs.html",k:"ar2-signs",t:"علامات الإعراب",e:"✏️",g:"learn"},
   {f:"ar2-center.html",k:"ar2-center",t:"أداة الاختبارات",e:"📘",g:"test"}]}
 };
 var ME=[{f:"profile.html",k:"profile",t:"لوحتي وتقدّمي",e:"🏆",g:"me"},{f:"feedback.html",k:"feedback",t:"بلّغ عن خطأ",e:"🐞",g:"me"}];
