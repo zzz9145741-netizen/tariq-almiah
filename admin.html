@@ -117,7 +117,7 @@ TM.cloud.ready.then(function(c){
  $("cloudSt").textContent=c.write===false?"متصل بقاعدة البيانات (قراءة فقط في هذا العرض).":"متصل بقاعدة البيانات ✅";
  loadVisits();loadReps();loadStudents();});
 var PG={login:"الدخول",feedback:"بلّغ عن خطأ",profile:"لوحتي","text-adi":"نص: أرقت لمكفهر","text-banat":"نص: بانت سعاد","text-buruj":"نص: سورة البروج","text-hassan":"نص: عفت ذات الأصابع","text-nabigha":"نص: أتاني أبيت اللعن","text-saffat":"نص: إبراهيم الخليل","text-safina":"نص: القائم على حدود الله","text-tahur":"نص: الطهور شطر الإيمان"};
-function pageName(k){if(PG[k])return PG[k];var t=TM.TOOLS.filter(function(x){return x.f===k+".html"})[0];if(!t)return k;return t.t+(/^isl2-/.test(k)?" (إسلامية 2)":/^isl-/.test(k)?" (إسلامية 1)":"")}
+function pageName(k){if(PG[k])return PG[k];var t=TM.TOOLS.filter(function(x){return x.f===k+".html"})[0];if(!t)return k;return t.t+(/^ar2-/.test(k)?" (عربي 2)":/^isl2-/.test(k)?" (إسلامية 2)":/^isl-/.test(k)?" (إسلامية 1)":"")}
 function bars(el,rows){el.innerHTML="";var mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat(1));rows.forEach(function(r){var d=document.createElement("div");d.className="vbar";d.innerHTML="<span></span><div><i></i></div><b></b>";d.querySelector("span").textContent=r[0];d.querySelector("i").style.width=(r[1]/mx*100)+"%";d.querySelector("b").textContent=r[1];el.appendChild(d)})}
 function loadVisits(){TM.cloud.db.collection("stats").get().then(function(q){
  var D={},T={v:0,s:0,n:0},P={},first="";q.docs.forEach(function(d){var x=d.data()||{};D[d.id]=x;if(!first||d.id<first)first=d.id;["v","s","n"].forEach(function(f){T[f]+=Number(x[f])||0});var p=x.p||{};Object.keys(p).forEach(function(k){P[k]=(P[k]||0)+(Number(p[k])||0)})});

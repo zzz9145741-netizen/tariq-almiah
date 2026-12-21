@@ -44,12 +44,16 @@ var SUBJECTS={
   {f:"isl2-mizan.html",k:"isl2-mizan",t:"ميزان العقيدة",e:"🧭",g:"learn"},
   {f:"isl2-zakat.html",k:"isl2-zakat",t:"مدرّب الزكاة",e:"🌾",g:"skill"},
   {f:"isl2-lessons.html",k:"isl2-lessons",t:"بطاقات الدروس",e:"📕",g:"memo"},
-  {f:"isl2-center.html",k:"isl2-center",t:"مركز الاختبارات",e:"📝",g:"test"}]}
+  {f:"isl2-center.html",k:"isl2-center",t:"مركز الاختبارات",e:"📝",g:"test"}]},
+ ar2:{t:"اللغة العربية (2)",home:"index.html#ar2",groups:[
+  {k:"test",t:"أستعد للاختبار"},{k:"me",t:"حسابي"}],
+  tools:[
+  {f:"ar2-center.html",k:"ar2-center",t:"أداة الاختبارات",e:"📘",g:"test"}]}
 };
 var ME=[{f:"profile.html",k:"profile",t:"لوحتي وتقدّمي",e:"🏆",g:"me"},{f:"feedback.html",k:"feedback",t:"بلّغ عن خطأ",e:"🐞",g:"me"}];
-function subjOf(f){return /^isl2-/.test(f)?"isl2":/^isl-/.test(f)?"isl1":"ar1"}
+function subjOf(f){return /^ar2-/.test(f)?"ar2":/^isl2-/.test(f)?"isl2":/^isl-/.test(f)?"isl1":"ar1"}
 var SUBJ=subjOf(pageFile()),GROUPS=SUBJECTS[SUBJ].groups;
-var TOOLS=[{f:"index.html",k:"index",t:"الرئيسية",e:"🏠",g:""}].concat(SUBJECTS.ar1.tools,SUBJECTS.isl1.tools,SUBJECTS.isl2.tools,ME);
+var TOOLS=[{f:"index.html",k:"index",t:"الرئيسية",e:"🏠",g:""}].concat(SUBJECTS.ar1.tools,SUBJECTS.isl1.tools,SUBJECTS.isl2.tools,SUBJECTS.ar2.tools,ME);
 function subjTools(){return SUBJECTS[SUBJ].tools.concat(ME)}
 function pageFile(){var p=decodeURIComponent(location.pathname.split("/").pop()||"");if(/\.html$/.test(p))return p;var cur=document.querySelector('.topbar nav a[aria-current="page"]');if(cur)return cur.getAttribute("href");return "index.html";}
 var FILE=pageFile();
@@ -256,9 +260,9 @@ function buildBar(){var bar=document.querySelector(".topbar .wrap");if(!bar)retu
  var a=document.createElement("a");a.className="tm-chip";a.href=session?(session.admin?"admin.html":"profile.html"):"login.html";bar.appendChild(a);chip();}
 function openDrawer(){if(document.querySelector(".tm-drawer"))return;SND.open();var d=document.createElement("div");d.className="tm-drawer";d.setAttribute("role","dialog");d.setAttribute("aria-label","القائمة");
  var cur=function(t){return t.f===FILE||(t.k==="texts"&&/^text-/.test(FILE))?' aria-current="page"':''};
- var inHome=FILE==="index.html",hs=(location.hash||"").slice(1),curS=inHome?(/^isl2/.test(hs)?"isl2":/^isl1/.test(hs)?"isl1":/^ar1/.test(hs)?"ar1":""):SUBJ;
+ var inHome=FILE==="index.html",hs=(location.hash||"").slice(1),curS=inHome?(/^ar2/.test(hs)?"ar2":/^isl2/.test(hs)?"isl2":/^isl1/.test(hs)?"isl1":/^ar1/.test(hs)?"ar1":""):SUBJ;
  var html='<div class="shade"></div><div class="panel"><button type="button" class="close" data-snd="none">إغلاق ✕</button><h2>القائمة</h2><a href="index.html#home" class="tm-home"><span class="e">🏠</span>الرئيسية</a><p class="tm-group">المواد</p><div class="tm-list">';
- [["ar1","✒️"],["isl1","📗"],["isl2","📕"]].forEach(function(s){html+='<a href="'+SUBJECTS[s[0]].home+'"'+(s[0]===curS?' aria-current="page"':'')+'><span class="e">'+s[1]+'</span>'+esc(SUBJECTS[s[0]].t)+'</a>'});
+ [["ar1","✒️"],["ar2","📘"],["isl1","📗"],["isl2","📕"]].forEach(function(s){html+='<a href="'+SUBJECTS[s[0]].home+'"'+(s[0]===curS?' aria-current="page"':'')+'><span class="e">'+s[1]+'</span>'+esc(SUBJECTS[s[0]].t)+'</a>'});
  html+='</div><p class="tm-group">التواصل والملاحظات</p><div class="tm-list"><a href="feedback.html"'+(FILE==="feedback.html"?' aria-current="page"':'')+'><span class="e">✉️</span>أرسل ملاحظة أو بلّغ عن خطأ</a></div><p class="tm-group">حسابي</p>';
  html+=''+(session?'<p class="srcnote">مسجّل باسم <b class="who"></b> · <a href="'+(session.admin?"admin.html":"profile.html")+'">'+(session.admin?"لوحة المدير":"لوحتي")+'</a></p>':'<a class="btn" href="login.html">سجّل دخولك واحفظ تقدّمك 🎟️</a>')+'</div>';
  d.innerHTML=html;document.body.appendChild(d);var w=d.querySelector(".who");if(w)w.textContent=session.user;

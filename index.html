@@ -80,7 +80,7 @@
 .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .subj{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;border-inline-start:5px solid var(--sc)}
 .subj:hover{border-color:var(--sc)}
-.subj.ar{--sc:#8f5a1e}.subj.isl{--sc:#4d6b45}.subj.isl2{--sc:#7d4336}
+.subj.ar{--sc:#8f5a1e}.subj.isl{--sc:#4d6b45}.subj.isl2{--sc:#7d4336}.subj.ar2{--sc:#2f5d8a}
 .subj .e{font-size:1.8rem}
 .subj b{font-family:var(--display);font-size:1.3rem;word-spacing:.15em}
 .subj span{color:var(--muted);font-size:.92rem}
@@ -104,7 +104,7 @@
 
 <section class="hero-x one">
   <div style="display:flex;flex-direction:column;gap:10px">
-    <p class="eyebrow">الصف الثاني عشر · الفصل الأول · لطلبة معاهد العلوم الإسلامية</p>
+    <p class="eyebrow">الصف الثاني عشر · لطلبة معاهد العلوم الإسلامية</p>
     <h1 class="title100">طريق <em>المئة</em> <span class="sub">طريقك إلى الدرجة الكاملة</span></h1>
     <p class="lede">كل ما تحتاجه للدرجة الكاملة في مكان واحد. بُني بعد قراءة كتب المواد كاملة واختبارات الوزارة السابقة مع نماذج إجاباتها؛ فكل ما هنا يأتي فعلًا في الاختبار.</p>
   </div>
@@ -116,6 +116,7 @@
   <h2 style="font-size:1.35rem">اختر المادة</h2>
   <div class="subjects">
     <a class="subj ar" href="#ar1"><span class="e">✒️</span><b>اللغة العربية (1)</b><span>النصوص، والأدب والنقد، والقراءة، والحفظ.</span><span class="cnt">11 أداة</span></a>
+    <a class="subj ar2" href="#ar2"><span class="e">📘</span><b>اللغة العربية (2)</b><span>النحو والصرف، والبلاغة، والعروض: أسئلة الوزارة درسًا درسًا.</span><span class="cnt">أداة الاختبارات</span></a>
     <a class="subj isl" href="#isl1"><span class="e">📗</span><b>العلوم الإسلامية (1)</b><span>القرآن الكريم، والحديث الشريف، والسيرة النبوية.</span><span class="cnt">7 أدوات</span></a>
     <a class="subj isl2" href="#isl2"><span class="e">📕</span><b>العلوم الإسلامية (2)</b><span>العقيدة، والفقه: الزكاة والحج والميراث.</span><span class="cnt">6 أدوات</span></a>
   </div>
@@ -201,6 +202,15 @@
   </div>
   <div class="brief"><b class="t">معلومة توفّر وقتك</b><p>التعبير (المحضر والتقرير) لم يأتِ في أي اختبار نهائي. ودروس القراءة في الكتاب لا تُسأل بنفسها، لأن الاختبار يأتي بمقال جديد.</p></div>
 </div>
+</section>
+
+<section class="view" id="ar2" data-view hidden>
+  <button type="button" class="back" data-back="home">→ كل المواد</button>
+  <header class="hero" style="padding-top:8px"><p class="eyebrow">الصف الثاني عشر · الفصل الثاني · لطلبة معاهد العلوم الإسلامية</p><h1>اللغة العربية (2)</h1><p class="lede">أسئلة اختبارات الوزارة من 2021/2022 إلى 2024/2025، مرتّبة حسب الدروس، مع الإجابات.</p></header>
+  <div class="tools">
+   <a class="tl" href="ar2-center.html#bank" data-k="ar2-center"><span class="e">🗂️</span><span class="tx"><h3>بنك الأسئلة</h3><p>أسئلة الوزارة تحت كل درس: النحو والصرف، والبلاغة، والعروض.</p></span></a>
+   <a class="tl" href="ar2-center.html#mock" data-k="ar2-center"><span class="e">⏱️</span><span class="tx"><h3>اختبار تجريبي</h3><p>70 درجة بتوزيع الوزارة، يتغير كل مرة، ويبيّن دروسك الضعيفة.</p></span></a>
+  </div>
 </section>
 
 <section class="view" id="isl1" data-view hidden>
@@ -308,7 +318,7 @@
   <p class="contact"><span>للتواصل:</span> <span dir="ltr">zxzx9145741@gmail.com</span> · <span dir="ltr">+968 92930319</span></p>
 </section>
 </main>
-<footer class="site">مبني على كتب المواد للصف الثاني عشر (الفصل الأول)، وامتحانات دبلوم التعليم العام والعلوم الإسلامية السابقة ونماذج إجاباتها. · <a href="review.html">للمعلم: قائمة المراجعة</a> · <a href="admin.html">لوحة المدير</a></footer>
+<footer class="site">مبني على كتب المواد للصف الثاني عشر، وامتحانات دبلوم التعليم العام والعلوم الإسلامية السابقة ونماذج إجاباتها. · <a href="review.html">للمعلم: قائمة المراجعة</a> · <a href="admin.html">لوحة المدير</a></footer>
 </div>
 
 <script src="tm.js"></script>
