@@ -174,7 +174,8 @@ var round=[],pos=0,right=0;
 function start(){var k=$("topic").value,list=D.filter(function(d){return !k||d.k===k});round=I2.shuffle(list).slice(0,10);pos=0;right=0;next()}
 function next(){var h=$("drill");h.innerHTML="";if(pos>=round.length){$("prog").textContent="";h.innerHTML='<div class="box" style="text-align:center"><span class="score">'+right+' / '+round.length+'</span><p>'+(right===round.length?"ممتاز! كل إجاباتك صحيحة.":"راجع الشرح للموضوعات التي أخطأت فيها، ثم جرّب جولة جديدة.")+'</p><button type="button" class="btn" id="again">جولة جديدة</button></div>';$("again").onclick=start;if(right===round.length)I2.done("signs",10,"أتقنت جولة علامات الإعراب");return}
  var d=round[pos],w=(d.s.match(/‹([^›]*)›/)||[,""])[1],op=opts(d);$("prog").textContent="السؤال "+(pos+1)+" من "+round.length+" · الصحيح: "+right;
- var box=document.createElement("div");box.className="box";box.innerHTML='<p class="qs">'+fmt(d.s)+'</p>';
+ var box=document.createElement("div");box.className="box";box.innerHTML='<p class="qs">'+fmt(/^(الضمة|الفتحة|الكسرة)$/.test(d.a)?d.s.replace(/[\u064B-\u0650]+›/,"›"):d.s)+'</p>'; // الحركة الأخيرة تُخفى لأنها تكشف الإجابة
+
  var m=I2.mcq({q:"ما علامة إعراب ("+w.replace(/[\u064B-\u0652]/g,"")+") في الجملة؟",o:op.o,c:op.c,why:"الكلمة "+G[d.g]+": "+d.x},{keep:true,one:false,key:null,xp:1,on:function(ok){if(ok)right++;var b=document.createElement("button");b.type="button";b.className="btn";b.textContent=pos+1<round.length?"التالي":"النتيجة";b.onclick=function(){pos++;next();window.scrollTo(0,Math.max(0,$("tabs").offsetTop-60))};box.appendChild(b)}});
  box.appendChild(m);h.appendChild(box)}
 $("topic").onchange=start;$("restart").onclick=start;

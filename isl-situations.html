@@ -45,7 +45,7 @@ textarea:focus{border-color:var(--accent);outline:none}
 <header class="hero">
   <p class="eyebrow">العلوم الإسلامية (1) · أتقن طريقة الإجابة</p>
   <h1>مدرّب المواقف</h1>
-  <div class="brief"><b class="t">باختصار</b><p>ربع درجات الاختبار تقريبًا أسئلة مثل: «ما التوجيه المناسب لـ...؟» و«ما رأيك في تصرفه؟». جوابها غير مكتوب في الكتاب حرفيًا؛ عليك أن تعرف أي درس يحكم الموقف، ثم تكتب الحكم وسببه. كل المواقف هنا من اختبارات الوزارة، والإجابات من نماذجها الرسمية أو من نص الكتاب.</p></div>
+  <div class="brief"><b class="t">باختصار</b><p>جزء كبير من أسئلة الاختبار المقالية على شكل: «ما التوجيه المناسب لـ...؟» و«ما رأيك في تصرفه؟». جوابها غير مكتوب في الكتاب حرفيًا؛ عليك أن تعرف أي درس يحكم الموقف، ثم تكتب الحكم وسببه. كل المواقف هنا من اختبارات الوزارة، والإجابات من نماذجها الرسمية أو من نص الكتاب.</p></div>
 </header>
 
 <main>
@@ -71,8 +71,8 @@ textarea:focus{border-color:var(--accent);outline:none}
 <footer class="site">«نموذج الوزارة» = منقول من نموذج الإجابة الرسمي · «الكتاب» = من نص الكتاب المدرسي مع رقم الصفحة.</footer>
 </div>
 
-<script src="isl-lessons-data.js"></script>
-<script src="isl-bank-data.js"></script>
+<script src="isl-lessons-data.js?v=a1"></script>
+<script src="isl-bank-data.js?v=a1"></script>
 <script>
 (function(){
 var L=window.ISL_LESSONS,B=window.ISL_BANK,U=window.ISL_UNITS;
@@ -89,7 +89,7 @@ function srcTag(q){if(q.w)return '<span class="sw w">نموذج الوزارة '
 function show(){var tr=$("tr");
  if(i>=order.length){tr.innerHTML='<div class="end"><span class="label">انتهى التدريب</span><b></b><p>عرفت الدرس الصحيح في هذه المواقف. أعد التدريب، فالمواقف تأتي بترتيب جديد.</p><button type="button" class="btn">أعد التدريب</button></div>';tr.querySelector("b").textContent=score+" / "+order.length;tr.querySelector("button").onclick=start;if(window.TM&&order.length&&score/order.length>=.8)TM.complete("isl:situations",30,"أتقنت ربط المواقف بالدروس 🧭");return}
  var q=order[i],right=lesson(q.l);
- var others=shuffle(L.filter(function(l){return l.n!==q.l})).slice(0,3);var opts=shuffle([right].concat(others));
+ var others=shuffle(L.filter(function(l){return l.n!==q.l&&!(q.l===24&&l.n===7&&/المسنين|العجزة/.test(q.q))})).slice(0,3);var opts=shuffle([right].concat(others));
  tr.innerHTML='<div class="top"><span>الموقف '+(i+1)+' من '+order.length+'</span><span>'+esc(q.y)+'</span><span>الدرس الصحيح: '+score+'</span></div><div class="sit"></div>'+
   '<div class="step"><b>الخطوة 1: أي درس يحكم هذا الموقف؟</b><div class="opts"></div></div>'+
   '<div class="step" id="s2" hidden><b>الخطوتان 2 و3: اكتب حكمك وتعليلك ثم قارن (اختياري)</b><textarea id="mine" aria-label="جوابك" placeholder="الحكم: ... لأن ..."></textarea><button type="button" class="btn" id="showA">أظهر الجواب النموذجي</button></div>'+

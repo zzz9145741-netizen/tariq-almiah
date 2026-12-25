@@ -150,7 +150,7 @@ function solve(inp){
  if(pure.length&&!remMo)groups.push({ks:pure,heads:headsOf(pure),sh:rest,asab:true});
  if(remMo)groups.push({ks:["f"],heads:1,sh:R.f.sh,asab:true});
  var mult=1,broken=[];
- groups.forEach(function(g){if(g.sh>0&&g.sh%g.heads!==0){g.broken=true;g.rel=rel(g.sh,g.heads);g.need=g.heads/gcd(g.sh,g.heads);broken.push(g)}});
+ groups.forEach(function(g){if(g.sh>0&&g.sh%g.heads!==0){g.broken=true;g.rel=gcd(g.sh,g.heads)>1?"توافق":"تباين";g.need=g.heads/gcd(g.sh,g.heads);broken.push(g)}});
  if(broken.length){mult=broken[0].need;out.headRel=[];for(var j=1;j<broken.length;j++){out.headRel.push([mult,broken[j].need,rel(mult,broken[j].need),lcm(mult,broken[j].need)]);mult=lcm(mult,broken[j].need)}}
  out.groups=groups;out.broken=broken;out.mult=mult;out.final=base*mult;
  groups.forEach(function(g){g.fsh=g.sh*mult;g.each={};var mixed=g.asab&&g.ks.some(function(k){return H[k].m})&&g.ks.some(function(k){return !H[k].m});

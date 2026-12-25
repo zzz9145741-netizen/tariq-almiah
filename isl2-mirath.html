@@ -64,7 +64,7 @@
 <header class="hero">
   <p class="eyebrow">العلوم الإسلامية (2) · أفهم الدروس · الدروس 27–31</p>
   <h1>مختبر الميراث</h1>
-  <div class="brief"><b class="t">باختصار</b><p>كل مسألة ميراث تُحل بأربع خطوات ثابتة: <b>من يُحجب؟ ← كم نصيب كل وارث ولماذا؟ ← أصل المسألة ← التصحيح إن وُجد انكسار</b>. الميراث 16–17 درجة من 70 في آخر اختبارين، وأسئلته تأتي بقوالب ثابتة.</p></div>
+  <div class="brief"><b class="t">باختصار</b><p>كل مسألة ميراث تُحل بأربع خطوات ثابتة: <b>من يُحجب؟ ← كم نصيب كل وارث ولماذا؟ ← أصل المسألة ← التصحيح إن وُجد انكسار</b>. الميراث بين 14 و17 درجة من 70 في آخر أربعة اختبارات، وأسئلته تأتي بقوالب ثابتة.</p></div>
 </header>
 <main>
 <div class="tabs" id="tabs"><button data-t="lab">المختبر</button><button data-t="learn">تعلّم بالتدرّج</button><button data-t="exam">قوالب الوزارة</button><button data-t="rules">القواعد</button></div>
@@ -99,7 +99,7 @@
 <footer class="site">القواعد من كتاب العلوم الإسلامية (2)، دروس الميراث (27–31)، وجدول الورثة في ملف المعلم. المسائل المعلّمة بسنة من اختبارات الوزارة. العول والردّ ليسا في مقرر هذا الفصل، فإن ركّبت مسألة تؤدي إليهما نبّهك المختبر.</footer>
 </div>
 <script src="isl2.js"></script>
-<script src="isl2-mirath-engine.js"></script>
+<script src="isl2-mirath-engine.js?v=a1"></script>
 <script>
 (function(){
 var M=window.MIR,$=I2.$,esc=I2.esc,H=M.H,NM=M.name;
@@ -131,7 +131,7 @@ $("clr").onclick=function(){cur={};res=null;$("labOut").innerHTML="";drawTree()}
 $("rand").onclick=function(){var p=I2.pick(P);cur=Object.assign({},p.i);res=null;$("labOut").innerHTML='<p class="srcnote">المصدر: '+esc(p.s)+'</p>';drawTree()};
 
 /* ===== شرح الخطوات ===== */
-function flagBox(r){if(r.flag==="awl")return '<div class="fb info">مجموع الفروض هنا أكبر من أصل المسألة ('+r.base+')، وهذا يسمى <b>العول</b>، وهو من مقرر الفصل الثاني. أنصبة الورثة صحيحة كما ظهرت، أما التقسيم فلا يُطلب منك في هذا الفصل.</div>';if(r.flag==="radd")return '<div class="fb info">بقي من المال شيء بعد الفروض ولا يوجد عاصب، وهذا يسمى <b>الردّ</b>، وهو خارج مقرر هذا الفصل. أضف عاصبًا (مثل أخ شقيق أو عم) لتكتمل المسألة.</div>';return ""}
+function flagBox(r){if(r.flag==="awl")return '<div class="fb info">مجموع الفروض هنا أكبر من أصل المسألة ('+r.base+')، وهذا يسمى <b>العول</b>، ولم يشرحه كتاب هذا الفصل. أنصبة الورثة صحيحة كما ظهرت، أما القسمة على العول فليست من دروس هذا الفصل. وإذا كان الأب مع البنات والزوج (كما في 2025/2026 الدور الأول) فنموذج الوزارة أعطى الأب الباقي فقط.</div>';if(r.flag==="radd")return '<div class="fb info">بقي من المال شيء بعد الفروض ولا يوجد عاصب، وهذا يسمى <b>الردّ</b>، وهو خارج مقرر هذا الفصل. أضف عاصبًا (مثل أخ شقيق أو عم) لتكتمل المسألة.</div>';return ""}
 function stepsHtml(r){
  var all=M.ORD.filter(function(k){return r.R[k]}),bl=all.filter(function(k){return r.R[k].blocked});
  var s=[];
@@ -141,7 +141,7 @@ function stepsHtml(r){
  if(!r.flag){
   var tb='<div class="t2"><table><thead><tr><th>النصيب</th><th>الوارث</th><th class="c">'+r.base+'</th>'+(r.mult>1?'<th class="c">'+r.final+'</th>':'')+'<th class="c">للواحد</th></tr></thead><tbody>'+r.groups.map(function(g){return g.ks.map(function(k,ix){var x=r.R[k];return '<tr><td>'+(x.fard?'<span dir="ltr">'+M.fs(x.fard)+'</span>'+(x.asab?" + ع":""):"ع")+'</td><td>'+esc(x.name)+'</td>'+(ix===0?'<td class="c" rowspan="'+g.ks.length+'">'+g.sh+'</td>'+(r.mult>1?'':''):'')+(r.mult>1?'<td class="c">'+x.fsh+'</td>':'')+'<td class="c">'+x.one+'</td></tr>'}).join("")}).join("")+M.ORD.filter(function(k){return r.R[k]&&r.R[k].blocked}).map(function(k){return '<tr><td>محجوب</td><td>'+esc(r.R[k].name)+'</td><td class="c">—</td>'+(r.mult>1?'<td class="c">—</td>':'')+'<td class="c">—</td></tr>'}).join("")+'</tbody></table></div>';
   var tx;if(r.mult===1)tx='<p>كل صنف تنقسم سهامه على عدد رؤوسه بلا كسر، فلا تحتاج المسألة إلى تصحيح.</p>';
-  else{tx=r.broken.map(function(g){return '<p>سهام <b>'+esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+'</b> ('+g.sh+') لا تنقسم على رؤوسهم ('+g.heads+'): بينهما <b>'+(g.rel==="تداخل"?"توافق (تداخل)":g.rel)+'</b>، فنأخذ '+(g.rel==="تباين"?'عدد الرؤوس كاملًا':'وفق الرؤوس')+' = <b>'+g.need+'</b>.</p>'}).join("")+(r.headRel&&r.headRel.length?r.headRel.map(function(x){return '<p>ثم ننظر بين المحفوظين '+x[0]+' و'+x[1]+': <b>'+x[2]+'</b> ← '+x[3]+'.</p>'}).join(""):'')+'<p class="prob">التصحيح: '+r.base+' × '+r.mult+' = '+r.final+'</p>'}
+  else{tx=r.broken.map(function(g){return '<p>سهام <b>'+esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))+'</b> ('+g.sh+') لا تنقسم على رؤوسهم ('+g.heads+'): بينهما <b>'+g.rel+'</b>، فنأخذ '+(g.rel==="تباين"?'عدد الرؤوس كاملًا':'وفق الرؤوس')+' = <b>'+g.need+'</b>.</p>'}).join("")+(r.headRel&&r.headRel.length?r.headRel.map(function(x){return '<p>ثم ننظر بين المحفوظين '+x[0]+' و'+x[1]+': <b>'+x[2]+'</b> ← '+x[3]+'.</p>'}).join(""):'')+'<p class="prob">التصحيح: '+r.base+' × '+r.mult+' = '+r.final+'</p>'}
   s.push({t:r.mult>1?"التصحيح وتوزيع السهام":"السهام",h:tx+tb});
  }
  return s}
@@ -220,7 +220,7 @@ var HJ=[ // [المثال, حاجب, محجوب, نوع, المصدر]
  ["بنت، أخت شقيقة، أخت لأب","أخت شقيقة","أخت لأب","حرمان","2020/2021 د2"],["أم، أختان لأم، عم شقيق","أختان لأم","أم","نقصان","2020/2021 د2"],
  ["أب، ابن، ابنتان، جد","أب","جد","حرمان","2019/2020 د1"],["بنت، أخوات شقيقات، أخت لأب","أخوات شقيقات","أخت لأب","حرمان","2019/2020 د1"],["ابنتان، أختان لأب، ابن أخ شقيق","أختان لأب","ابن أخ شقيق","حرمان","2019/2020 د1"]];
 var WHY={far:"لوجود الفرع الوارث",nofar:"لعدم وجود الفرع الوارث",sib:"لتعدد الإخوة",one:"للانفراد وعدم المعصب والحاجب",many:"للتعدد وعدم المعصب",tak:"تكملةً للثلثين",with:"لأنها عصبة مع الغير",self:"لأنه أقرب العصبة بالنفس",asl:"محجوب بالأصل الذكر",fr:"محجوب بالفرع الوارث"};
-function catOf(x,k){if(x.blocked)return ["asl","fr","far","nofar"];var w=x.why,c=[];if(/الفرع/.test(w))c.push("far","nofar");if(/انفراد/.test(w))c.push("one");if(/تعدد/.test(w)){c.push("many","sib")}if(/تكملة/.test(w))c.push("tak","one");if(/مع الغير/.test(w))c.push("with");if(/بالنفس|الباقي/.test(w))c.push("self");if(k==="mo")c.push("far","nofar","sib");if(k==="mb"||k==="ms")c.push("one","many","nofar");if(k==="s"||k==="ss")c.push("self");return c}
+function catOf(x,k){if(x.blocked)return ["asl","fr","far","nofar"];var w=x.why,c=[];if(/الفرع/.test(w))c.push("far","nofar");if(/انفراد/.test(w))c.push("one");if(/تعدد/.test(w)){c.push("many","sib")}if(/تكملة/.test(w))c.push("tak","one");if(/مع الغير/.test(w))c.push("with");if(/بالنفس|الباقي/.test(w))c.push("self");if(k==="mo")c.push("far","nofar","sib");if(k==="mb"||k==="ms")c.push("one","many","nofar");if(k==="s"||k==="ss")c.push("self");if(["pb","fn","pn","fu","pu","fc","pc"].indexOf(k)>=0)c.push("nofar");return c}
 // شرح تصحيح الانكسار خطوة خطوة (بلا اختصار مخلّ ولا إطالة)
 function tsExplain(r){var nm=function(g){return esc(g.ks.map(function(k){return r.R[k].name}).join(" و"))},gcd=function(a,b){return b?gcd(b,a%b):a};
  var s1=r.groups.map(function(g){if(!g.broken)return '<li>'+nm(g)+': '+g.sh+' ÷ '+g.heads+(g.heads>1?' رؤوس':' رأس')+' = '+(g.sh/g.heads)+' ← تنقسم ✓</li>';
