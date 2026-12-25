@@ -238,7 +238,7 @@ function rate(k,ms){var t=LS.get("tm.rate."+k,0);if(Date.now()-t<ms)return Math.
 /* ---------- واجهة برمجية للصفحات ---------- */
 var TM={
  TOOLS:TOOLS,LS:LS,SS:SS,Auth:Auth,Prog:Prog,levelOf:levelOf,LEVELS:LEVELS,BADGES:BADGES,badge:badge,cloud:cloud,uid:uid,today:today,esc:esc,clean:clean,rate:rate,
- sound:SND,confetti:confetti,toast:toast,lines:LINES,pick:pick,phrase:function(cat){var a=PH()[cat];return a?pickFresh(cat,a):null},
+ sound:SND,confetti:confetti,toast:toast,letterCard:letterCard,lines:LINES,pick:pick,phrase:function(cat){var a=PH()[cat];return a?pickFresh(cat,a):null},
  isMuted:function(){return muted},
  setMuted:function(v){muted=!!v;LS.set("tm.muted",muted);chip()},
  correct:function(key,xp,el){SND.correct();fx(el,"tm-glow");var p=Prog.load();if(key&&p.done[key]){toast(pickFresh("good",LINES.good),"good");return}if(key){p.done[key]=1;Prog.save(p)}addXP(xp||5,el);toast(pickFresh("good",LINES.good),"good")},
@@ -324,10 +324,16 @@ function countVisit(){if(KEY==="admin"||KEY==="review"||!/\.github\.io$/.test(lo
   var now=Date.now(),day=new Date(now+4*36e5).toISOString().slice(0,10),pg=FILE.replace(".html","").toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(pg))return;
   var m=LS.get("tm.stat",null)||{},inc=firebase.firestore.FieldValue.increment,one=inc(1),zero=inc(0),p={};p[pg]=one;
   return FB.db.doc("stats/"+day).set({v:one,s:now-(m.at||0)>18e5?one:zero,u:m.day===day?zero:one,n:m.day?zero:one,k:pg,p:p},{merge:true}).then(function(){LS.set("tm.stat",{at:now,day:day})})}).catch(function(){})}
+/* رسالة من المدير لصاحب الحساب: تُحفظ في feedback/{uid}.thanks ولا يقرؤها غيره، وتظهر حتى يغلقها */
+function letterCard(m,onClose){var d=document.createElement("div");d.className="tm-letter";d.setAttribute("role","dialog");d.setAttribute("aria-label","رسالة لك");d.innerHTML='<b class="t"></b><p></p><button type="button" class="btn">تمام</button>';d.querySelector(".t").textContent=m.title||"رسالة لك";d.querySelector("p").textContent=m.text;d.querySelector("button").onclick=function(){d.remove();if(onClose)onClose()};document.body.appendChild(d);return d}
+function letter(){if(!/^(index|profile|feedback)\.html$/.test(FILE)||!session||session.admin)return;
+ cloud.ready.then(function(){if(!FB||!cloud.vid||cloud.admin||SS.get("tm.letter",0)===cloud.vid)return;var p="feedback/"+cloud.vid;
+  return cGet(p).then(function(v){var m=v&&v.thanks;if(!m||!m.text||m.seen){SS.set("tm.letter",cloud.vid);return}
+   letterCard(m,function(){SS.set("tm.letter",cloud.vid);FB.db.doc(p).update({"thanks.seen":Date.now()}).catch(function(){})})})}).catch(function(){})}
 function start(){buildBar();fab();toTop();autoHooks();visit();countVisit();clickSounds();breaks();
  var go=function(){mottos();if(KEY!=="login")greet()};
  if(window.TM_PHRASES)go();else TM.loadScript(SCRIPT_BASE+"phrases.js").then(go).catch(go);
  var un=function(){ac();document.removeEventListener("pointerdown",un)};document.addEventListener("pointerdown",un);
- cloud.ready.then(function(){chip()});}
+ cloud.ready.then(function(){chip()});letter();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
