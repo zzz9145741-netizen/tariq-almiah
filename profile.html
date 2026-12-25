@@ -138,7 +138,7 @@ var T=[
 var tb=$("tools");T.forEach(function(x){var pc=Math.min(100,Math.round(x.n/x.of*100));var a=document.createElement("a");a.className="tp";a.href=x.f;a.style.setProperty("--c","var("+x.c+")");a.innerHTML='<div class="row"><b></b><span class="n">'+x.n+" / "+x.of+'</span></div><div class="bar"><i style="width:'+pc+'%"></i></div>';a.querySelector("b").textContent=x.t;tb.appendChild(a);x.pc=pc});
 // المهمة
 var weak=T.slice().sort(function(a,b){return a.pc-b.pc})[0];
-var why={"decoder.html":"أساس كل شي: تعرف وش يبغى السؤال 🔍","texts.html":"السؤال الأول 10 درجات من هذي النصوص 📜","memorize.html":"5 درجات مضمونة لو حفظت صح 🧠","cards.html":"30 درجة أدب ونقد تجي من هالمعلومات 🃏","schools.html":"سؤال النقد ما يفوت أي اختبار 🎭","reading.html":"25 درجة من نصوص جديدة، لازم تتدرب 📖","bank.html":"اختبر نفسك في 10 أسئلة سريعة 🏦","exams.html":"جرّب اختبار كامل وشوف وين تضيع الدرجات 📝"};
+var why={"decoder.html":"أساس كل شي: تعرف وش يبغى السؤال 🔍","texts.html":"السؤال الأول 10 درجات من هذي النصوص 📜","memorize.html":"5 درجات مضمونة لو حفظت صح 🧠","cards.html":"33 درجة أدب ونقد تجي من هالمعلومات 🃏","schools.html":"سؤال النقد ما يفوت أي اختبار 🎭","reading.html":"22 درجة من نصوص جديدة، لازم تتدرب 📖","bank.html":"اختبر نفسك في 10 أسئلة سريعة 🏦","exams.html":"جرّب اختبار كامل وشوف وين تضيع الدرجات 📝"};
 $("mTitle").textContent=weak.t;$("mWhy").textContent=why[weak.f]||"";$("mGo").href=weak.f;
 // الرسم
 var ch=$("chart"),max=1,arr=[];for(var d=13;d>=0;d--){var dt=new Date(Date.now()-d*864e5),k=dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)+"-"+("0"+dt.getDate()).slice(-2);var v2=p.days[k]||0;arr.push([k,v2,dt.getDate()]);if(v2>max)max=v2}
