@@ -59,10 +59,10 @@
 </main>
 <footer class="site">المصادر: امتحانات دبلوم التعليم العام والعلوم الإسلامية في اللغة العربية (2)، الفصل الأول، من 2021/2022 إلى 2024/2025، ونماذج إجاباتها. ما وُسم «نموذج الوزارة» منقول من النموذج الرسمي، وما وُسم «حلّ مراجَع» حُلّ وفق قواعد المنهج لأن نموذجه غير متوفر. أوراق الطباعة للتدريب وليست أوراقًا رسمية.</footer>
 </div>
-<script src="ar2-data.js?v=s1j"></script>
+<script src="ar2-data.js?v=s1k"></script>
 <script src="ar2.js?v=s1"></script>
 <script src="picker.js"></script>
-<script src="exam-print.js"></script>
+<script src="exam-print.js?v=3"></script>
 <script>
 (function(){
 var Q=window.AR2_Q,L=window.AR2_LESSONS,U=window.AR2_UNITS,P=window.AR2_PSG,$=I2.$,esc=I2.esc;
@@ -84,16 +84,16 @@ function card(q){var d=document.createElement("div");d.className="qx mc";
   d.querySelector(".aw .row").onclick=function(e){var b=e.target.closest("button");if(!b)return;mark(q.id,b.dataset.r==="1");this.innerHTML='<span class="kbd">'+(b.dataset.r==="1"?"✓ سُجّلت":"أُضيفت إلى أخطائك لتراجعها")+'</span>';I2.snd(b.dataset.r==="1"?"correct":"tap")}}
  return d}
 function filter(){var l=+$("les").value,t=$("typ").value;return B.filter(function(q){return (!l||q.l===l)&&(!t||q.t===t)})}
-function draw(list,title){cur=list;shown=0;$("bout").innerHTML="";$("bout").dataset.last="";$("cnt").innerHTML='<span>'+(list.length===1?'سؤال واحد':list.length===2?'سؤالان':'<b>'+list.length+'</b> '+(list.length<=10?'أسئلة':'سؤالًا'))+(title?' · '+esc(title):'')+'</span>';more()}
+function draw(list,title){cur=list;shown=0;$("bout").innerHTML="";$("bout").dataset.last="";$("cnt").innerHTML='<span>'+(list.length===1?'سؤال واحد':list.length===2?'سؤالان':'<b>'+list.length+'</b> '+(list.length<=10?'أسئلة':'سؤالًا'))+(title?' · '+esc(title):'')+(quickMode&&list.length?'<small class="kbd" style="display:block">الطباعة الآن لهذه الأسئلة فقط، وليست كل أسئلة البنك.</small>':'')+'</span>'+(quickMode?'<button type="button" class="btn ghost" id="allq">اعرض كل الأسئلة</button>':'');if(quickMode)$("allq").onclick=go;more()}
 function more(){var sl=cur.slice(shown,shown+40),last=$("bout").dataset.last||"";sl.forEach(function(q){if(!+$("les").value&&!quickMode&&String(q.l)!==last){var hh=document.createElement("h2");hh.className="sech";hh.textContent="الدرس "+q.l+": "+lname(q.l);$("bout").appendChild(hh);last=String(q.l)}$("bout").appendChild(card(q))});$("bout").dataset.last=last;shown+=sl.length;$("more").hidden=shown>=cur.length;if(!cur.length)$("bout").innerHTML='<p class="srcnote">لا توجد أسئلة بهذا الاختيار.</p>'}
 function go(){quickMode=null;draw(filter());var l=+$("les").value;try{history.replaceState(null,"","#bank"+(l?"/"+l:""))}catch(e){}}
 ["les","typ"].forEach(function(k){$(k).onchange=go});$("more").onclick=more;
-$("quick").onclick=function(){var o=filter().filter(function(q){return q.t==="mc"||q.t==="tf"});if(o.length<3)o=filter();quickMode=1;draw(I2.shuffle(o).slice(0,10),"اختبار سريع");window.scrollTo(0,$("bout").offsetTop-140)};
-$("wrongs").onclick=function(){quickMode=1;draw(B.filter(function(q){return WR[q.id]}),"أخطائي")};
+$("quick").onclick=function(){var o=filter().filter(function(q){return q.t==="mc"||q.t==="tf"});if(o.length<3)o=filter();quickMode="q";draw(I2.shuffle(o).slice(0,10),"اختبار سريع");window.scrollTo(0,$("bout").offsetTop-140)};
+$("wrongs").onclick=function(){quickMode="w";draw(B.filter(function(q){return WR[q.id]}),"أخطائي")};
 $("wrongs").textContent="أخطائي ("+Object.keys(WR).length+")";
 function plain(s){return String(s||"").replace(/[‹›]/g,"")}
-function pq(q){var pre=q.p&&P[q.p]?"النص:\n"+P[q.p].x+"\n\n":"";return pre+plain(q.q)}
-EXP.mount($("bprint"),function(){var l=+$("les").value,ls=cur.length?cur:filter();return {subject:"اللغة العربية (2)",title:l?"أسئلة الدرس "+l+": "+lname(l):"أسئلة الوزارة حسب الدروس",sub:"من اختبارات الوزارة السابقة",time:"مفتوح",total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة من اختبارات الوزارة، للتدريب من موقع طريق المئة.",sections:[["mc","أولًا: الاختيار من متعدد"],["tf","ثانيًا: صح أو خطأ"],["es","ثالثًا: الأسئلة المقالية"]].map(function(g){var it=ls.filter(function(q){return q.t===g[0]});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:pq(q),t:q.t,o:q.o,c:q.c,a:plain(q.a),m:q.m,n:q.n}})}}).filter(function(s){return s.items.length})}});
+function pq(q){var pre=q.p&&P[q.p]?"النص:\n"+P[q.p].x+"\n\n":"";return pre+q.q}
+EXP.mount($("bprint"),function(){var l=+$("les").value,ls=cur;return {subject:"اللغة العربية (2)",mk:1,title:quickMode==="w"?"أخطائي: أسئلة أخطأتُ فيها":quickMode?"اختبار سريع":l?"أسئلة الدرس "+l+": "+lname(l):"أسئلة الوزارة حسب الدروس",sub:quickMode?"أسئلة مختارة، وليست كل أسئلة البنك":"من اختبارات الوزارة السابقة",time:"مفتوح",total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة من اختبارات الوزارة، للتدريب من موقع طريق المئة.",sections:[["mc","أولًا: الاختيار من متعدد"],["tf","ثانيًا: صح أو خطأ"],["es","ثالثًا: الأسئلة المقالية"]].map(function(g){var it=ls.filter(function(q){return q.t===g[0]});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:pq(q),t:q.t,o:q.o,c:q.c,a:plain(q.a),m:q.m,n:q.n}})}}).filter(function(s){return s.items.length})}});
 
 /* ===== ورقة اختبار تفاعلية ===== */
 var timerId=null;
@@ -101,7 +101,7 @@ function paper(host,ex,opt){ // ex={title,sub,sections:[{s,m,part,items}],total}
  clearInterval(timerId);var all=[],left=3*3600,graded=false;
  host.innerHTML='<button type="button" class="back" data-bk>→ رجوع</button><div class="box"><h2>'+esc(ex.title)+'</h2><p class="kbd">'+esc(ex.sub||"")+'</p></div><div data-pr></div><div class="bar2"><span class="timer" data-tm>3:00:00</span><button type="button" class="btn" data-gr>صحّح</button></div><div data-q class="pane"></div><div data-rep></div>';
  host.querySelector("[data-bk]").onclick=function(){clearInterval(timerId);opt.back()};
- EXP.mount(host.querySelector("[data-pr]"),function(){return {subject:"اللغة العربية (2)",title:ex.title,sub:ex.sub,total:ex.total,note:opt.note,sections:ex.sections.map(function(s){return {t:(s.part?s.part+" — ":"")+"السؤال "+SEC[s.s],m:s.m,items:s.items.map(function(q){return {no:q.no,q:pq(q),t:q.t,o:q.o,c:q.c,a:plain(q.a),m:q.m,n:q.n}})}})}});
+ EXP.mount(host.querySelector("[data-pr]"),function(){return {subject:"اللغة العربية (2)",mk:1,title:ex.title,sub:ex.sub,total:ex.total,note:opt.note,sections:ex.sections.map(function(s){return {t:(s.part?s.part+" — ":"")+"السؤال "+SEC[s.s],m:s.m,items:s.items.map(function(q){return {no:q.no,q:pq(q),t:q.t,o:q.o,c:q.c,a:plain(q.a),m:q.m,n:q.n}})}})}});
  var h="",lastP="",lastPart="";ex.sections.forEach(function(s){if(s.part&&s.part!==lastPart){h+='<h3 class="parth">'+esc(s.part)+'</h3>';lastPart=s.part}h+='<h2 class="sech"><span>السؤال '+SEC[s.s]+'</span><small>'+s.m+' درجة</small></h2>';s.items.forEach(function(q){var i=all.length;all.push({q:q,s:s.s});if(q.p&&q.p!==lastP){h+=psg(q.p,true);lastP=q.p}h+='<div class="eq" id="eq'+i+'"><p style="font-weight:600" class="qt">'+esc(q.no)+'. '+fmt(q.q)+' <span class="kbd">('+q.m+')</span></p>'+(q.t==="mc"?'<div class="opts">'+q.o.map(function(o,k){return '<button type="button" class="opt" data-i="'+k+'" aria-pressed="false">'+fmt(o)+'</button>'}).join("")+'</div>':q.t==="tf"?'<div class="opts"><button type="button" class="opt" data-i="0" aria-pressed="false">صح</button><button type="button" class="opt" data-i="1" aria-pressed="false">خطأ</button></div>':'<textarea aria-label="إجابتك"></textarea>')+'<div class="model" hidden><b>'+(q.h?"الحل":"نموذج الوزارة")+':</b> '+fmt(q.a)+(q.n?'<p class="note">'+esc(q.n)+'</p>':'')+'</div><div class="grade" hidden></div></div>'})});
  host.querySelector("[data-q]").innerHTML=h;
  all.forEach(function(x,i){var el=$("eq"+i);el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(graded)return;x.sel=+b.dataset.i;el.querySelectorAll(".opt").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false")})}});

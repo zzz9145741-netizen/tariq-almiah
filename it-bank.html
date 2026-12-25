@@ -38,7 +38,7 @@
 <script src="it-data.js?v=1"></script>
 <script src="ar2.js?v=s1"></script>
 <script src="picker.js"></script>
-<script src="exam-print.js?v=2"></script>
+<script src="exam-print.js?v=3"></script>
 <script>
 (function(){
 var Q=window.IT_Q,L=window.IT_LESSONS,U=window.IT_UNITS,S=window.IT_SRC,$=I2.$,esc=I2.esc;
@@ -72,7 +72,7 @@ function card(q){var d=document.createElement("div");
 function bySrc(q,s){return !s||(s==="w"?isMin(q):q.s===s)}
 function filter(){var l=+$("les").value,t=$("typ").value,s=$("src").value;return B.filter(function(q){return (!l||q.l===l)&&(!t||q.t===t)&&bySrc(q,s)})}
 function num(n){return n===1?"سؤال واحد":n===2?"سؤالان":"<b>"+n+"</b> "+(n<=10?"أسئلة":"سؤالًا")}
-function draw(list,title){cur=list;shown=0;lastL=lastS="";$("bout").innerHTML="";$("cnt").innerHTML='<span>'+num(list.length)+(title?' · '+esc(title):'')+'</span>';more()}
+function draw(list,title){cur=list;shown=0;lastL=lastS="";$("bout").innerHTML="";$("cnt").innerHTML='<span>'+num(list.length)+(title?' · '+esc(title):'')+(quickMode&&list.length?'<small class="kbd" style="display:block">الطباعة الآن لهذه الأسئلة فقط، وليست كل أسئلة البنك.</small>':'')+'</span>'+(quickMode?'<button type="button" class="btn ghost" id="allq">اعرض كل الأسئلة</button>':'');if(quickMode)$("allq").onclick=go;more()}
 function head(q){var g=isMin(q)?"w":"us";
  if(String(q.l)!==lastL){var l=les(q.l),h=document.createElement("h2");h.className="sech";h.innerHTML='<span>'+esc(lname(q.l))+'</span><small>الوحدة '+UN[l.u]+' · ص '+esc(l.p)+'</small>';$("bout").appendChild(h);lastL=String(q.l);lastS=""}
  if(g!==lastS){var n=cur.filter(function(x){return x.l===q.l&&isMin(x)===isMin(q)}).length,p=document.createElement("h3");p.className="parth "+(g==="w"?"min":"our");p.innerHTML=(g==="w"?"من اختبارات الوزارة":"من عندنا")+' <small>'+num(n)+'</small>';$("bout").appendChild(p);lastS=g}}
@@ -83,8 +83,8 @@ $("quick").onclick=function(){var o=filter().filter(function(q){return q.t==="mc
 $("wrongs").onclick=function(){quickMode="w";draw(B.filter(function(q){return WR[q.id]}),"أخطائي")};wcount();
 function plain(s){return String(s||"").replace(/[‹›]/g,"")}
 EXP.mount($("bprint"),function(){var l=+$("les").value,s=$("src").value,ls=cur;
- function sec(t,ty){var it=ls.filter(function(q){return ty.indexOf(q.t)>=0});return {t:t,m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:plain(q.q),t:q.t,o:q.o,c:q.c,a:plain(q.a),m:q.m,n:q.n,h:q.h,r:q.r,im:q.img?new URL(q.img.src,location.href).href:"",imw:q.img?q.img.w:0,s:S[q.s].t}})}}
- return {subject:"تقنية المعلومات",pl:1,title:quickMode?"أسئلة مختارة":l?lname(l):"بنك الأسئلة حسب الدروس",sub:s?(s==="w"?"أسئلة اختبارات الوزارة 2025/2026":S[s].f):"أسئلة الوزارة 2025/2026 وأسئلة من عندنا",time:"مفتوح",nq:ls.length,total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة للتدريب من موقع طريق المئة، ومصدر كل سؤال مكتوب عنده.",sections:[sec("أولًا: الاختيار من متعدد",["mc"]),sec("ثانيًا: الأسئلة المقالية",["es","tb"])].filter(function(x){return x.items.length})}});
+ function sec(t,ty){var it=ls.filter(function(q){return ty.indexOf(q.t)>=0});return {t:t,m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:q.q,t:q.t,o:q.o,c:q.c,a:plain(q.a),m:q.m,n:q.n,h:q.h,r:q.r,im:q.img?new URL(q.img.src,location.href).href:"",imw:q.img?q.img.w:0,s:S[q.s].t}})}}
+ return {subject:"تقنية المعلومات",pl:1,title:quickMode==="w"?"أخطائي: أسئلة أخطأتُ فيها":quickMode?"اختبار سريع":l?lname(l):"بنك الأسئلة حسب الدروس",sub:quickMode?"أسئلة مختارة، وليست كل أسئلة البنك":s?(s==="w"?"أسئلة اختبارات الوزارة 2025/2026":S[s].f):"أسئلة الوزارة 2025/2026 وأسئلة من عندنا",time:"مفتوح",nq:ls.length,total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة للتدريب من موقع طريق المئة، ومصدر كل سؤال مكتوب عنده.",sections:[sec("أولًا: الاختيار من متعدد",["mc"]),sec("ثانيًا: الأسئلة المقالية",["es","tb"])].filter(function(x){return x.items.length})}});
 // الرابط: #bank/رقم الدرس/المصدر
 var hp=(location.hash||"").slice(1).split("/");if(hp[1]&&les(+hp[1]).n)$("les").value=hp[1];if(hp[2]&&/^(w|w1|w2|us)$/.test(hp[2]))$("src").value=hp[2];
 if(window.Pick){Pick($("les"),{label:"الدرس"});Pick($("src"),{label:"مصدر السؤال"});Pick($("typ"),{label:"نوع السؤال"})}
