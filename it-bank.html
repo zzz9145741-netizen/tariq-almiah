@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بنك الأسئلة · تقنية المعلومات</title>
+<meta name="description" content="تقنية المعلومات للصف الثاني عشر، الفصل الأول: بنك أسئلة مرتّب حسب الدروس، فيه أسئلة اختباري الوزارة 2025/2026 مع نماذج إجاباتها، وأسئلة إضافية من نص الكتاب على نمط الاختبار.">
+<meta property="og:title" content="بنك الأسئلة · تقنية المعلومات">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="isl.css">
+<link rel="stylesheet" href="ar2.css">
+<link rel="stylesheet" href="it.css?v=1">
+</head>
+<body data-tool="it-bank">
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html">طريق المئة</a>
+  <nav aria-label="أقسام الموقع"><a href="it-bank.html" aria-current="page">بنك الأسئلة</a></nav>
+</div></header>
+<div class="wrap">
+<header class="hero"><p class="eyebrow">تقنية المعلومات · الفصل الأول</p><h1>بنك الأسئلة</h1>
+ <div class="brief"><b class="t">باختصار</b><p>اختر الدرس، وتظهر لك أسئلة <b>اختبارات الوزارة</b> أولًا ثم <b>أسئلة من عندنا</b> على نفس نمط الاختبار، ومن كلام الكتاب فقط. كل سؤال مكتوب عليه مصدره.</p></div></header>
+<main>
+<section class="pane">
+ <div class="box"><div class="flt">
+  <div class="fld"><span class="flabel">الدرس</span><select class="sel" id="les"></select></div>
+  <div class="fld"><span class="flabel">مصدر السؤال</span><select class="sel" id="src"></select></div>
+  <div class="fld"><span class="flabel">نوع السؤال</span><select class="sel" id="typ"><option value="">كل الأنواع</option><option value="mc">اختيار من متعدد</option><option value="es">مقالي</option><option value="tb">جداول</option></select></div></div>
+ <div class="row sb"><span class="stat" id="cnt"></span><span class="row"><button type="button" class="btn ghost" id="quick">اختبار سريع (10)</button><button type="button" class="btn ghost" id="wrongs">أخطائي</button></span></div></div>
+ <div id="bprint"></div>
+ <div id="bout" class="pane"></div><div class="row"><button type="button" class="btn ghost" id="more" hidden>اعرض المزيد</button></div>
+</section>
+</main>
+<footer class="site">المصادر: كتاب تقنية المعلومات للصف الثاني عشر، الفصل الدراسي الأول، طبعة 2025/2026 (الوحدتان الأولى والثانية)، واختبارا الوزارة 2025/2026 للفصل الأول، الدور الأول والدور الثاني، مع نموذجي إجابتهما. ما وُسم «من عندنا» كتبناه نحن من نص الكتاب، وليس من اختبار رسمي. أوراق الطباعة للتدريب وليست أوراقًا رسمية.</footer>
+</div>
+<script src="it-data.js?v=1"></script>
+<script src="ar2.js?v=s1"></script>
+<script src="picker.js"></script>
+<script src="exam-print.js?v=2"></script>
+<script>
+(function(){
+var Q=window.IT_Q,L=window.IT_LESSONS,U=window.IT_UNITS,S=window.IT_SRC,$=I2.$,esc=I2.esc;
+var ORD=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس"],UN=["","الأولى","الثانية"],SO={w1:0,w2:1,us:2};
+function les(n){return L.filter(function(l){return l.n===n})[0]||{}}
+function lname(n){var l=les(n);return "الدرس "+ORD[l.d]+": "+l.t}
+// ما بين ‹ › عنوان بارز داخل الإجابة أو كلمة تحتها خط
+function fmt(s){return esc(s).replace(/‹([^›]*)›/g,'<b class="hd">$1</b>')}
+// الترتيب: الدرس، ثم الوزارة قبل أسئلتنا، ثم ترتيب السؤال في مصدره
+var B=Q.map(function(q,i){return {q:q,i:i}}).sort(function(a,b){return a.q.l-b.q.l||SO[a.q.s]-SO[b.q.s]||a.i-b.i}).map(function(x){return x.q});
+var WR=I2.get("it-wr",{});
+function isMin(q){return q.s!=="us"}
+function has(f){return B.filter(f).length}
+$("les").innerHTML='<option value="0">كل الدروس ('+B.length+')</option>'+U.map(function(u){return '<optgroup label="الوحدة '+UN[u.n]+': '+esc(u.t)+'">'+L.filter(function(l){return l.u===u.n}).map(function(l){return '<option value="'+l.n+'">'+l.d+'. '+esc(l.t)+' ('+has(function(q){return q.l===l.n})+')</option>'}).join("")+'</optgroup>'}).join("");
+$("src").innerHTML='<option value="">كل المصادر ('+B.length+')</option><option value="w">اختبارات الوزارة ('+has(isMin)+')</option><option value="w1">'+esc(S.w1.t)+' ('+has(function(q){return q.s==="w1"})+')</option><option value="w2">'+esc(S.w2.t)+' ('+has(function(q){return q.s==="w2"})+')</option><option value="us">'+esc(S.us.t)+' ('+has(function(q){return q.s==="us"})+')</option>';
+var cur=[],shown=0,quickMode=null,lastL="",lastS="";
+function wcount(){$("wrongs").textContent="أخطائي ("+Object.keys(WR).length+")"}
+function mark(id,ok){if(ok){if(WR[id]){WR[id]--;if(WR[id]<=0)delete WR[id]}}else WR[id]=2;I2.set("it-wr",WR);wcount()}
+function deg(m){return m===1?"درجة":m===2?"درجتان":m+" درجات"}
+function tags(q){return '<span class="tags"><span class="sw '+(isMin(q)?"min":"our")+'">'+esc(S[q.s].t)+(isMin(q)?" · سؤال "+esc(q.k):"")+'</span><span class="sw y">'+deg(q.m)+'</span></span>'}
+function fig(q){return q.img?'<a class="fig" href="'+esc(q.img.src)+'" target="_blank" rel="noopener"><img src="'+esc(q.img.src)+'" alt="'+esc(q.img.alt)+'" width="'+q.img.x+'" height="'+q.img.y+'" loading="lazy" style="max-width:min(100%,'+q.img.w+'px)"><small>اضغط الصورة لتكبيرها</small></a>':''}
+function table(q,key){return '<div class="t2"><table><thead><tr>'+q.h.map(function(h){return '<th scope="col">'+esc(h)+'</th>'}).join("")+'</tr></thead><tbody>'+q.r.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="'+(key?"key":"blank")+'">'+(key?esc(r[1]):"؟")+'</td></tr>'}).join("")+'</tbody></table></div>'}
+function page(q){return '<p class="pgn">الكتاب، ص '+esc(q.pg)+'</p>'}
+function note(q){return q.n?'<p class="note">'+esc(q.n)+'</p>':''}
+function card(q){var d=document.createElement("div");
+ if(q.t==="mc"){d.className="qx mc";d.innerHTML=tags(q)+'<span class="qt">'+fmt(q.q)+'</span>'+fig(q)+'<div class="opts">'+q.o.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+fmt(o)+'</button>'}).join("")+'</div><div class="aw" hidden aria-live="polite"><p>'+fmt(q.why)+'</p>'+note(q)+page(q)+'</div>';
+  d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b||d.dataset.done)return;d.dataset.done=1;var i=+b.dataset.i,ok=i===q.c;d.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===q.c)o.classList.add("ok");else if(k===i)o.classList.add("no")});d.querySelector(".aw").hidden=false;mark(q.id,ok);I2.snd(ok?"correct":"wrong");if(ok&&window.TM)TM.correct("it:q:"+q.id,1,d)})}
+ else{d.className="qx";d.innerHTML=tags(q)+'<span class="qt">'+fmt(q.q)+'</span>'+fig(q)+(q.t==="tb"?table(q,false):'')+'<details><summary><span class="reveal">أجب أولًا، ثم اضغط لرؤية الإجابة</span></summary><div class="aw">'+(q.t==="tb"?table(q,true):'<p>'+fmt(q.a)+'</p>')+note(q)+page(q)+'<div class="row self"><button type="button" class="btn ghost" data-r="1">إجابتي صحيحة</button><button type="button" class="btn ghost" data-r="0">أخطأت</button></div></div></details>';
+  d.querySelector(".self").onclick=function(e){var b=e.target.closest("button");if(!b)return;var ok=b.dataset.r==="1";mark(q.id,ok);this.innerHTML='<span class="kbd">'+(ok?"✓ سُجّلت":"أُضيفت إلى أخطائك لتراجعها")+'</span>';I2.snd(ok?"correct":"tap")}}
+ return d}
+function bySrc(q,s){return !s||(s==="w"?isMin(q):q.s===s)}
+function filter(){var l=+$("les").value,t=$("typ").value,s=$("src").value;return B.filter(function(q){return (!l||q.l===l)&&(!t||q.t===t)&&bySrc(q,s)})}
+function num(n){return n===1?"سؤال واحد":n===2?"سؤالان":"<b>"+n+"</b> "+(n<=10?"أسئلة":"سؤالًا")}
+function draw(list,title){cur=list;shown=0;lastL=lastS="";$("bout").innerHTML="";$("cnt").innerHTML='<span>'+num(list.length)+(title?' · '+esc(title):'')+'</span>';more()}
+function head(q){var g=isMin(q)?"w":"us";
+ if(String(q.l)!==lastL){var l=les(q.l),h=document.createElement("h2");h.className="sech";h.innerHTML='<span>'+esc(lname(q.l))+'</span><small>الوحدة '+UN[l.u]+' · ص '+esc(l.p)+'</small>';$("bout").appendChild(h);lastL=String(q.l);lastS=""}
+ if(g!==lastS){var n=cur.filter(function(x){return x.l===q.l&&isMin(x)===isMin(q)}).length,p=document.createElement("h3");p.className="parth "+(g==="w"?"min":"our");p.innerHTML=(g==="w"?"من اختبارات الوزارة":"من عندنا")+' <small>'+num(n)+'</small>';$("bout").appendChild(p);lastS=g}}
+function more(){var sl=cur.slice(shown,shown+40);sl.forEach(function(q){if(!quickMode)head(q);$("bout").appendChild(card(q))});shown+=sl.length;$("more").hidden=shown>=cur.length;if(!cur.length)$("bout").innerHTML='<p class="srcnote">'+(quickMode==="w"?"ما عندك أخطاء مسجّلة. جاوب على الأسئلة، وما تخطئ فيه يظهر هنا.":"لا توجد أسئلة بهذا الاختيار.")+'</p>'}
+function go(){quickMode=null;draw(filter());var l=+$("les").value,s=$("src").value;try{history.replaceState(null,"","#bank"+(l||s?"/"+l+(s?"/"+s:""):""))}catch(e){}}
+["les","src","typ"].forEach(function(k){$(k).onchange=go});$("more").onclick=more;
+$("quick").onclick=function(){var o=filter().filter(function(q){return q.t==="mc"});if(o.length<3)o=filter();quickMode="q";draw(I2.shuffle(o).slice(0,10),"اختبار سريع");window.scrollTo(0,$("bout").offsetTop-90)};
+$("wrongs").onclick=function(){quickMode="w";draw(B.filter(function(q){return WR[q.id]}),"أخطائي")};wcount();
+function plain(s){return String(s||"").replace(/[‹›]/g,"")}
+EXP.mount($("bprint"),function(){var l=+$("les").value,s=$("src").value,ls=cur;
+ function sec(t,ty){var it=ls.filter(function(q){return ty.indexOf(q.t)>=0});return {t:t,m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:plain(q.q),t:q.t,o:q.o,c:q.c,a:plain(q.a),m:q.m,n:q.n,h:q.h,r:q.r,im:q.img?new URL(q.img.src,location.href).href:"",imw:q.img?q.img.w:0,s:S[q.s].t}})}}
+ return {subject:"تقنية المعلومات",pl:1,title:quickMode?"أسئلة مختارة":l?lname(l):"بنك الأسئلة حسب الدروس",sub:s?(s==="w"?"أسئلة اختبارات الوزارة 2025/2026":S[s].f):"أسئلة الوزارة 2025/2026 وأسئلة من عندنا",time:"مفتوح",nq:ls.length,total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة للتدريب من موقع طريق المئة، ومصدر كل سؤال مكتوب عنده.",sections:[sec("أولًا: الاختيار من متعدد",["mc"]),sec("ثانيًا: الأسئلة المقالية",["es","tb"])].filter(function(x){return x.items.length})}});
+// الرابط: #bank/رقم الدرس/المصدر
+var hp=(location.hash||"").slice(1).split("/");if(hp[1]&&les(+hp[1]).n)$("les").value=hp[1];if(hp[2]&&/^(w|w1|w2|us)$/.test(hp[2]))$("src").value=hp[2];
+if(window.Pick){Pick($("les"),{label:"الدرس"});Pick($("src"),{label:"مصدر السؤال"});Pick($("typ"),{label:"نوع السؤال"})}
+go();
+})();
+</script>
+<script src="dlx.js"></script>
+<script src="tm.js"></script>
+</body>
+</html>

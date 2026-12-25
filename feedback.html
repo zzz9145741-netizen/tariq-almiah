@@ -101,13 +101,14 @@ var img=null,imgUrl="",subj=null;
 // المواد: أدواتها من قائمة الموقع، ودروسها من ملفات الدروس (تُحمَّل عند الحاجة)
 var TEXTS=[["text-saffat.html","إبراهيم الخليل (الصافات)"],["text-buruj.html","البروج"],["text-safina.html","حديث السفينة"],["text-tahur.html","الطهور"],["text-hassan.html","حسان بن ثابت"],["text-banat.html","بانت سعاد"],["text-nabigha.html","النابغة"],["text-adi.html","عدي بن زيد"]];
 var SUBJ=[
- {k:"ar1",t:"اللغة العربية (1)",e:"✒️",lesLbl:"النص",tools:function(f){return !/^(isl|ar2-)/.test(f)},texts:1},
+ {k:"ar1",t:"اللغة العربية (1)",e:"✒️",lesLbl:"النص",tools:function(f){return !/^(isl|ar2-|it-)/.test(f)},texts:1},
  {k:"ar2",t:"اللغة العربية (2)",e:"📘",lesLbl:"الدرس",tools:function(f){return /^ar2-/.test(f)},data:"ar2-data.js",L:"AR2_LESSONS",U:"AR2_UNITS"},
  {k:"isl1",t:"العلوم الإسلامية (1)",e:"📗",lesLbl:"الدرس",tools:function(f){return /^isl-/.test(f)},data:"isl-lessons-data.js",L:"ISL_LESSONS",U:"ISL_UNITS"},
  {k:"isl2",t:"العلوم الإسلامية (2)",e:"📕",lesLbl:"الدرس",tools:function(f){return /^isl2-/.test(f)},data:"isl2-lessons-data.js",L:"ISL2_LESSONS",U:"ISL2_UNITS"},
+ {k:"it",t:"تقنية المعلومات",e:"💻",lesLbl:"الدرس",tools:function(f){return /^it-/.test(f)},data:"it-data.js",L:"IT_LESSONS",U:"IT_UNITS"},
  {k:"gen",t:"الموقع عمومًا",e:"🌐",gen:1}];
 var GEN=[["index.html","الصفحة الرئيسية"],["profile.html","لوحتي وتقدّمي"],["login.html","الدخول والحساب"],["other","صفحة ثانية"]];
-function subjOf(f){if(!f)return null;if(/^ar2-/.test(f))return "ar2";if(/^isl2-/.test(f))return "isl2";if(/^isl-/.test(f))return "isl1";if(GEN.some(function(g){return g[0]===f}))return "gen";if(/^text-/.test(f)||TM.TOOLS.some(function(t){return t.f===f}))return "ar1";return null}
+function subjOf(f){if(!f)return null;if(/^it-/.test(f))return "it";if(/^ar2-/.test(f))return "ar2";if(/^isl2-/.test(f))return "isl2";if(/^isl-/.test(f))return "isl1";if(GEN.some(function(g){return g[0]===f}))return "gen";if(/^text-/.test(f)||TM.TOOLS.some(function(t){return t.f===f}))return "ar1";return null}
 function opt(v,t){var o=document.createElement("option");o.value=v;o.textContent=t;return o}
 function loadData(s){return new Promise(function(res){if(!s.data||window[s.L])return res();var sc=document.createElement("script");sc.src=s.data;sc.onload=res;sc.onerror=res;document.head.appendChild(sc)})}
 $("subj").innerHTML=SUBJ.map(function(s){return '<button type="button" role="radio" aria-checked="false" data-k="'+s.k+'"><span>'+s.e+'</span>'+s.t+'</button>'}).join("");
