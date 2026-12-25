@@ -51,8 +51,9 @@ var SUBJECTS={
   {f:"ar2-signs.html",k:"ar2-signs",t:"علامات الإعراب",e:"✏️",g:"learn"},
   {f:"ar2-center.html",k:"ar2-center",t:"أداة الاختبارات",e:"📘",g:"test"}]},
  it:{t:"تقنية المعلومات",home:"index.html#it",groups:[
-  {k:"test",t:"أستعد للاختبار"},{k:"me",t:"حسابي"}],
+  {k:"learn",t:"أفهم الدروس"},{k:"test",t:"أستعد للاختبار"},{k:"me",t:"حسابي"}],
   tools:[
+  {f:"it-summaries.html",k:"it-summaries",t:"ملخصات الدروس",e:"📒",g:"learn"},
   {f:"it-bank.html",k:"it-bank",t:"بنك الأسئلة",e:"💻",g:"test"}]}
 };
 var ME=[{f:"profile.html",k:"profile",t:"لوحتي وتقدّمي",e:"🏆",g:"me"},{f:"feedback.html",k:"feedback",t:"بلّغ عن خطأ",e:"🐞",g:"me"}];

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملخصات الدروس · تقنية المعلومات</title>
+<meta name="description" content="ملخص لكل درس من دروس تقنية المعلومات للصف الثاني عشر، الفصل الأول: ما جاء في اختباري الوزارة، والمهارات العملية بخطوات قصيرة، وكله من الكتاب.">
+<meta property="og:title" content="ملخصات الدروس · تقنية المعلومات">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="isl.css"><link rel="stylesheet" href="ar2.css"><link rel="stylesheet" href="it.css?v=1"><link rel="stylesheet" href="it-sum.css?v=1">
+</head>
+<body data-tool="it-summaries">
+<header class="topbar"><div class="wrap"><a class="brand" href="index.html">طريق المئة</a>
+  <nav aria-label="أقسام الموقع"><a href="it-summaries.html" aria-current="page">الملخصات</a><a href="it-bank.html">بنك الأسئلة</a></nav></div></header>
+<div class="wrap">
+<header class="hero" id="hero"><p class="eyebrow">تقنية المعلومات · الفصل الأول</p><h1>ملخصات الدروس</h1>
+ <div class="brief"><b class="t">باختصار</b><p>كل درس في صفحة واحدة: يبدأ بما جاء في اختباري الوزارة 2025/2026، ثم زبدة الدرس، ثم المهارات العملية بخطوات قصيرة تحفظها بسرعة.</p></div></header>
+<main>
+<section class="pane" id="home"><div class="stat" id="stat"></div><div id="units" class="pane"></div></section>
+<section class="pane" id="lesson" hidden></section>
+<div id="dl" data-dl="ملخص الدرس" data-dl-build="itSumSheet" data-dl-css="it-sum.css?v=1" hidden></div>
+</main>
+<footer class="site">المصادر: كتاب تقنية المعلومات للصف الثاني عشر (الفصل الدراسي الأول)، واختبارا الدور الأول والدور الثاني 2025/2026 مع نموذجي الإجابة.</footer>
+</div>
+<script src="it-data.js?v=1"></script>
+<script src="it-sum-data.js?v=1"></script>
+<script src="ar2.js?v=s1"></script>
+<script>
+(function(){
+"use strict";
+var $=I2.$,esc=I2.esc,D=window.IT_SUM,L=window.IT_LESSONS,U=window.IT_UNITS,Q=window.IT_Q;
+var ORD=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس"],UN=["","الأولى","الثانية"];
+var SEEN=I2.get("it-sum",{}),cur=0;
+function les(n){return L.filter(function(l){return l.n===n})[0]}
+function sum(n){return D.filter(function(d){return d.n===n})[0]}
+function deg(m){return m===1?"درجة واحدة":m===2?"درجتان":m+(m<=10?" درجات":" درجة")}
+function nq(n){return n===1?"سؤال واحد":n===2?"سؤالان":n+(n<=10?" أسئلة":" سؤالًا")}
+function marks(n,s){return Q.reduce(function(a,q){return a+(q.l===n&&q.s===s?q.m:0)},0)}
+function weight(n){var a=marks(n,"w1"),b=marks(n,"w2");return a===b?deg(a)+" من 40 في كل دور":"الدور الأول: "+deg(a)+"، والدور الثاني: "+deg(b)}
+function pages(l){return "ص "+l.p}
+function rounds(ids){var a=ids.some(function(i){return i.indexOf("w1-")===0}),b=ids.some(function(i){return i.indexOf("w2-")===0});return a&&b?'<span class="rd two">تكرر في الدورين</span>':'<span class="rd">'+(a?"الدور الأول":"الدور الثاني")+'</span>'}
+var HT='<em class="ht">جاء في الاختبار</em>';
+function pg(p){return p==null?"":'<span class="pg">ص '+esc(p)+'</span>'}
+
+// ——— رسوم صغيرة ———
+function svg(w,h,t,b){return '<svg class="dw" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(t)+'">'+b+'</svg>'}
+function rect(x,y,w,h,c,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r==null?3:r)+'" class="'+c+'"/>'}
+// سهم يمر بنقاط ثم رأس عند آخر نقطة: d = اتجاه الرأس
+function link(p,d){var e=p[p.length-1],x=e[0],y=e[1],k={r:[[-6,-4],[-6,4]],l:[[6,-4],[6,4]],d:[[-4,-6],[4,-6]]}[d];return '<polyline points="'+p.map(function(a){return a.join(",")}).join(" ")+'" class="s3" stroke-width="1.6"/><polygon points="'+x+","+y+" "+(x+k[0][0])+","+(y+k[0][1])+" "+(x+k[1][0])+","+(y+k[1][1])+'" style="fill:var(--muted)"/>'}
+var REL={
+ fs:["النهاية للبداية",[10,58],[72,58],[[68,18],[92,18],[92,38]],"d"],
+ ss:["البداية للبداية",[36,58],[36,82],[[36,18],[18,18],[18,48],[36,48]],"r"],
+ ff:["النهاية للنهاية",[52,58],[28,82],[[110,18],[128,18],[128,48],[110,48]],"l"],
+ sf:["البداية للنهاية",[72,58],[10,58],[[72,18],[50,18],[50,38]],"d"]};
+function num(x,y,n){return '<text x="'+x+'" y="'+y+'" font-size="11" text-anchor="middle" style="fill:var(--accent-ink)">'+n+'</text>'}
+function relDraw(v){var r=REL[v];return svg(140,60,r[0],rect(r[1][0],10,r[1][1],16,"f1")+rect(r[2][0],40,r[2][1],16,"f1")+num(r[1][0]+r[1][1]/2,22,1)+num(r[2][0]+r[2][1]/2,52,2)+link(r[3],r[4]))}
+var ICON={
+ bar:function(){return rect(12,14,62,14,"f1")},
+ mile:function(){return '<polygon points="43,9 55,21 43,33 31,21" class="f2"/>'},
+ sub:function(){return '<polyline points="35,17 43,26 51,17" fill="none" class="s2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'},
+ over:function(){return rect(8,12,70,18,"f6")+'<text x="43" y="26" font-size="12" text-anchor="middle" style="fill:#fff">200%</text>'},
+ prog:function(){return rect(12,14,62,14,"f1")+rect(12,18,26,6,"f2",1)},
+ arrow:function(){return rect(8,6,34,10,"f1")+rect(44,26,34,10,"f1")+link([[42,11],[56,11],[56,25]],"d")}};
+var IG={
+ photo:function(){return rect(17,24,56,56,"f1",4)},
+ story:function(){return rect(17,14,56,96,"f1",4)+rect(21,18,22,3,"f4",1)+rect(47,18,22,3,"f3",1)},
+ car:function(){return rect(17,24,46,56,"f1",4)+rect(66,24,7,56,"f1",2)+'<circle cx="37" cy="90" r="2.6" class="f1"/><circle cx="45" cy="90" r="2.6" class="f3"/><circle cx="53" cy="90" r="2.6" class="f3"/>'}};
+function phone(v,t){return svg(90,124,t,'<rect x="11" y="4" width="68" height="116" rx="10" class="f5 s1" stroke-width="2"/>'+IG[v]())}
+function triangle(i){function tx(x,y,t){return '<text x="'+x+'" y="'+y+'" font-size="14" text-anchor="middle" style="fill:var(--ink)">'+esc(t)+'</text>'}
+ return svg(230,196,"مثلث إدارة المشروع: "+i.map(function(a){return a.t}).join("، "),
+ '<polygon points="115,8 222,188 115,124" class="f1" fill-opacity=".34"/><polygon points="115,8 8,188 115,124" class="f1" fill-opacity=".2"/><polygon points="8,188 222,188 115,124" class="f1" fill-opacity=".1"/><g class="sp" stroke-width="4"><line x1="115" y1="8" x2="115" y2="124"/><line x1="8" y1="188" x2="115" y2="124"/><line x1="222" y1="188" x2="115" y2="124"/></g><circle cx="115" cy="122" r="28" class="f4"/>'+tx(115,119,"جودة").replace('font-size="14"','font-size="12"')+tx(115,135,"المشروع").replace('font-size="14"','font-size="12"')+tx(158,122,i[1].t)+tx(72,122,i[2].t)+tx(115,178,i[0].t))}
+
+// ——— أنواع القطع ———
+function dots(a){return '<ul class="dot">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+function kv(a){return '<div class="kv">'+a.map(function(x){return '<p><b>'+esc(x[0])+':</b> '+esc(x[1])+'</p>'}).join("")+'</div>'}
+function eg(g){return g?'<span class="eg">مثال: '+esc(g)+'</span>':''}
+function c1(c,pic,en){return '<div class="c1'+(c.hot?" hot":"")+'">'+(pic||"")+'<b>'+esc(c.t)+(en?' <span class="en" dir="ltr">'+esc(en)+'</span>':'')+'</b><p>'+esc(c.x)+'</p>'+eg(c.g)+(c.hot?HT:"")+'</div>'}
+function step(p){return typeof p==="string"?'<span class="ps">'+esc(p)+'</span>':'<span class="pc"><b dir="ltr">'+esc(p[0])+'</b>'+(p[1]?'<small>'+esc(p[1])+'</small>':'')+'</span>'}
+var K={
+ def:function(b){return (b.i?(b.it?'<p class="lb">'+esc(b.it)+'</p>':'')+kv(b.i):'')+(b.more?'<p class="lb">'+esc(b.more.t)+'</p>'+dots(b.more.i):'')},
+ table:function(b){var n=b.head.length;return '<div class="tb"><table><thead><tr>'+b.head.map(function(h){return h?'<th scope="col">'+esc(h)+'</th>':'<td></td>'}).join("")+'</tr></thead><tbody>'+b.r.map(function(r){var hot=r.length>n;return '<tr'+(hot?' class="hot"':'')+'><th scope="row">'+esc(r[0])+(hot?HT:'')+'</th>'+r.slice(1,n).map(function(c){return '<td>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'},
+ list:function(b){return dots(b.i)},
+ cards:function(b){return '<div class="cg">'+b.i.map(function(c){return c1(c)}).join("")+'</div>'},
+ tri:function(b){return '<div class="tw">'+triangle(b.i)+kv(b.i.map(function(c){return [c.t,c.x]}))+'</div>'},
+ steps:function(b){return '<ol class="st">'+b.i.map(function(c,i){return '<li><span class="n">'+(i+1)+'</span><div class="bd"><b>'+esc(c.t)+'</b><p>'+esc(c.x)+'</p>'+eg(c.g)+(c.hot?HT:'')+'</div></li>'}).join("")+'</ol>'},
+ pair:function(b){return '<div class="pr2">'+[b.a,b.b].map(function(s){return '<div><b class="lb">'+esc(s.t)+'</b>'+dots(s.i)+'</div>'}).join("")+'</div>'},
+ read:function(b){return '<div class="rdg">'+b.i.map(function(c){return '<div><span class="ic">'+svg(86,42,c.t,ICON[c.v]())+'</span><p><b>'+esc(c.t)+':</b> '+esc(c.x)+'</p></div>'}).join("")+'</div>'},
+ rel:function(b){return '<div class="cg">'+b.i.map(function(c){return c1(c,relDraw(c.v),c.e)}).join("")+'</div>'},
+ nav:function(b){return '<div class="shop"><ol>'+b.i.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol></div>'},
+ ig:function(b){return '<div class="cg">'+b.i.map(function(c){return c1(c,phone(c.v,c.t))}).join("")+'</div>'},
+ skills:function(b,dl){return (dl?'':'<div class="sktop"><span>اقرأ المسار من اليمين إلى اليسار.</span><button type="button" class="btn ghost" data-quiz aria-pressed="false">سمّعها لنفسك</button></div>')+'<ol class="sk1">'+b.i.map(function(s){return '<li><div class="sh"><b>'+esc(s.t)+'</b>'+pg(s.pg)+'</div><div class="path">'+s.p.map(step).join('<span class="ar" aria-hidden="true">←</span>')+'</div>'+(s.r?'<p class="r">'+esc(s.r)+'</p>':'')+(dl?'':'<button type="button" class="btn ghost rv" data-show>أظهر الخطوات</button>')+'</li>'}).join("")+'</ol>'}
+};
+function block(b,i,dl){return '<section class="sb'+(b.ask?' ex':'')+'" data-i="'+i+'"><div class="hd"><h3>'+esc(b.h)+'</h3>'+(b.ask?HT:'')+pg(b.pg)+'</div>'+(b.x?'<p>'+esc(b.x)+'</p>':'')+K[b.k](b,dl)+(b.tip?'<p class="tipx"><b>تلميح:</b> '+esc(b.tip)+'</p>':'')+'</section>'}
+function exam(d,dl){var r=[];d.b.forEach(function(b,i){(b.ask||[]).forEach(function(a){r.push({i:i,x:a.x,q:a.q})})});if(!r.length)return "";
+ return '<section class="exam"><h3>ما جاء في الاختبار من هذا الدرس</h3>'+(dl?'':'<p class="sub">اضغط أي سطر لتصل إلى مكانه في الملخص.</p>')+'<ul>'+r.map(function(a){var s='<span>'+esc(a.x)+'</span>'+rounds(a.q);return '<li>'+(dl?'<div class="ln">'+s+'</div>':'<button type="button" class="ln" data-go="'+a.i+'">'+s+'</button>')+'</li>'}).join("")+'</ul></section>'}
+function kind(d){return d.app?'<span class="kind pr">عملي: '+esc(d.app)+'</span>':'<span class="kind">نظري</span>'}
+function title(l){return "الدرس "+ORD[l.d]+": "+l.t}
+function render(n,dl){var l=les(n),d=sum(n),u=U.filter(function(x){return x.n===l.u})[0];
+ return '<div class="sum"><header class="top"><p class="un">الوحدة '+UN[u.n]+': '+esc(u.t)+'</p><h2>'+esc(title(l))+'</h2><div class="meta">'+kind(d)+'<span>'+pages(l)+'</span><span>'+weight(n)+'</span></div></header>'+exam(d,dl)+d.b.map(function(b,i){return block(b,i,dl)}).join("")+'</div>'}
+// يُستعمل في ملف التنزيل: كل الخطوات ظاهرة وبلا أزرار
+window.itSumSheet=function(){var e=document.createElement("div");e.innerHTML=render(cur||1,true);return e};
+
+// ——— الشاشات ———
+function drawHome(){var s=L.filter(function(l){return SEEN[l.n]}).length;$("stat").innerHTML=s?'<span>راجعت <b>'+s+'</b> من '+L.length+' دروس</span>':'';
+ $("units").innerHTML=U.map(function(u){return '<h2 class="sech">الوحدة '+UN[u.n]+': '+esc(u.t)+'</h2><div class="lgs">'+L.filter(function(l){return l.u===u.n}).map(function(l){var d=sum(l.n);return '<a href="#'+l.n+'"><span class="no">'+l.d+'</span><span class="tt"><b>'+esc(l.t)+'</b><small>'+pages(l)+' · '+deg(marks(l.n,"w1"))+' من 40'+(d.app?' · عملي':'')+'</small></span>'+(SEEN[l.n]?'<span class="ok" role="img" aria-label="راجعته">✓</span>':'')+'</a>'}).join("")+'</div>'}).join("")}
+function near(n,c,t){var l=les(n);return l?'<a class="'+c+'" href="#'+n+'"><small>'+t+'</small><b>'+esc(l.t)+'</b></a>':''}
+function seenBtn(n){return SEEN[n]?"✓ راجعت هذا الدرس":"أنهيت مراجعة الدرس"}
+function drawLesson(n){var l=les(n),all=Q.filter(function(q){return q.l===n}).length,min=Q.filter(function(q){return q.l===n&&q.s!=="us"}).length,h=$("lesson");
+ h.innerHTML='<div><a class="back" href="#">→ كل الدروس</a></div>'+render(n,false)+'<div class="row act"><a class="btn" href="it-bank.html#bank/'+n+'">تدرّب على أسئلة الدرس ('+all+')</a><a class="btn ghost" href="it-bank.html#bank/'+n+'/w">أسئلة الوزارة فقط ('+min+')</a><button type="button" class="btn ghost" id="seen" aria-pressed="'+!!SEEN[n]+'">'+seenBtn(n)+'</button></div><nav class="nx" aria-label="التنقل بين الدروس">'+near(n-1,"prv","الدرس السابق")+near(n+1,"nxt","الدرس التالي")+'</nav>';
+ $("seen").onclick=function(){if(SEEN[n])delete SEEN[n];else{SEEN[n]=1;if(window.TM&&TM.complete)TM.complete("it:sum:"+n,15,"أحسنت، الدرس صار جاهزًا",this)}I2.set("it-sum",SEEN);this.textContent=seenBtn(n);this.setAttribute("aria-pressed",!!SEEN[n])}}
+$("lesson").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go){var t=this.querySelector('.sb[data-i="'+b.dataset.go+'"]');t.scrollIntoView({behavior:"smooth",block:"start"});t.classList.add("hit");setTimeout(function(){t.classList.remove("hit")},1600)}
+ else if(b.hasAttribute("data-quiz")){var s=b.closest(".sb"),on=s.classList.toggle("quiz");s.querySelectorAll("li.open").forEach(function(x){x.classList.remove("open")});b.setAttribute("aria-pressed",on);b.textContent=on?"أظهر كل الخطوات":"سمّعها لنفسك";s.querySelector(".sktop span").textContent=on?"تذكّر الخطوات أولًا، ثم اضغط لتتأكد.":"اقرأ المسار من اليمين إلى اليسار."}
+ else if(b.hasAttribute("data-show"))b.closest("li").classList.add("open")});
+function route(){var n=+(location.hash||"").slice(1);cur=n&&les(n)&&sum(n)?n:0;$("home").hidden=!!cur;$("hero").hidden=!!cur;$("lesson").hidden=!cur;$("dl").hidden=!cur;
+ if(cur){drawLesson(cur);var l=les(cur);$("dl").setAttribute("data-dl","ملخص "+l.t);document.title="ملخص "+l.t+" · تقنية المعلومات"}else{drawHome();document.title="ملخصات الدروس · تقنية المعلومات"}
+ window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+<script src="dlx.js"></script>
+<script src="tm.js"></script>
+</body>
+</html>

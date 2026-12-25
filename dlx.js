@@ -1,5 +1,6 @@
 // تنزيل عام لأي صفحة: يضع زرّي «PDF» و«صفحة ويب» داخل أي عنصر [data-dl]
 // data-dl="اسم الملف"  ·  data-dl-src="محدد العنصر المراد تنزيله" (الافتراضي main)
+// data-dl-css="ملفات تنسيق إضافية" تُضاف إلى صفحة الويب المنزّلة (مفصولة بمسافة)
 // data-dl-build="اسم دالة عامة" تُرجع عنصرًا جاهزًا للتنزيل (مثل بنك الأسئلة)
 (function(){
 "use strict";
@@ -18,7 +19,7 @@ function sheet(host){
  var title=host.getAttribute("data-dl")||document.title;
  var box=document.createElement("div");box.className="dl-sheet";box.setAttribute("dir","rtl");
  box.style.cssText="position:fixed;left:-10000px;top:0;width:794px;padding:34px 38px;background:#fff;color:#23283a;font-family:var(--body);font-size:15px;line-height:1.85;"+VARS;
- var subj=(function(f){return /^isl2-/.test(f)?"العلوم الإسلامية (2)":/^isl-/.test(f)?"العلوم الإسلامية (1)":"اللغة العربية (1)"})(decodeURIComponent(location.pathname.split("/").pop()||""));var col=subj.indexOf("الإسلامية")>0?"#4d6b45":"#8f5a1e";
+ var sj=(function(f){return /^it-/.test(f)?["تقنية المعلومات","#14696d",";--accent:#14696d;--hue:#14696d;--accent-soft:#e8f2f2;--line:#dbe5e5;--bg:#f5f8f8"]:/^ar2-/.test(f)?["اللغة العربية (2)","#2f5d8a",";--accent:#2f5d8a;--hue:#2f5d8a;--accent-soft:#edf2f8;--line:#dfe5ec"]:/^isl2-/.test(f)?["العلوم الإسلامية (2)","#4d6b45",""]:/^isl-/.test(f)?["العلوم الإسلامية (1)","#4d6b45",""]:["اللغة العربية (1)","#8f5a1e",""]})(decodeURIComponent(location.pathname.split("/").pop()||""));var subj=sj[0],col=sj[1];box.style.cssText+=sj[2];
  var head=document.createElement("div");head.style.cssText="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid "+col+";padding-bottom:10px;margin-bottom:18px";
  head.innerHTML='<div><div style="font-family:var(--display);font-size:24px;color:'+col+'">طريق المئة</div><div style="color:#636979;font-size:13px">'+subj+' · الصف الثاني عشر · <b></b></div></div><div style="font-size:12px;color:#636979;text-align:left">من الكتاب المدرسي<br>واختبارات الوزارة</div>';
  head.querySelector("b").textContent=title;box.appendChild(head);
@@ -30,7 +31,7 @@ function sheet(host){
  content.querySelectorAll("*").forEach(function(x){x.style.boxShadow="none";x.style.animation="none"});
  box.appendChild(content);
  var foot=document.createElement("p");foot.style.cssText="margin-top:10px;color:#636979;font-size:12px;text-align:center";foot.textContent="بالتوفيق 🤍 · طريق المئة";box.appendChild(foot);
- document.body.appendChild(box);return {box:box,title:title}}
+ document.body.appendChild(box);return {box:box,title:title,vars:sj[2]}}
 function cutAt(ctx,w,ideal,minY){for(var y=ideal;y>Math.max(minY,ideal-260);y-=2){var d=ctx.getImageData(0,y,w,1).data,clean=true;for(var x=0;x<d.length;x+=16){if(d[x]<245||d[x+1]<245||d[x+2]<245){clean=false;break}}if(clean)return y}return ideal}
 function makePdf(host,ui){
  return load(LIBS.h2c).then(function(){ui.p(.15,"نحمّل أدوات الملف…");return load(LIBS.pdf)}).then(function(){
@@ -43,10 +44,11 @@ function makePdf(host,ui){
     pdf.setFontSize(9);pdf.setTextColor(140);pdf.text(String(n),PW/2,PH-14,{align:"center"});y=end}
    return {blob:pdf.output("blob"),title:s.title}})})}
 function makeHtml(host){
- return fetch("site.css").then(function(r){return r.ok?r.text():""}).catch(function(){return ""}).then(function(css){
+ var files=["site.css"].concat((host.getAttribute("data-dl-css")||"").split(" ").filter(Boolean));
+ return Promise.all(files.map(function(f){return fetch(f).then(function(r){return r.ok?r.text():""}).catch(function(){return ""})})).then(function(a){return a.join("\n")}).then(function(css){
   var s=sheet(host),body=s.box.innerHTML;s.box.remove();
   var extra=Array.prototype.map.call(document.querySelectorAll("head style"),function(x){return x.textContent}).join("\n");
-  return {text:'<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+s.title.replace(/[<>&]/g,"")+' · طريق المئة</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Reem+Kufi:wght@500;700&family=Amiri&display=swap"><style>'+css+"\n"+extra+'\nbody{background:#f7f6f2;margin:0}.dl-sheet{max-width:860px;margin:0 auto;padding:24px 18px;background:#fff;'+VARS+'}</style></head><body><div class="dl-sheet">'+body+'</div></body></html>',title:s.title}})}
+  return {text:'<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+s.title.replace(/[<>&]/g,"")+' · طريق المئة</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Reem+Kufi:wght@500;700&family=Amiri&display=swap"><style>'+css+"\n"+extra+'\nbody{background:#f7f6f2;margin:0}.dl-sheet{max-width:860px;margin:0 auto;padding:24px 18px;background:#fff;'+VARS+s.vars+'}</style></head><body><div class="dl-sheet">'+body+'</div></body></html>',title:s.title}})}
 function fname(t,ext){return "طريق-المئة-"+String(t).replace(/[\\\/:*?"<>|]/g,"").replace(/\s+/g,"-")+"."+ext}
 
 function mount(host){
