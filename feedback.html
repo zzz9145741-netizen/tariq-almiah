@@ -76,10 +76,9 @@ input[type=text]{width:100%}
     <p class="msg bad" id="err" hidden></p>
     <div class="sendrow">
       <button type="button" class="send db" id="db" hidden>📤 أرسل البلاغ</button>
-      <a class="send db" id="lg" href="login.html">🔐 سجّل الدخول لإرسال البلاغ</a>
       <button type="button" class="send cp" id="cp">📋 انسخ البلاغ</button>
     </div>
-    <p class="srcnote" id="how">الإرسال المباشر يحتاج حسابًا في الموقع، ويصل البلاغ مع الصورة إلى لوحة المدير فورًا.</p>
+    <p class="srcnote" id="how">يصل البلاغ مع الصورة إلى لوحة المدير فورًا، حتى لو ما عندك حساب. ولما نحله توصلك رسالة هنا في الموقع.</p>
     <p class="msg ok" id="ok" hidden></p>
   </section>
 </form>
@@ -160,15 +159,15 @@ var drop=$("drop");["dragenter","dragover"].forEach(function(t){drop.addEventLis
 drop.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];setImg(f)});
 document.addEventListener("paste",function(e){var it=(e.clipboardData||{}).items||[];for(var i=0;i<it.length;i++)if(it[i].type.indexOf("image")===0){setImg(it[i].getAsFile());break}});
 $("rmImg").onclick=function(){img=null;imgUrl="";$("prev").hidden=true;$("prev").removeAttribute("src");$("rmImg").hidden=true;$("file").value="";$("drop").classList.remove("has");$("dropTxt").textContent=DROP0;$("dropSub").textContent=SUB0};
-// الإرسال المباشر (لمن عنده حساب)
-TM.cloud.ready.then(function(c){if(c.db&&c.write!==false&&c.vid){$("db").hidden=false;$("lg").hidden=true;$("how").textContent="يصل البلاغ مع الصورة إلى لوحة المدير فورًا."}});
+// الإرسال المباشر: للمسجّل من حسابه، وللضيف بهوية جهازه
+TM.cloud.ready.then(function(c){if(c.db)$("db").hidden=false;else $("how").textContent="الإرسال المباشر غير متاح الحين. تأكد من الاتصال، أو انسخ البلاغ."});
 $("db").addEventListener("click",function(){if(!valid())return;var wait=TM.rate("fb",60000);if(wait){fail("أرسلت بلاغ قبل شوي 😊 انتظر "+wait+" ثانية قبل البلاغ الجاي.");return}var btn=this;btn.disabled=true;btn.textContent="جاري الإرسال… ⏳";
- var c=TM.cloud,path="feedback/"+c.vid;
- c.db.doc(path).get().then(function(sn){var d=sn.exists?JSON.parse(JSON.stringify(sn.data())):{reports:[]};d.reports=(d.reports||[]).slice(-40);
+ TM.reportBox().then(function(c){if(!c)throw 0;var path="feedback/"+c.vid;
+ return c.db.doc(path).get().then(function(sn){var d=sn.exists?JSON.parse(JSON.stringify(sn.data())):{reports:[]};d.reports=(d.reports||[]).slice(-40);
   // نحتفظ بصور آخر 3 بلاغات سابقة فقط حتى لا يتجاوز المستند حد قاعدة البيانات (1 ميجا)
   var withImg=0;for(var i=d.reports.length-1;i>=0;i--){if(/^data:/.test(d.reports[i].img||"")){withImg++;if(withImg>3)d.reports[i].img=""}}
-  d.reports.push({at:Date.now(),subject:subj.t,lesson:lesTxt(),page:$("page").value,where:whereTxt(),type:"بلاغ",desc:$("desc").value.trim().slice(0,2000),name:$("name").value.trim().slice(0,40),user:s?s.user:"",img:imgUrl||"",status:"new"});return c.db.doc(path).set(d)})
- .then(function(){remember("مباشر");success("وصل البلاغ للمشرف ✅ شكرًا لك 🙏");$("desc").value="";$("rmImg").click()}).catch(function(){fail("ما قدرنا نرسله مباشرة. تأكد من الاتصال وحاول مرة أخرى، أو انسخ البلاغ.")})
+  d.reports.push({at:Date.now(),subject:subj.t,lesson:lesTxt(),page:$("page").value,where:whereTxt(),type:"بلاغ",desc:$("desc").value.trim().slice(0,2000),name:$("name").value.trim().slice(0,40),user:s?s.user:"",img:imgUrl||"",status:"new"});return c.db.doc(path).set(d)})})
+ .then(function(){remember("مباشر");success("وصل البلاغ للمشرف ✅ شكرًا لك 🙏 لما نحله توصلك رسالة أول ما تدخل الموقع من نفس الجهاز أو الحساب.");$("desc").value="";$("rmImg").click()}).catch(function(){fail("ما قدرنا نرسله مباشرة. تأكد من الاتصال وحاول مرة أخرى، أو انسخ البلاغ.")})
  .then(function(){btn.disabled=false;btn.textContent="📤 أرسل البلاغ"})});
 function hist(){var h=TM.LS.get("tm.reports",[]);$("histSec").hidden=!h.length;var el=$("hist");el.innerHTML="";h.forEach(function(r){var d=document.createElement("div");d.innerHTML="<b></b> <small></small><p></p>";d.querySelector("b").textContent=r.where||r.type;d.querySelector("small").textContent="· "+new Date(r.at).toLocaleDateString("ar-OM")+" · عبر "+r.via+(r.img?" · 📷":"");d.querySelector("p").textContent=r.desc;el.appendChild(d)})}
 hist();
