@@ -240,7 +240,9 @@ function rate(k,ms){var t=LS.get("tm.rate."+k,0);if(Date.now()-t<ms)return Math.
 /* ---------- عبارات التشجيع: تُختار حسب حال الطالب، لا عشوائيًّا فقط ---------- */
 function say(cat,fb){var a=PH()[cat];return a&&a.length?pickFresh(cat,a):pickFresh(fb,LINES[fb])}
 // العبارات المعتادة: نصفها جاهز، ونصفها توليفة «بداية + خاتمة» لا تتكرر حتى تنفد كل التوليفات
-function mix(cat){var a=PH()[cat+"A"],b=PH()[cat+"B"];if(!a||!b||Math.random()<.4)return say(cat,cat);var all=[];a.forEach(function(x){b.forEach(function(y){all.push(x+" "+y)})});return pickFresh(cat+"Mix",all)}
+function mix(cat){var a=PH()[cat+"A"],b=PH()[cat+"B"],one=PH()[cat]||[];if(!a||!b)return say(cat,cat);var all=[];a.forEach(function(x){b.forEach(function(y){all.push(x+" "+y)})});
+ var n1=LS.get("tm.seen."+cat,[]).length,n2=LS.get("tm.seen."+cat+"Mix",[]).length;if(n1>=one.length&&n2>=all.length){LS.del("tm.seen."+cat);LS.del("tm.seen."+cat+"Mix");n1=n2=0}
+ return n1<one.length&&(n2>=all.length||Math.random()<.4)?say(cat,cat):pickFresh(cat+"Mix",all)}
 function sayMs(m){return Math.min(5500,Math.max(2600,1400+m.length*55))}
 function cheer(goal){var run=num(SS.get("tm.run",0))+1,miss=num(SS.get("tm.miss",0)),d=today(),first=LS.get("tm.first","")!==d,m;SS.set("tm.run",run);SS.set("tm.miss",0);if(first)LS.set("tm.first",d);
  if(goal)m=say("goal","good");
