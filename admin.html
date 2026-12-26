@@ -13,6 +13,17 @@
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.evl{display:flex;flex-direction:column;gap:4px;font-size:.92rem;font-weight:700;min-width:0}
+.evf textarea,.evf select,.evf input[type=datetime-local],.evf input[type=text]{font:inherit;font-weight:400;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box;min-width:0}
+.evf textarea{font-size:1.1rem;line-height:1.8;resize:vertical}
+.evg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.evt{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.evt legend{font-size:.92rem;font-weight:700;padding:0;margin-bottom:6px}
+.evt label{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:92px;padding:10px 12px;border-radius:14px;color:#fff;cursor:pointer;line-height:1.5;outline:3px solid transparent;outline-offset:2px;box-sizing:border-box}
+.evt input{position:absolute;opacity:0}.evt label:has(:checked){outline-color:var(--accent)}.evt label:has(:focus-visible){outline-color:var(--ink)}
+.evt label:has(:checked)::after{content:"✓";position:absolute;top:8px;left:10px;width:24px;height:24px;border-radius:50%;background:#fff;color:#14161c;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.evt span{font-size:.8rem}
+.ev-dawn{background:linear-gradient(#0a1530,#3b2a3a 60%,#8a4a1c)}.ev-night{background:linear-gradient(#04110f,#1b5042)}.ev-fire{background:linear-gradient(#0d0c26,#3f2870)}.ev-ember{background:linear-gradient(#1f0c0c,#8e310f)}.ev-rain{background:linear-gradient(#061a33,#14517a)}.ev-strip{background:#10233f}
 .st{font-size:.9rem;font-weight:700}
 .st.ok{color:var(--good)}.st.bad{color:var(--bad)}.st.mid{color:var(--gold)}
 .rep{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
@@ -65,6 +76,12 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 </section>
 
 <section class="block">
+  <h2>أطلق حدثًا للموقع 🌍</h2>
+  <p class="srcnote">اكتب جملة واختر شكلها، ثم أطلقها. تظهر لكل زائر مرة واحدة، وتصل حتى لمن يفتح الموقع في هذه اللحظة.</p>
+  <div id="evBox"></div>
+</section>
+
+<section class="block">
   <h2>البلاغات 🐞</h2>
   <p class="srcnote">تظهر هنا البلاغات المرسلة «مباشرة». لما تضغط «تم الإصلاح» توصل لصاحب البلاغ رسالة شكر مرة واحدة، أول ما يدخل الموقع.</p>
   <div class="row"><button class="btn ghost" type="button" id="showDone">أظهر المنجزة أيضًا</button></div>
@@ -98,6 +115,8 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 </div>
 
 <script src="tm.js"></script>
+<script src="event.js?v=1"></script>
+<script src="event-admin.js?v=1"></script>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
@@ -116,7 +135,7 @@ TM.cloud.ready.then(function(c){
  if((c.user||c.fb)&&!c.admin){$("main").hidden=true;$("gate").hidden=false;$("gate").querySelector("p").textContent="هذه اللوحة لصاحب الموقع فقط. سجّل الدخول بحساب المدير.";$("cloudSt").hidden=true;return}
  if(!c.db){$("cloudSt").className="srcnote ana";$("cloudSt").textContent="قاعدة البيانات غير متصلة. تأكد من الاتصال بالإنترنت ومن ملف إعدادات Firebase.";return}
  $("cloudSt").textContent=c.write===false?"متصل بقاعدة البيانات (قراءة فقط في هذا العرض).":"متصل بقاعدة البيانات ✅";
- loadVisits();loadReps();loadStudents();});
+ TM_EVENT_ADMIN($("evBox"),c.db);loadVisits();loadReps();loadStudents();});
 var PG={login:"الدخول",feedback:"بلّغ عن خطأ",profile:"لوحتي","text-adi":"نص: أرقت لمكفهر","text-banat":"نص: بانت سعاد","text-buruj":"نص: سورة البروج","text-hassan":"نص: عفت ذات الأصابع","text-nabigha":"نص: أتاني أبيت اللعن","text-saffat":"نص: إبراهيم الخليل","text-safina":"نص: القائم على حدود الله","text-tahur":"نص: الطهور شطر الإيمان"};
 function pageName(k){if(PG[k])return PG[k];var t=TM.TOOLS.filter(function(x){return x.f===k+".html"})[0];if(!t)return k;return t.t+(/^ar2-/.test(k)?" (عربي 2)":/^isl2-/.test(k)?" (إسلامية 2)":/^isl-/.test(k)?" (إسلامية 1)":"")}
 function bars(el,rows){el.innerHTML="";var mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat(1));rows.forEach(function(r){var d=document.createElement("div");d.className="vbar";d.innerHTML="<span></span><div><i></i></div><b></b>";d.querySelector("span").textContent=r[0];d.querySelector("i").style.width=(r[1]/mx*100)+"%";d.querySelector("b").textContent=r[1];el.appendChild(d)})}
