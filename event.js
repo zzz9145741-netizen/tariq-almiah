@@ -59,17 +59,17 @@ function tone(x,out,t,o){var s=x.createOscillator(),g=x.createGain();s.type="sin
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.v,t+o.a);g.gain.exponentialRampToValueAtTime(.0001,t+o.l);s.connect(g);g.connect(out);s.start(t);s.stop(t+o.l+.05)}
 function bed(x,out,t,k,f,v,q){var s=x.createBufferSource(),p=x.createBiquadFilter(),g=x.createGain();s.buffer=noise(x);s.loop=true;p.type=k;p.frequency.value=f;p.Q.value=q||.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+1.4);s.connect(p);p.connect(g);g.connect(out);s.start(t,RN()*3)}
 /* صوت مستمر ثابت لكل نوع */
-function base(x,out,type,t){if(type==="rain"){bed(x,out,t,"highpass",2200,.048);bed(x,out,t,"bandpass",700,.085)}
+function base(x,out,type,t){if(type==="rain"){bed(x,out,t,"highpass",2200,.02);bed(x,out,t,"bandpass",700,.036)}
  else if(type==="ember"){bed(x,out,t,"lowpass",170,.5);bed(x,out,t,"bandpass",480,.05)}
  else if(type==="night")bed(x,out,t,"lowpass",260,.22);
  else if(type==="dawn")bed(x,out,t,"lowpass",330,.26)}
 /* أصوات متفرقة بين الزمنين a و b */
 function sprinkle(x,out,type,a,b){var t=a,i,f;
- if(type==="rain"){while((t+=.03+RN()*.11)<b){f=900+RN()*1900;tone(x,out,t,{f:f,f2:f*.6,v:.008+RN()*.018,a:.004,l:.06})}}
+ if(type==="rain"){while((t+=.03+RN()*.11)<b){f=900+RN()*1900;tone(x,out,t,{f:f,f2:f*.6,v:.0035+RN()*.0075,a:.004,l:.06})}}
  else if(type==="ember"){while((t+=.05+RN()*.3)<b)hiss(x,out,t,{f:1200+RN()*3200,q:1.5,v:.1+RN()*.3,a:.002,l:.02+RN()*.05})}
  else if(type==="night"){while((t+=.9+RN()*.7)<b)for(i=0;i<4;i++)tone(x,out,t+i*.055,{f:4100,v:.05,a:.012,l:.045})}
  else if(type==="dawn"){while((t+=.7+RN()*1.5)<b){f=2300+RN()*1500;var n=2+Math.floor(RN()*4);for(i=0;i<n;i++)tone(x,out,t+i*.12,{f:f*(1+RN()*.18),f2:f*(.8+RN()*.5),v:.08,a:.02,l:.1})}}}
-function thunder(x,out,t){hiss(x,out,t,{k:"lowpass",f:260,f2:60,v:1.1,a:.25,l:3.6});hiss(x,out,t+.5,{k:"lowpass",f:150,f2:50,v:.9,a:.4,l:3.4})}
+function thunder(x,out,t){hiss(x,out,t,{k:"lowpass",f:260,f2:60,v:.6,a:.25,l:3.6});hiss(x,out,t+.5,{k:"lowpass",f:150,f2:50,v:.5,a:.4,l:3.4})}
 function boom(x,out,t){tone(x,out,t,{f:120,f2:38,v:.4,a:.006,l:.55});hiss(x,out,t,{k:"lowpass",f:1400,f2:120,v:.4,a:.005,l:.8});for(var i=0;i<16;i++)hiss(x,out,t+.25+RN()*.8,{f:3000+RN()*3000,q:2,v:.05+RN()*.08,a:.002,l:.03})}
 /* صوت ظهور السطر: هبّة ثم نبضة خفيفة، والسطر الأخير أقوى وأعمق */
 function word(x,out,t,top){hiss(x,out,t,{f:350,f2:top?3200:2200,q:.9,v:top?.34:.22,a:.28,l:top?.95:.7});tone(x,out,t+.3,{f:top?95:140,f2:top?42:75,v:top?.5:.2,a:.012,l:top?1.3:.4});if(top)[880,1320,1760].forEach(function(f,i){tone(x,out,t+.36+i*.07,{f:f,v:.045,a:.02,l:1.5})})}

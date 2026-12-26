@@ -14,7 +14,7 @@ st.textContent='html.tm-gate{overflow:hidden}html.tm-gate::before{content:"";pos
 document.head.appendChild(st);root.classList.add("tm-gate");
 G.lift=function(){clearTimeout(timer);root.classList.remove("tm-gate")};
 timer=setTimeout(G.lift,3500);
-var pre=document.createElement("link");pre.rel="preload";pre.as="script";pre.href="event.js?v=5";document.head.appendChild(pre);
+var pre=document.createElement("link");pre.rel="preload";pre.as="script";pre.href="event.js?v=6";document.head.appendChild(pre);
 function plain(f){var o={};Object.keys(f||{}).forEach(function(k){var v=f[k],t=Object.keys(v)[0];o[k]=t==="integerValue"||t==="doubleValue"?Number(v[t]):v[t]});return o}
 // data: بيانات الحدث، أو null إن لم يطلق المدير شيئًا، أو undefined إن تعذر السؤال
 G.data=fetch(URL_,{cache:"no-store"}).then(function(r){return r.status===404?null:r.ok?r.json().then(function(j){return plain(j.fields)}):undefined}).catch(function(){}).then(function(v){
