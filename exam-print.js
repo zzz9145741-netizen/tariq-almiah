@@ -26,7 +26,7 @@ function body(d,key){
    else if(it.t==="tf"){if(key)h+=it.c===1?'<div class="ak">'+esc(it.a)+'</div>':'';else if(!d.mk)h+='<div class="ln" style="width:55%"></div>'}
    else if(key)h+='<div class="ak">'+esc(it.a)+'</div>';
    else if(it.t!=="f"||!/\.\.\.\s*$/.test(it.q))h+=lines(it.m);else h+='<div class="ln" style="width:60%"></div>';
-   if(key&&it.n)h+='<p class="nt">تنبيه: '+esc(it.n)+'</p>';
+   if(key&&it.n)h+='<p class="nt" style="white-space:pre-line">تنبيه: '+esc(it.n)+'</p>';
    h+='</div>'});h+='</div>'});
  h+='<p class="ft">'+(key?"انتهى نموذج الإجابة":"انتهت الأسئلة، مع دعائنا لكم بالتوفيق والنجاح")+'</p><p class="sm">'+esc(d.note||"ورقة للتدريب من موقع طريق المئة.")+'</p>';return h}
 // mode: "q" أسئلة، "k" نموذج، "qk" كلاهما
