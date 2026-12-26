@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الخرائط الذهنية · تقنية المعلومات</title>
+<meta name="description" content="خرائط ذهنية لكل قوائم تقنية المعلومات وتعاريفها، الفصل الأول: صورة لكل نقطة، وكلمة تجمع النقاط، ومقارنات تفك التشابه بين القوائم.">
+<meta property="og:title" content="الخرائط الذهنية · تقنية المعلومات">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="isl.css"><link rel="stylesheet" href="ar2.css"><link rel="stylesheet" href="it.css?v=1"><link rel="stylesheet" href="it-maps.css?v=1">
+</head>
+<body data-tool="it-maps">
+<header class="topbar"><div class="wrap"><a class="brand" href="index.html">طريق المئة</a>
+  <nav aria-label="أقسام الموقع"><a href="it-summaries.html">الملخصات</a><a href="it-maps.html" aria-current="page">الخرائط</a><a href="it-bank.html">بنك الأسئلة</a></nav></div></header>
+<div class="wrap">
+<header class="hero" id="hero"><p class="eyebrow">تقنية المعلومات · الفصل الأول</p><h1>الخرائط الذهنية</h1>
+ <div class="brief"><b class="t">كيف تحفظ منها؟</b><p>كل عنوان في الوسط، ومعه عدد نقاطه، ولكل نقطة صورة. احفظ العدد أولًا، ثم الكلمة التي تجمع النقاط، ثم اضغط «اختبر نفسك» لتختفي النقاط وتتذكرها أنت.</p></div></header>
+<main>
+<nav class="tabs2" id="tabs" aria-label="أقسام الخرائط"></nav>
+<section class="pane" id="view"></section>
+<div id="dl" data-dl="الخرائط الذهنية" data-dl-build="itMapsSheet" data-dl-css="it.css?v=1 it-maps.css?v=1" hidden></div>
+</main>
+<footer class="site">النقاط والتعاريف من كتاب تقنية المعلومات للصف الثاني عشر (الفصل الدراسي الأول). أما الكلمات والجمل التي تجمع النقاط والصور فوسيلة حفظ من عندنا، وليست من الكتاب، فلا تكتبها في الاختبار.</footer>
+</div>
+<script src="it-data.js?v=a2"></script>
+<script src="it-maps-data.js?v=a1"></script>
+<script src="ar2.js?v=s1"></script>
+<script>
+(function(){
+"use strict";
+var $=I2.$,esc=I2.esc,M=window.IT_MAPS,X=window.IT_MIX,D=window.IT_DEFS,L=window.IT_LESSONS;
+var DONE=I2.get("it-maps",{}),quiz=false,cur="1",G=null;
+var ORD=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس"],UN=["","الأولى","الثانية"];
+var TABS=[["1","🧠 الخرائط"],["mix","🔀 لا تخلط بينها"],["defs","📖 التعاريف"],["nums","🔢 كم نقطة؟"],["game","🎮 تحدي الخلط"]];
+function map(id){return M.filter(function(m){return m.id===id})[0]}
+function ofL(n){return M.filter(function(m){return m.l===+n})}
+function cnt(n,o){return o?(n===2?"خطوتان بالترتيب":n+" بالترتيب"):n===2?"نقطتان":n+" نقاط"}
+function norm(s){return s.replace(/[ـ\u064B-\u0652()…\s]/g,"").replace(/[أإآ]/g,"ا")}
+/* نقاط خريطة الكلمة تُعرض بترتيب حروف الكلمة، إلا إذا كان الترتيب من الكتاب مهمًّا */
+function pts(m){
+  if(!m.w||m.o)return m.i;
+  var rest=m.i.slice(),out=[];
+  norm(m.w).split("").forEach(function(ch){for(var j=0;j<rest.length;j++)if(norm(rest[j].c)===ch){out.push(rest.splice(j,1)[0]);break}});
+  return out.concat(rest);
+}
+function hl(t,k){var j=k?t.indexOf(k):-1;return j<0?esc(t):esc(t.slice(0,j))+"<em>"+esc(k)+"</em>"+esc(t.slice(j+k.length))}
+function branches(nodes){
+  var h=Math.ceil(nodes.length/2),a=nodes.slice(0,h),b=nodes.slice(h);
+  function ul(c,z,x){return '<ul class="'+c+(z?" z":"")+'">'+x.map(function(n){return "<li>"+n+"</li>"}).join("")+"</ul>"}
+  return [ul("a",!b.length,a),b.length?ul("b",true,b):""];
+}
+function node(pic,side,full,dl){
+  var hide=quiz&&!dl,tx='<span class="tx">'+full+"</span>";
+  return hide?'<button type="button" class="nd" aria-expanded="false"><span class="pic" aria-hidden="true">'+pic+"</span>"+side+'<span class="tx hid">اضغط لتظهر</span><template>'+full+"</template></button>"
+    :'<div class="nd"><span class="pic" aria-hidden="true">'+pic+"</span>"+side+tx+"</div>";
+}
+/* العنوان أولًا في القراءة والجوال، وفي الوسط على الشاشة العريضة */
+function tree(hub,nodes){var b=branches(nodes);return '<div class="mm">'+hub+b[0]+b[1]+"</div>"}
+function hub(pic,t,c){return '<div class="hub"><span class="pic" aria-hidden="true">'+pic+"</span><h3>"+esc(t)+'</h3><span class="cnt">'+c+"</span></div>"}
+function mapCard(m,dl){
+  var ns=pts(m).map(function(p,i){
+    var g=p.g?'<span class="g">'+esc(p.g)+"</span>":"";
+    return node(p.e,p.c?'<span class="c">'+esc(p.c)+"</span>":"",
+      g+"<b>"+(m.o?'<span class="n">'+(i+1)+".</span> ":"")+hl(p.t,p.k)+"</b>"+(p.x?"<small>"+esc(p.x)+"</small>":""),dl)});
+  return '<article class="mapw" id="m-'+m.id+'">'+tree(hub(m.e,m.t,cnt(m.i.length,m.o)),ns)+
+   '<div class="word'+(m.w?"":" p")+'"><small>'+(m.w?"تجمعها كلمة":"تجمعها")+"</small><strong>"+esc(m.w?(m.v||m.w):m.p)+"</strong><span>"+esc(m.s||"")+"</span></div>"+
+   '<div class="mft"><span>ص '+esc(m.pg)+"</span>"+(dl?"":'<button type="button" class="btn ghost sm" data-done="'+m.id+'" aria-pressed="'+!!DONE[m.id]+'">'+(DONE[m.id]?"✓ حفظتها":"حفظتها")+"</button>")+"</div></article>";
+}
+function defCard(g,dl){
+  return '<article class="mapw">'+tree(hub(g.e,g.h,g.i.length===2?"تعريفان":g.i.length+" تعاريف"),g.i.map(function(d){
+    return '<div class="nd"><span class="tx"><b>'+esc(d.t)+"</b>"+(quiz&&!dl?'<button type="button" class="nd" aria-expanded="false"><span class="tx hid">اضغط ليظهر التعريف</span><template>'+dtx(d)+"</template></button>":dtx(d))+"</span></div>"}))+
+   '<div class="word p"><small>انتبه</small><span>'+esc(g.s)+"</span></div></article>";
+}
+function dtx(d){return '<span class="dkey">'+esc(d.k)+"</span><small>"+esc(d.x)+" (ص "+esc(d.pg)+")</small>"}
+function mixCard(x){
+  var cols=x.m?x.m.map(function(id){var m=map(id);return "<div><h4><i>"+m.i.length+"</i>"+m.e+" "+esc(m.t)+"</h4><ul>"+pts(m).map(function(p,i){return "<li>"+p.e+" "+(m.o?(i+1)+". ":"")+hl(p.t,p.k)+"</li>"}).join("")+"</ul><p>"+esc(m.w?(m.v||m.w):m.p)+"</p></div>"})
+   :x.c.map(function(c){return "<div><h4>"+c.e+" "+esc(c.t)+"</h4><ul>"+c.i.map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+"</ul></div>"});
+  return '<article class="mapw"><h3>'+esc(x.t)+'</h3><p class="diff">'+esc(x.d)+'</p><div class="cmp">'+cols.join("")+"</div></article>";
+}
+function lt(n){var l=L[n-1];return "الدرس "+ORD[l.d]+": "+l.t}
+function sech(n){return '<h2 class="sech">'+esc(lt(n))+"<small>الوحدة "+UN[L[n-1].u]+" · ص "+L[n-1].p+"</small></h2>"}
+function qbtn(){return '<div class="row"><button type="button" class="btn'+(quiz?"":" ghost")+'" data-quiz aria-pressed="'+quiz+'">'+(quiz?"أظهر كل النقاط":"اختبر نفسك")+"</button></div>"}
+function ofM(n){var a=ofL(n);return a.filter(function(m){return DONE[m.id]}).length+"/"+a.length}
+function render(v,dl){
+  var h="";
+  if(+v){
+    if(!dl)h+='<div class="chips" role="group" aria-label="الدروس">'+L.map(function(l){return '<button type="button" data-l="'+l.n+'" aria-pressed="'+(l.n===+v)+'">'+esc(l.t)+(ofL(l.n).length?"<small>"+ofM(l.n)+"</small>":"")+"</button>"}).join("")+"</div>";
+    h+=sech(v);
+    var a=ofL(v);
+    if(a.length)h+=(dl?"":qbtn())+a.map(function(m){return mapCard(m,dl)}).join("");
+    else{
+      h+='<p class="lead">هذا الدرس عملي على GanttProject، وما فيه قوائم للحفظ. المطلوب منه فهم هذه التعاريف:</p>'+(dl?"":qbtn());
+      var ds=[];D.forEach(function(g){g.i.forEach(function(d){if(d.l===+v)ds.push(d)})});
+      h+=defCard({h:L[v-1].t,e:"📊",s:"المهارات نفسها بخطواتها موجودة في صفحة الملخصات.",i:ds},dl);
+    }
+  }else if(v==="mix"){
+    h+='<h2 class="sech">قوائم متشابهة<small>'+X.length+' مقارنة</small></h2><p class="lead">كل بطاقة تجمع القوائم التي يسهل الخلط بينها، والسطر الأول فيها هو الفرق.</p>'+X.map(mixCard).join("");
+  }else if(v==="defs"){
+    h+='<h2 class="sech">خريطة التعاريف<small>'+D.reduce(function(s,g){return s+g.i.length},0)+' تعريفًا</small></h2><p class="lead">التعاريف المتقاربة معًا. الكلمة التي تحتها خط هي مفتاح التعريف، احفظها أولًا.</p>'+(dl?"":qbtn())+D.map(function(g){return defCard(g,dl)}).join("");
+  }else if(v==="nums"){
+    h+='<p class="lead">كل العناوين بأعدادها في مكان واحد، تراجعها قبل الاختبار بدقائق.</p>'+L.map(function(l){var a=ofL(l.n);if(!a.length)return "";
+      return sech(l.n)+'<div class="nums">'+a.map(function(m){var T=dl?"div":"a";return "<"+T+(dl?"":' href="#'+m.id+'"')+"><i>"+m.i.length+'</i><span><b>'+m.e+" "+esc(m.t)+"</b><small>"+esc(m.w?(m.v||m.w):m.p)+"</small></span></"+T+">"}).join("")+"</div>"}).join("");
+  }
+  return h;
+}
+/* تحدي الخلط: مجموعات متشابهة، والنقاط التي تصلح لأكثر من عنوان مستبعدة */
+var GR=[["std","good","evil"],["camp","metric","make"],["right","cons","cyber"],["duty","skill"],["props","life"],["keys","tri","why"],["life","stage"],["ben","chal"],["madv","mchal"],["sname","dom"],["logo","photo"],["banner","insta"],["comm","team"]];
+var SKIP=["قيادة فريق المشروع وإدارته","إدارة الفريق وقيادته","سهل النطق والتذكر","قصير يسهل تذكره"];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function newGame(){
+  var q=sh(GR).slice(0,7).map(function(g){
+    var m=map(sh(g)[0]),p=sh(m.i.filter(function(p){return SKIP.indexOf(p.t)<0}))[0];
+    return {q:"تحت أي عنوان تندرج هذه النقطة؟",b:p.t,o:sh(g).map(function(id){return map(id).e+" "+map(id).t}),a:m.e+" "+m.t,m:m}});
+  sh(M.filter(function(m){return m.id!=="res"&&m.i.length>2})).slice(0,5).forEach(function(m){
+    var n=m.i.length,o=[n];sh([n-1,n+1,n+2,n-2].filter(function(x){return x>1})).slice(0,2).forEach(function(x){o.push(x)});
+    q.push({q:"كم نقطة تحت هذا العنوان؟",b:m.t.replace(/ \(الخطوة \d\)/,""),o:o.sort().map(String),a:String(n),m:m})});
+  G={q:sh(q),i:0,r:0,w:[]};
+}
+function game(){
+  if(!G)newGame();
+  var h='<h2 class="sech">تحدي الخلط<small>12 سؤالًا، تتغير كل مرة</small></h2><article class="mapw"><div class="gm">';
+  if(G.i>=G.q.length){
+    h+='<p class="q">أجبت عن '+G.r+" من "+G.q.length+" إجابة صحيحة"+(G.w.length?"":" 👏")+"</p>";
+    if(G.w.length)h+='<p class="lead">راجع هذه الخرائط:</p><div class="nums">'+G.w.map(function(id){var m=map(id);return '<a href="#'+id+'"><i>'+m.i.length+"</i><span><b>"+m.e+" "+esc(m.t)+"</b><small>"+esc(m.w?(m.v||m.w):m.p)+"</small></span></a>"}).join("")+"</div>";
+    h+='<div class="row"><button type="button" class="btn" data-again>جولة جديدة</button></div>';
+  }else{
+    var x=G.q[G.i];
+    h+='<div class="stat"><span>السؤال <b>'+(G.i+1)+"</b> من "+G.q.length+"</span><span>الصحيح <b>"+G.r+'</b></span></div><p class="lead">'+x.q+'</p><p class="q">'+esc(x.b)+'</p><div class="ops">'+x.o.map(function(o){return '<button type="button" data-o="'+esc(o)+'">'+esc(o)+"</button>"}).join("")+'</div><div id="fb" role="status"></div>';
+  }
+  return h+"</div></article>";
+}
+function answer(b){
+  var x=G.q[G.i],ok=b.dataset.o===x.a,m=x.m;
+  [].forEach.call($("view").querySelectorAll(".ops button"),function(e){e.disabled=true;if(e.dataset.o===x.a)e.className="ok";else if(e===b)e.className="no"});
+  if(ok)G.r++;else if(G.w.indexOf(m.id)<0)G.w.push(m.id);
+  $("fb").innerHTML='<div class="cmp"><div><h4><i>'+m.i.length+"</i>"+m.e+" "+esc(m.t)+"</h4><ul>"+pts(m).map(function(p){return "<li>"+p.e+" "+hl(p.t,p.k)+"</li>"}).join("")+"</ul><p>"+esc(m.w?(m.v||m.w):m.p)+'</p></div></div><div class="row" style="margin-top:12px"><button type="button" class="btn" data-next>'+(G.i+1<G.q.length?"التالي":"النتيجة")+"</button></div>";
+  $("view").querySelector("[data-next]").focus({preventScroll:true});
+}
+window.itMapsSheet=function(){var e=document.createElement("div");e.className="shx";e.innerHTML=render(cur==="game"?"nums":cur,true);return e};
+function draw(){
+  $("tabs").innerHTML=TABS.map(function(t){var on=+t[0]?+cur:t[0]===cur;return '<a href="#'+t[0]+'"'+(on?' aria-current="page"':"")+">"+t[1]+"</a>"}).join("");
+  $("view").innerHTML=cur==="game"?game():render(cur);
+  var c=$("view").querySelector('.chips [aria-pressed="true"]');if(c)c.parentNode.scrollLeft+=c.getBoundingClientRect().left-c.parentNode.getBoundingClientRect().left-(c.parentNode.clientWidth-c.offsetWidth)/2;
+  var d=$("dl");d.hidden=cur==="game";
+  d.setAttribute("data-dl",+cur?"خرائط درس "+L[cur-1].t:cur==="mix"?"لا تخلط بينها":cur==="defs"?"خريطة التعاريف":"كم نقطة");
+}
+function route(){
+  var h=decodeURIComponent(location.hash.slice(1)),m=map(h);
+  cur=m?String(m.l):(L[+h-1]||["mix","defs","nums","game"].indexOf(h)>=0)?h:"1";
+  if(m)quiz=false;
+  draw();
+  if(m){var e=$("m-"+m.id);e.scrollIntoView();e.classList.add("hit");setTimeout(function(){e.classList.remove("hit")},1600)}
+  else if(h)scrollTo(0,$("tabs").offsetTop-70);
+}
+$("view").addEventListener("click",function(ev){
+  var b=ev.target.closest("button");if(!b)return;
+  var d=b.dataset;
+  if(d.l)location.hash=d.l;
+  else if("quiz" in d){quiz=!quiz;draw()}
+  else if("o" in d)answer(b);
+  else if("next" in d){G.i++;draw()}
+  else if("again" in d){G=null;draw()}
+  else if(d.done){
+    if(DONE[d.done])delete DONE[d.done];else DONE[d.done]=1;
+    I2.set("it-maps",DONE);
+    var on=!!DONE[d.done],n=map(d.done).l;
+    b.setAttribute("aria-pressed",on);b.textContent=on?"✓ حفظتها":"حفظتها";
+    var s=$("view").querySelector('[data-l="'+n+'"] small');if(s)s.textContent=ofM(n);
+    if(on&&ofL(n).every(function(m){return DONE[m.id]})&&window.TM&&TM.complete)TM.complete("it:maps:"+n,15,"أحسنت، حفظت كل خرائط الدرس",b);
+  }else if(b.classList.contains("nd")){
+    var t=b.querySelector("template");if(!t)return;
+    var x=b.querySelector(".tx");x.innerHTML=t.innerHTML;x.classList.remove("hid");t.remove();b.setAttribute("aria-expanded","true");
+  }
+});
+addEventListener("hashchange",route);route();
+})();
+</script>
+<script src="dlx.js"></script>
+<script src="tm.js"></script>
+</body>
+</html>

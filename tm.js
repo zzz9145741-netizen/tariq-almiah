@@ -54,6 +54,7 @@ var SUBJECTS={
   {k:"learn",t:"أفهم الدروس"},{k:"test",t:"أستعد للاختبار"},{k:"me",t:"حسابي"}],
   tools:[
   {f:"it-summaries.html",k:"it-summaries",t:"ملخصات الدروس",e:"📒",g:"learn"},
+    {f:"it-maps.html",k:"it-maps",t:"الخرائط الذهنية",e:"🧠",g:"learn"},
   {f:"it-bank.html",k:"it-bank",t:"بنك الأسئلة",e:"💻",g:"test"}]}
 };
 var ME=[{f:"profile.html",k:"profile",t:"لوحتي وتقدّمي",e:"🏆",g:"me"},{f:"feedback.html",k:"feedback",t:"بلّغ عن خطأ",e:"🐞",g:"me"}];
