@@ -400,7 +400,7 @@ function letter(){if(KEY==="login"||KEY==="admin")return;
   return whenSeen().then(function(){return Promise.all(b)}).then(function(bs){var q=[];return Promise.all(bs.map(function(x){if(!x||SS.get("tm.ltr."+x.vid,0))return;var ref=x.db.doc("feedback/"+x.vid);
    return ref.get().then(function(s){SS.set("tm.ltr."+x.vid,1);var l=s.exists?lettersOf(s.data(),x.vid):null;if(!l)return;q=q.concat(l.list);ref.update(l.patch).catch(function(){})}).catch(function(){})})).then(function(){(function next(){var m=q.shift();if(m)letterCard(m,next)})()})})}).catch(function(){})}
 // شاشة حدث عامة تظهر مرة واحدة لكل زائر، ويطلقها المدير من لوحته (event.js)، وتنتظرها التحية ورسائل البلاغات
-function bigEvent(){if(KEY==="login"||KEY==="admin"||KEY==="review")return Promise.resolve();return TM.loadScript(SCRIPT_BASE+"event.js?v=3").then(function(){return window.TM_EVENT.start()}).catch(function(){})}
+function bigEvent(){if(KEY==="login"||KEY==="admin"||KEY==="review")return Promise.resolve();return TM.loadScript(SCRIPT_BASE+"event.js?v=4").then(function(){return window.TM_EVENT.start()}).catch(function(){})}
 function start(){var ev=bigEvent();buildBar();fab();toTop();autoHooks();visit();countVisit();clickSounds();breaks();
  var go=function(){mottos();if(KEY!=="login")ev.then(greet)};
  if(window.TM_PHRASES)go();else TM.loadScript(SCRIPT_BASE+"phrases.js").then(go).catch(go);
