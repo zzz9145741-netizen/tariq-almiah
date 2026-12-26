@@ -77,7 +77,8 @@ function PH(){return window.TM_PHRASES||FALLBACK}
 var LINES={get good(){return PH().good||FALLBACK.good},get bad(){return PH().bad||FALLBACK.bad},get level(){return PH().level||FALLBACK.level},get hi(){return PH().hi||FALLBACK.hi}};
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 // اختيار بدون تكرار قريب
-function pickFresh(cat,arr){var seen=SS.get("tm.seen."+cat,[]);var pool=arr.map(function(_,i){return i}).filter(function(i){return seen.indexOf(i)<0});if(!pool.length){seen=[];pool=arr.map(function(_,i){return i})}var i=pick(pool);seen.push(i);SS.set("tm.seen."+cat,seen.slice(-Math.floor(arr.length*.7)));return arr[i]}
+// لا تتكرر العبارة حتى يرى الطالب كل عبارات نوعها، ويُحفظ ذلك على جهازه بين الزيارات
+function pickFresh(cat,arr){var k="tm.seen."+cat,seen=LS.get(k,[]);if(!Array.isArray(seen))seen=[];var last=seen[seen.length-1],pool=[];arr.forEach(function(_,i){if(seen.indexOf(i)<0)pool.push(i)});if(!pool.length){seen=[];arr.forEach(function(_,i){if(i!==last||arr.length<2)pool.push(i)})}var i=pick(pool);seen.push(i);LS.set(k,seen);return arr[i]}
 
 /* ---------- الأصوات (بدون ملفات) ---------- */
 var AC=null,muted=LS.get("tm.muted",false);
@@ -238,6 +239,8 @@ function rate(k,ms){var t=LS.get("tm.rate."+k,0);if(Date.now()-t<ms)return Math.
 
 /* ---------- عبارات التشجيع: تُختار حسب حال الطالب، لا عشوائيًّا فقط ---------- */
 function say(cat,fb){var a=PH()[cat];return a&&a.length?pickFresh(cat,a):pickFresh(fb,LINES[fb])}
+// العبارات المعتادة: نصفها جاهز، ونصفها توليفة «بداية + خاتمة» لا تتكرر حتى تنفد كل التوليفات
+function mix(cat){var a=PH()[cat+"A"],b=PH()[cat+"B"];if(!a||!b||Math.random()<.4)return say(cat,cat);var all=[];a.forEach(function(x){b.forEach(function(y){all.push(x+" "+y)})});return pickFresh(cat+"Mix",all)}
 function sayMs(m){return Math.min(5500,Math.max(2600,1400+m.length*55))}
 function cheer(goal){var run=num(SS.get("tm.run",0))+1,miss=num(SS.get("tm.miss",0)),d=today(),first=LS.get("tm.first","")!==d,m;SS.set("tm.run",run);SS.set("tm.miss",0);if(first)LS.set("tm.first",d);
  if(goal)m=say("goal","good");
@@ -245,9 +248,9 @@ function cheer(goal){var run=num(SS.get("tm.run",0))+1,miss=num(SS.get("tm.miss"
  else if(run>=20&&run%10===0)m=run+" متتالية! "+say("run20","good");
  else if(miss>=2)m=say("back","good");
  else if(first)m=say("first","good");
- else m=say("good","good");
+ else m=mix("good");
  toast(m,"good",sayMs(m));if(run>=10&&run%10===0)confetti(90)}
-function soothe(){var miss=num(SS.get("tm.miss",0))+1,m;SS.set("tm.run",0);SS.set("tm.miss",miss);m=say(miss%3===0?"bad3":"bad","bad");toast(m,"bad",sayMs(m))}
+function soothe(){var miss=num(SS.get("tm.miss",0))+1,m;SS.set("tm.run",0);SS.set("tm.miss",miss);m=miss%3===0?say("bad3","bad"):mix("bad");toast(m,"bad",sayMs(m))}
 
 /* ---------- واجهة برمجية للصفحات ---------- */
 var TM={
