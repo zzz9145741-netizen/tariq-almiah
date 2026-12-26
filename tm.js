@@ -84,9 +84,31 @@ function pickFresh(cat,arr){var k="tm.seen."+cat,seen=LS.get(k,[]);if(!Array.isA
 var AC=null,muted=LS.get("tm.muted",false);
 function ac(){if(muted)return null;try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
 function tone(f,t0,d,type,vol,f2){var a=ac();if(!a)return;var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.18,t+.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05);}
+/* أصوات الإجابة: كل صوت نغمات [تردد، بداية، طول، نوع، علو، تردد النهاية]. لا يتكرر صوت حتى تُسمع بقية الأصوات */
+var OK=[
+ [[784,0,.16,"triangle"],[1175,.09,.22,"triangle"]],
+ [[659,0,.12,"triangle",.16],[831,.07,.12,"triangle",.16],[988,.14,.26,"triangle",.17]],
+ [[1319,0,.4,"sine",.13],[1976,.1,.5,"sine",.09]],
+ [[523,0,.1,"sine",.17,784],[1047,.1,.24,"sine",.15]],
+ [[988,0,.08,"square",.045],[1319,.08,.32,"square",.045]],
+ [[587,0,.3,"triangle",.1],[740,0,.3,"triangle",.09],[880,.02,.36,"triangle",.1]],
+ [[1568,0,.09,"sine",.11],[2093,.07,.09,"sine",.1],[2637,.14,.3,"sine",.07]],
+ [[440,0,.09,"triangle",.17],[659,.08,.09,"triangle",.17],[880,.16,.28,"triangle",.16]],
+ [[698,0,.35,"sine",.14],[1397,.02,.28,"sine",.06],[1047,.13,.4,"sine",.12]],
+ [[880,0,.07,"triangle",.15],[880,.1,.07,"triangle",.15],[1175,.2,.26,"triangle",.17]]
+],NO=[
+ [[220,0,.18,"sawtooth",.07],[170,.12,.24,"sawtooth",.06]],
+ [[392,0,.14,"triangle",.13],[311,.12,.26,"triangle",.12]],
+ [[330,0,.32,"sine",.17,196]],
+ [[262,0,.09,"square",.05],[247,.12,.2,"square",.045]],
+ [[440,0,.1,"triangle",.11],[370,.1,.1,"triangle",.11],[294,.2,.26,"triangle",.11]],
+ [[196,0,.12,"sine",.2],[196,.16,.2,"sine",.17]],
+ [[523,0,.12,"sine",.1,392],[349,.13,.28,"sine",.13,277]]
+],bag={},lastSnd={};
+function play(k,set){var b=bag[k];if(!b||!b.length){b=bag[k]=set.map(function(_,i){return i});for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=b[i];b[i]=b[j];b[j]=x}if(b[b.length-1]===lastSnd[k])b.unshift(b.pop())}var n=lastSnd[k]=b.pop();set[n].forEach(function(a){tone.apply(null,a)})}
 var SND={
- correct:function(){tone(784,0,.16,"triangle");tone(1175,.09,.22,"triangle")},
- wrong:function(){tone(220,0,.18,"sawtooth",.07);tone(170,.12,.24,"sawtooth",.06)},
+ correct:function(){play("ok",OK)},
+ wrong:function(){play("no",NO)},
  level:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.09,.25,"triangle",.16)})},
  win:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,i*.08,.3,"square",.06)});tone(1568,.45,.5,"triangle",.14)},
  click:function(){tone(1500,0,.045,"sine",.05)},
@@ -242,17 +264,19 @@ function say(cat,fb){var a=PH()[cat];return a&&a.length?pickFresh(cat,a):pickFre
 // العبارات المعتادة: نصفها جاهز، ونصفها توليفة «بداية + خاتمة» لا تتكرر حتى تنفد كل التوليفات
 function mix(cat){var a=PH()[cat+"A"],b=PH()[cat+"B"],one=PH()[cat]||[];if(!a||!b)return say(cat,cat);var all=[];a.forEach(function(x){b.forEach(function(y){all.push(x+" "+y)})});
  var n1=LS.get("tm.seen."+cat,[]).length,n2=LS.get("tm.seen."+cat+"Mix",[]).length;if(n1>=one.length&&n2>=all.length){LS.del("tm.seen."+cat);LS.del("tm.seen."+cat+"Mix");n1=n2=0}
- return n1<one.length&&(n2>=all.length||Math.random()<.4)?say(cat,cat):pickFresh(cat+"Mix",all)}
+ return n1<one.length&&(n2>=all.length||Math.random()<.65)?say(cat,cat):pickFresh(cat+"Mix",all)}
 function sayMs(m){return Math.min(5500,Math.max(2600,1400+m.length*55))}
-function cheer(goal){var run=num(SS.get("tm.run",0))+1,miss=num(SS.get("tm.miss",0)),d=today(),first=LS.get("tm.first","")!==d,m;SS.set("tm.run",run);SS.set("tm.miss",0);if(first)LS.set("tm.first",d);
+// cat: مجموعة خاصة بدل المعتادة (selfGood للمقالي، memo للخرائط وهي حفظ لا إجابة فلا تدخل في سلسلة الإجابات)
+function own(cat,fb){return PH()[cat]?say(cat,fb):mix(fb)}
+function cheer(goal,cat){if(cat==="memo"){var w=goal?say("goal","good"):own("memo","good");toast(w,"good",sayMs(w));return}var run=num(SS.get("tm.run",0))+1,miss=num(SS.get("tm.miss",0)),d=today(),first=LS.get("tm.first","")!==d,m;SS.set("tm.run",run);SS.set("tm.miss",0);if(first)LS.set("tm.first",d);
  if(goal)m=say("goal","good");
  else if(run===3||run===5||run===10)m=say("run"+run,"good");
  else if(run>=20&&run%10===0)m=run+" متتالية! "+say("run20","good");
  else if(miss>=2)m=say("back","good");
  else if(first)m=say("first","good");
- else m=mix("good");
+ else m=cat?own(cat,"good"):mix("good");
  toast(m,"good",sayMs(m));if(run>=10&&run%10===0)confetti(90)}
-function soothe(){var miss=num(SS.get("tm.miss",0))+1,m;SS.set("tm.run",0);SS.set("tm.miss",miss);m=miss%3===0?say("bad3","bad"):mix("bad");toast(m,"bad",sayMs(m))}
+function soothe(cat){var miss=num(SS.get("tm.miss",0))+1,m;SS.set("tm.run",0);SS.set("tm.miss",miss);m=miss%3===0?say("bad3","bad"):cat?own(cat,"bad"):mix("bad");toast(m,"bad",sayMs(m))}
 
 /* ---------- واجهة برمجية للصفحات ---------- */
 var TM={
@@ -260,8 +284,8 @@ var TM={
  sound:SND,confetti:confetti,toast:toast,letterCard:letterCard,reportBox:reportBox,lines:LINES,pick:pick,phrase:function(cat){var a=PH()[cat];return a?pickFresh(cat,a):null},
  isMuted:function(){return muted},
  setMuted:function(v){muted=!!v;LS.set("tm.muted",muted);chip()},
- correct:function(key,xp,el){SND.correct();fx(el,"tm-glow");var p=Prog.load();if(key&&p.done[key]){cheer();return}if(key){p.done[key]=1;Prog.save(p)}var d=today(),aim=p.daily||60,was=p.days[d]||0,now=addXP(xp||5,el).days[d]||0;cheer(was<aim&&now>=aim)},
- wrong:function(el){SND.wrong();fx(el,"tm-shake");soothe()},
+ correct:function(key,xp,el,cat){SND.correct();fx(el,"tm-glow");var p=Prog.load();if(key&&p.done[key]){cheer(false,cat);return}if(key){p.done[key]=1;Prog.save(p)}var d=today(),aim=p.daily||60,was=p.days[d]||0,now=addXP(xp||5,el).days[d]||0;cheer(was<aim&&now>=aim,cat)},
+ wrong:function(el,cat){SND.wrong();fx(el,"tm-shake");soothe(cat)},
  complete:function(key,xp,msg,el){var p=Prog.load();if(p.done[key]){toast(msg||pick(LINES.good),"good");SND.correct();return false}p.done[key]=1;Prog.save(p);addXP(xp||20,el);SND.win();confetti(120);toast(msg||pick(LINES.good),"good");return true},
  isDone:function(key){return !!Prog.load().done[key]},
  best:function(key,score){var p=Prog.load();if(num(score)>(p.best[key]||0)){p.best[key]=num(score);Prog.save(p);return true}return false},
@@ -327,7 +351,7 @@ function clickSounds(){document.addEventListener("click",function(e){var el=e.ta
 /* ---------- ربط تلقائي ---------- */
 function autoHooks(){
  var h1=document.querySelector(".hero h1");var tool=TOOLS.filter(function(t){return t.k===KEY})[0];if(h1&&tool&&!h1.querySelector(".emo")){var em=document.createElement("span");em.className="emo";em.setAttribute("aria-hidden","true");em.textContent=tool.e;h1.insertBefore(em,h1.firstChild)}
- document.querySelectorAll("[data-done]").forEach(function(b){var k=b.getAttribute("data-done");b.setAttribute("data-snd","none");var mark=function(){b.textContent="✔ أنهيته، أحسنت";b.classList.add("ghost")};if(Prog.load().done[k])mark();b.addEventListener("click",function(){TM.complete(k,parseInt(b.getAttribute("data-xp"),10)||30,"نص كامل صار في جيبك! 📜🔥",b);mark();var p=Prog.load(),n=0;for(var x in p.done)if(x.indexOf("text:")===0)n++;if(n>=1)badge("text1");if(n>=8)badge("text8")})});
+ document.querySelectorAll('[data-done^="text:"]').forEach(function(b){var k=b.getAttribute("data-done");b.setAttribute("data-snd","none");var mark=function(){b.textContent="✔ أنهيته، أحسنت";b.classList.add("ghost")};if(Prog.load().done[k])mark();b.addEventListener("click",function(){TM.complete(k,parseInt(b.getAttribute("data-xp"),10)||30,"نص كامل صار في جيبك! 📜🔥",b);mark();var p=Prog.load(),n=0;for(var x in p.done)if(x.indexOf("text:")===0)n++;if(n>=1)badge("text1");if(n>=8)badge("text8")})});
  document.querySelectorAll("details.try").forEach(function(d,i){d.addEventListener("toggle",function(){if(d.open){var k="try:"+FILE+":"+i;var p=Prog.load();if(!p.done[k]){p.done[k]=1;Prog.save(p);addXP(2,d.querySelector("summary"))}}})});
  // كل الروابط الخارجية تفتح بأمان
  document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.setAttribute("rel","noopener noreferrer")});}
@@ -335,14 +359,24 @@ function autoHooks(){
 /* ---------- التشغيل ---------- */
 function visit(){var p=Prog.load();p.visits[KEY]=(p.visits[KEY]||0)+1;LS.set(Prog.key(),p)}
 /* عدّاد الزيارات: أرقام مجمّعة لكل يوم في stats/{اليوم} بدون أي معلومة عن الزائر.
-   v فتح صفحات · s زيارات (زيارة جديدة بعد 30 دقيقة توقف) · u أجهزة اليوم · n أجهزة أول مرة · p لكل صفحة */
+   v كتابات العدّاد (صفحات + أجهزة) · s زيارات (زيارة جديدة بعد 30 دقيقة توقف) · u أجهزة اليوم · p لكل صفحة
+   p["x-device"] عدد الأجهزة: كل جهاز مرة واحدة. أما n فعدّ قديم كان يكرر الأجهزة، ولم نعد نزيده.
+   العلامة تُحفظ على الجهاز قبل الإرسال لا بعد الرد، حتى لا يُحسب مرتين من ينتقل بسرعة بين الصفحات */
+var DEV="x-device";
+function devSeen(){return LS.get("tm.dev",0)===1||/(?:^|; )tm_dev=1/.test(document.cookie)}
+function devMark(on){if(on)LS.set("tm.dev",1);else LS.del("tm.dev");try{document.cookie="tm_dev=1; path=/; max-age="+(on?34e6:0)+"; SameSite=Lax; Secure"}catch(e){}}
 function countVisit(){if(KEY==="admin"||KEY==="review"||!/\.github\.io$/.test(location.hostname))return;
  cloud.ready.then(function(){if(!FB)return;
   if(cloud.admin||isAdmin()){LS.set("tm.nostat",1);return}
-  if(LS.get("tm.nostat",0))return;
-  var now=Date.now(),day=new Date(now+4*36e5).toISOString().slice(0,10),pg=FILE.replace(".html","").toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(pg))return;
-  var m=LS.get("tm.stat",null)||{},inc=firebase.firestore.FieldValue.increment,one=inc(1),zero=inc(0),p={};p[pg]=one;
-  return FB.db.doc("stats/"+day).set({v:one,s:now-(m.at||0)>18e5?one:zero,u:m.day===day?zero:one,n:m.day?zero:one,k:pg,p:p},{merge:true}).then(function(){LS.set("tm.stat",{at:now,day:day})})}).catch(function(){})}
+  if(LS.get("tm.nostat",0)||navigator.onLine===false)return;
+  var pg=FILE.replace(".html","").toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(pg))return;
+  return tally(FB.db,firebase.firestore.FieldValue.increment,pg)}).catch(function(){})}
+function tally(db,inc,pg){var now=Date.now(),day=new Date(now+4*36e5).toISOString().slice(0,10),m=LS.get("tm.stat",null)||{};
+ function send(k,s,u){var p={};p[k]=inc(1);return db.doc("stats/"+day).set({v:inc(1),s:inc(s?1:0),u:inc(u?1:0),n:inc(0),k:k,p:p},{merge:true})}
+ LS.set("tm.stat",{at:now,day:day});var kept=(LS.get("tm.stat",null)||{}).at===now; // متصفح يمنع الحفظ: نعدّ الصفحة فقط
+ return send(pg,kept&&now-(m.at||0)>18e5,kept&&m.day!==day).then(function(){
+  if(devSeen())return;devMark(true);if(!devSeen())return;
+  return send(DEV,0,0).catch(function(){devMark(false)})},function(){LS.set("tm.stat",m)})}
 /* رسائل صاحب البلاغ: من feedback/{uid} ولا يقرؤها غيره. thanks رسالة شكر من المدير، وfixedAt على البلاغ = رسالة «تم الحل». كل رسالة تظهر مرة واحدة */
 function letterCard(m,onClose){var d=document.createElement("div");d.className="tm-letter";d.setAttribute("role","dialog");d.setAttribute("aria-label","رسالة لك");d.innerHTML='<b class="t"></b><p></p><button type="button" class="btn">تمام</button>';d.querySelector(".t").textContent=m.title||"رسالة لك";d.querySelector("p").textContent=m.text;d.querySelector("button").onclick=function(){d.remove();if(onClose)onClose()};document.body.appendChild(d);return d}
 /* الضيف: حساب مخفي خاص بهذا الجهاز في تطبيق Firebase ثانٍ، للبلاغات فقط، ولا يمس دخول الطالب */
@@ -366,7 +400,7 @@ function letter(){if(KEY==="login"||KEY==="admin")return;
   return whenSeen().then(function(){return Promise.all(b)}).then(function(bs){var q=[];return Promise.all(bs.map(function(x){if(!x||SS.get("tm.ltr."+x.vid,0))return;var ref=x.db.doc("feedback/"+x.vid);
    return ref.get().then(function(s){SS.set("tm.ltr."+x.vid,1);var l=s.exists?lettersOf(s.data(),x.vid):null;if(!l)return;q=q.concat(l.list);ref.update(l.patch).catch(function(){})}).catch(function(){})})).then(function(){(function next(){var m=q.shift();if(m)letterCard(m,next)})()})})}).catch(function(){})}
 // شاشة حدث عامة تظهر مرة واحدة لكل زائر، ويطلقها المدير من لوحته (event.js)، وتنتظرها التحية ورسائل البلاغات
-function bigEvent(){if(KEY==="login"||KEY==="admin"||KEY==="review")return Promise.resolve();return TM.loadScript(SCRIPT_BASE+"event.js?v=2").then(function(){return window.TM_EVENT.start()}).catch(function(){})}
+function bigEvent(){if(KEY==="login"||KEY==="admin"||KEY==="review")return Promise.resolve();return TM.loadScript(SCRIPT_BASE+"event.js?v=3").then(function(){return window.TM_EVENT.start()}).catch(function(){})}
 function start(){var ev=bigEvent();buildBar();fab();toTop();autoHooks();visit();countVisit();clickSounds();breaks();
  var go=function(){mottos();if(KEY!=="login")ev.then(greet)};
  if(window.TM_PHRASES)go();else TM.loadScript(SCRIPT_BASE+"phrases.js").then(go).catch(go);

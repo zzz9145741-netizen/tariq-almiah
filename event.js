@@ -1,4 +1,4 @@
-/* أحداث الموقع: شاشة كاملة أو شريط يظهر لكل زائر مرة واحدة على جهازه.
+/* أحداث الموقع: شاشة كاملة أو شريط يظهر لكل زائر كلما دخل الموقع (مرة في كل زيارة، لا في كل صفحة).
    المدير يطلقها من admin.html فتُحفظ في config/event، وتصل مباشرة لكل صفحة مفتوحة.
    إن لم يطلق المدير شيئًا بعد، يظهر الحدث الافتراضي BASE. تستدعيها tm.js. */
 (function(){"use strict";
@@ -122,13 +122,16 @@ function show(e,mark){mark=mark||function(){};if(e.type==="strip"){strip(e,mark)
  b.onclick=close;document.addEventListener("keydown",key)})}
 function clean(v){if(!v||v.on!==true||!v.id)return null;var n=function(k){k=Number(k);return isFinite(k)&&k>0?k:0},t=function(k,m){return String(k||"").trim().slice(0,m)};
  var e={id:t(v.id,40),type:TYPES.hasOwnProperty(v.type)?v.type:"dawn",head:t(v.head,90),text:t(v.text,300),btn:t(v.btn,30),until:n(v.until),exp:n(v.exp)};return e.text?e:null}
-/* ---- المتابعة: ما الحدث الحالي؟ وهل شاهده هذا الجهاز؟ ---- */
-var LS=function(){return window.TM.LS},cur=null,queue=Promise.resolve();
-function seen(id){var a=LS().get("tm.events",[]);return Array.isArray(a)&&a.indexOf(id)>=0}
-function mark(id){var a=LS().get("tm.events",[]);if(!Array.isArray(a))a=[];if(a.indexOf(id)<0)a.push(id);LS().set("tm.events",a.slice(-30))}
+/* ---- المتابعة: ما الحدث الحالي؟ وهل شاهده في هذه الزيارة؟ ---- */
+// الزيارة: جلسة المتصفح، وتبدأ زيارة جديدة أيضًا بعد غياب ساعة والصفحة ما زالت مفتوحة
+var LS=function(){return window.TM.LS},SS=function(){return window.TM.SS},GAP=36e5,cur=null,queue=Promise.resolve();
+function alive(){var n=Date.now(),l=Number(SS().get("tm.evt",0))||0,back=l>0&&n-l>GAP;if(back)SS().set("tm.events",[]);SS().set("tm.evt",n);return back}
+function seen(id){var a=SS().get("tm.events",[]);return Array.isArray(a)&&a.indexOf(id)>=0}
+function mark(id){var a=SS().get("tm.events",[]);if(!Array.isArray(a))a=[];if(a.indexOf(id)<0)a.push(id);SS().set("tm.events",a.slice(-30))}
 function visible(){return new Promise(function(r){if(!document.hidden)return r();document.addEventListener("visibilitychange",function f(){if(!document.hidden){document.removeEventListener("visibilitychange",f);r()}})})}
 function offer(){queue=queue.then(visible).then(function(){var e=cur;if(!e||seen(e.id)||(e.exp&&e.exp<Date.now()))return;return show(e,function(){mark(e.id)})}).catch(function(){});return queue}
-function start(){return new Promise(function(res){var first=true;
+function start(){alive();document.addEventListener("visibilitychange",function(){if(document.hidden)SS().set("tm.evt",Date.now());else if(alive()&&cur&&!document.querySelector(".tm-ev,.tm-evs"))offer()});
+ return new Promise(function(res){var first=true;
  function take(v){clearTimeout(t);if(v)LS().set("tm.evc",1);cur=v?clean(v):BASE;if(!cur||cur.type!=="strip")document.querySelectorAll(".tm-evs").forEach(function(o){o.remove()});var p=offer();if(first){first=false;p.then(res)}}
  // إن تأخرت القاعدة: نعرض الافتراضي فقط لمن لم يصله أي حدث من المدير من قبل
  var t=setTimeout(function(){if(first){if(LS().get("tm.evc",0)){first=false;res()}else take(null)}},4000);

@@ -105,7 +105,7 @@ function start(cs,title,back){if(!cs.length)return;var t=today();var q=cs.slice(
    function rev(b){if(b.classList.contains("on"))return;b.classList.add("on");b.textContent=(+b.dataset.i+1)+". "+c.items[+b.dataset.i];left--;if(!left){$("rt").hidden=false;$("all").hidden=true}}
    fa.onclick=function(e){var b=e.target.closest(".slot");if(b)rev(b);if(e.target.id==="all")fa.querySelectorAll(".slot").forEach(rev)}}
   else{fa.innerHTML='<button type="button" class="btn" id="sh">اكشف الإجابة</button>';$("sh").onclick=function(){fa.innerHTML=c.vs?vsT(c.vs):c.ev?evH(c.a):'<p>'+esc(c.a)+'</p>';$("rt").hidden=false}}
-  host.querySelector(".rate").onclick=function(e){var b=e.target.closest("button");if(!b)return;var r=b.className==="r2"?2:b.className==="r1"?1:0;rate(c,r);q.shift();if(r===2){if(!c._again)ok++;I2.snd("correct")}else{c._again=1;if(r===0){again++;q.splice(Math.min(4,q.length),0,c)}I2.snd("tap")}card()}}
+  host.querySelector(".rate").onclick=function(e){var b=e.target.closest("button");if(!b)return;var r=b.className==="r2"?2:b.className==="r1"?1:0;rate(c,r);q.shift();if(r===2){if(!c._again)ok++;window.TM&&TM.correct("isl2:card:"+c.id,1,null,"selfGood")}else{c._again=1;if(r===0){again++;q.splice(Math.min(4,q.length),0,c)}window.TM&&TM.wrong(null,"selfBad")}card()}}
  function bk(){if(back&&location.hash===back){renderLesson(+back.slice(2))}else{location.hash=back||"";route()}}
  card();window.scrollTo(0,0)}
 $("goDue").onclick=function(){var d=due();if(!d.length)d=C.filter(function(c){return !S[c.id]}).slice(0,15);start(d.slice(0,40),"مراجعة اليوم","")};

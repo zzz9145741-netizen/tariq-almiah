@@ -63,7 +63,7 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 <section class="block">
   <h2>زيارات الموقع 👀</h2>
   <div class="kpis">
-    <div class="kpi" style="--c:var(--c-indigo)"><b id="vDev">…</b><span>أجهزة دخلت الموقع (تقريبًا عدد الأشخاص)</span></div>
+    <div class="kpi" style="--c:var(--c-indigo)"><b id="vDev">…</b><span>أجهزة دخلت الموقع (كل جهاز مرة واحدة)</span></div>
     <div class="kpi" style="--c:var(--c-green)"><b id="vSes">…</b><span>مرات الدخول للموقع</span></div>
     <div class="kpi" style="--c:var(--c-sun)"><b id="vPg">…</b><span>صفحات انفتحت</span></div>
     <div class="kpi" style="--c:var(--c-coral)"><b id="vDay">…</b><span>أجهزة دخلت اليوم</span></div>
@@ -77,7 +77,7 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 
 <section class="block">
   <h2>أطلق حدثًا للموقع 🌍</h2>
-  <p class="srcnote">اكتب جملة واختر شكلها، ثم أطلقها. تظهر لكل زائر مرة واحدة، وتصل حتى لمن يفتح الموقع في هذه اللحظة.</p>
+  <p class="srcnote">اكتب جملة واختر شكلها، ثم أطلقها. تظهر لكل زائر كلما دخل الموقع، وتصل حتى لمن يفتح الموقع في هذه اللحظة.</p>
   <div id="evBox"></div>
 </section>
 
@@ -115,7 +115,7 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 </div>
 
 <script src="tm.js"></script>
-<script src="event.js?v=2"></script>
+<script src="event.js?v=3"></script>
 <script src="event-admin.js?v=2"></script>
 <script>
 (function(){
@@ -140,10 +140,11 @@ var PG={login:"الدخول",feedback:"بلّغ عن خطأ",profile:"لوحتي
 function pageName(k){if(PG[k])return PG[k];var t=TM.TOOLS.filter(function(x){return x.f===k+".html"})[0];if(!t)return k;return t.t+(/^ar2-/.test(k)?" (عربي 2)":/^isl2-/.test(k)?" (إسلامية 2)":/^isl-/.test(k)?" (إسلامية 1)":"")}
 function bars(el,rows){el.innerHTML="";var mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat(1));rows.forEach(function(r){var d=document.createElement("div");d.className="vbar";d.innerHTML="<span></span><div><i></i></div><b></b>";d.querySelector("span").textContent=r[0];d.querySelector("i").style.width=(r[1]/mx*100)+"%";d.querySelector("b").textContent=r[1];el.appendChild(d)})}
 function loadVisits(){TM.cloud.db.collection("stats").get().then(function(q){
- var D={},T={v:0,s:0,n:0},P={},first="";q.docs.forEach(function(d){var x=d.data()||{};D[d.id]=x;if(!first||d.id<first)first=d.id;["v","s","n"].forEach(function(f){T[f]+=Number(x[f])||0});var p=x.p||{};Object.keys(p).forEach(function(k){P[k]=(P[k]||0)+(Number(p[k])||0)})});
+ var D={},T={v:0,s:0,n:0},P={},first="",dev=0,dFirst="";q.docs.forEach(function(d){var x=d.data()||{};D[d.id]=x;if(!first||d.id<first)first=d.id;["v","s","n"].forEach(function(f){T[f]+=Number(x[f])||0});var p=x.p||{};Object.keys(p).forEach(function(k){if(k==="x-device"){dev+=Number(p[k])||0;if(!dFirst||d.id<dFirst)dFirst=d.id;return}P[k]=(P[k]||0)+(Number(p[k])||0)})});
+ var dt=function(k){return new Date(k+"T12:00:00Z").toLocaleDateString("ar-OM",{day:"numeric",month:"long",year:"numeric"})};
  var day=function(i){return new Date(Date.now()+4*36e5-i*864e5).toISOString().slice(0,10)},t=D[day(0)]||{};
- $("vDev").textContent=T.n;$("vSes").textContent=T.s;$("vPg").textContent=T.v;$("vDay").textContent=Number(t.u)||0;
- $("vNote").textContent=first?"العدّ بدأ من "+new Date(first+"T12:00:00Z").toLocaleDateString("ar-OM",{day:"numeric",month:"long",year:"numeric"})+". زياراتك أنت كمدير ما تنحسب.":"ما فيه زيارات مسجّلة للحين. العدّ يبدأ من أول زائر.";
+ $("vDev").textContent=dev;$("vSes").textContent=T.s;$("vPg").textContent=T.v-dev;$("vDay").textContent=Number(t.u)||0;
+ $("vNote").textContent=first?"الزيارات والصفحات محسوبة من "+dt(first)+". عدد الأجهزة بدأ من جديد"+(dFirst?" من "+dt(dFirst):"")+"، وكل جهاز ينحسب أول ما يرجع يدخل الموقع، مرة واحدة فقط."+(T.n?" العدّاد القديم وصل "+T.n+" وكان يكرر بعض الأجهزة.":"")+" اللي يمسح بيانات متصفحه أو يدخل من متصفح ثاني ينحسب جهازًا جديدًا. زياراتك أنت كمدير ما تنحسب.":"ما فيه زيارات مسجّلة للحين. العدّ يبدأ من أول زائر.";
  var R=[];for(var i=0;i<14;i++){var k=day(i);if(first&&k>=first)R.push([i===0?"اليوم":i===1?"أمس":new Date(k+"T12:00:00Z").toLocaleDateString("ar-OM",{weekday:"short",day:"numeric",month:"short"}),Number((D[k]||{}).s)||0])}bars($("vDays"),R);
  bars($("vPages"),Object.keys(P).map(function(k){return [pageName(k),P[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,12));
  }).catch(function(){["vDev","vSes","vPg","vDay"].forEach(function(i){$(i).textContent="—"});$("vNote").textContent="ما قدرنا نقرأ الزيارات."})}

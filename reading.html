@@ -220,8 +220,8 @@ details.try .self button[aria-pressed="true"].n{background:var(--bad-soft);color
       s.innerHTML='<button type="button" class="y" aria-pressed="false">✓ أصبت</button><button type="button" class="n" aria-pressed="false">✗ أخطأت</button>';
       ans.appendChild(s);
       var y=s.children[0],n=s.children[1];
-      y.onclick=function(){res[i]=true;y.setAttribute('aria-pressed','true');n.setAttribute('aria-pressed','false');upd();window.TM&&TM.correct('read:'+key+':'+i,3,y);var all=true;for(var q=0;q<items.length;q++)if(!res[q])all=false;if(all&&window.TM){TM.sound.win();TM.confetti(120)}};
-      n.onclick=function(){res[i]=false;n.setAttribute('aria-pressed','true');y.setAttribute('aria-pressed','false');upd();window.TM&&TM.wrong(n);};
+      y.onclick=function(){res[i]=true;y.setAttribute('aria-pressed','true');n.setAttribute('aria-pressed','false');upd();window.TM&&TM.correct('read:'+key+':'+i,3,y,'selfGood');var all=true;for(var q=0;q<items.length;q++)if(!res[q])all=false;if(all&&window.TM){TM.sound.win();TM.confetti(120)}};
+      n.onclick=function(){res[i]=false;n.setAttribute('aria-pressed','true');y.setAttribute('aria-pressed','false');upd();window.TM&&TM.wrong(n,'selfBad');};
     });
   });
 })();

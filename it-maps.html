@@ -168,7 +168,7 @@ $("view").addEventListener("click",function(ev){
     var on=!!DONE[d.done],n=map(d.done).l;
     b.setAttribute("aria-pressed",on);b.textContent=on?"✓ حفظتها":"حفظتها";
     var s=$("view").querySelector('[data-l="'+n+'"] small');if(s)s.textContent=ofM(n);
-    if(on&&ofL(n).every(function(m){return DONE[m.id]})&&window.TM&&TM.complete)TM.complete("it:maps:"+n,15,"أحسنت، حفظت كل خرائط الدرس",b);
+    if(on&&window.TM){if(ofL(n).every(function(m){return DONE[m.id]}))TM.complete("it:maps:"+n,15,TM.phrase("memoAll")||"أحسنت، حفظت كل خرائط الدرس",b);else TM.correct("it:map:"+d.done,5,b,"memo")}
   }else if(b.classList.contains("nd")){
     var t=b.querySelector("template");if(!t)return;
     var x=b.querySelector(".tx");x.innerHTML=t.innerHTML;x.classList.remove("hid");t.remove();b.setAttribute("aria-expanded","true");
