@@ -137,7 +137,7 @@ var q=new URLSearchParams(location.search),from=TM.LS.get("tm.from",null),ff=q.g
 if(sk)pickSubj(sk,ff,false);
 var s=TM.Auth.current();if(s&&!s.admin)$("name").value=s.user;
 function text(){return "🐞 بلاغ — طريق المئة\nالمكان: "+whereTxt()+($("desc").value.trim()?"\nالملاحظة: "+$("desc").value.trim():"")+($("name").value.trim()?"\nالاسم: "+$("name").value.trim():"")+(img?"\n📷 مرفق صورة (أرسلها مع البلاغ)":"")+"\nالتاريخ: "+new Date().toLocaleDateString("ar-OM");}
-function fail(m,el){$("err").className="msg bad";$("err").textContent=m;$("err").hidden=false;TM.wrong(el||$("err"));(el||$("err")).scrollIntoView({behavior:"smooth",block:"center"});return false}
+function fail(m,el){$("err").className="msg bad";$("err").textContent=m;$("err").hidden=false;TM.sound.wrong();(el||$("err")).scrollIntoView({behavior:"smooth",block:"center"});return false}
 function valid(){$("desc").value=TM.clean($("desc").value,2000);$("name").value=TM.clean($("name").value,40);
  if(!subj)return fail("اختر المادة أول 👆",$("st1"));
  if(!subj.gen&&!lesTxt()&&!pageTxt())return fail("اختر الدرس أو الأداة اللي فيها الخطأ 👆",$("st2"));

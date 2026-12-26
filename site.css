@@ -249,7 +249,7 @@ footer.site{color:var(--muted);font-size:.85rem;padding-block:8px 90px;border-to
 .tm-fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 14px;background:var(--ink);color:var(--paper);box-shadow:var(--shadow);cursor:pointer;text-decoration:none;display:flex;gap:6px;align-items:center;font-size:.88rem}
 .tm-fab:hover{transform:translateY(-2px)}
 
-.tm-toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center;animation:tmPop .35s cubic-bezier(.2,1.4,.4,1)}
+.tm-toast{position:fixed;left:50%;width:max-content;box-sizing:border-box;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:22px;line-height:1.7;font-weight:700;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center;animation:tmPop .35s cubic-bezier(.2,1.4,.4,1)}
 .tm-letter{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:45;width:min(440px,calc(100% - 32px));box-sizing:border-box;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);display:grid;gap:10px}
 .tm-letter .t{font-size:1.08rem}
 .tm-letter p{margin:0;line-height:1.9;white-space:pre-line}

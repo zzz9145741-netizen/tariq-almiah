@@ -231,10 +231,23 @@ function addXP(n,el){var p=Prog.load(),before=levelOf(p.xp).n,d=today();
  var ks=Object.keys(p.days).sort();while(ks.length>60){delete p.days[ks.shift()]}
  Prog.save(p);if(el)fly("+"+n+" ✨",el);chip();
  if(!p.badges.first)badge("first");if(p.streak>=3)badge("streak3");if(p.streak>=7)badge("streak7");if(p.xp>=500)badge("xp500");if(p.xp>=1000)badge("xp1000");
- var after=levelOf(p.xp);if(after.n>before){setTimeout(function(){toast(pick(LINES.level)+" · "+after.name,"lvl");SND.level();confetti(160)},300)}
+ var after=levelOf(p.xp);if(after.n>before){setTimeout(function(){toast(pickFresh("level",LINES.level)+" · "+after.name,"lvl");SND.level();confetti(160)},300)}
  return p}
 // حد للتكرار السريع (مثل إرسال البلاغات)
 function rate(k,ms){var t=LS.get("tm.rate."+k,0);if(Date.now()-t<ms)return Math.ceil((ms-(Date.now()-t))/1000);LS.set("tm.rate."+k,Date.now());return 0}
+
+/* ---------- عبارات التشجيع: تُختار حسب حال الطالب، لا عشوائيًّا فقط ---------- */
+function say(cat,fb){var a=PH()[cat];return a&&a.length?pickFresh(cat,a):pickFresh(fb,LINES[fb])}
+function sayMs(m){return Math.min(5500,Math.max(2600,1400+m.length*55))}
+function cheer(goal){var run=num(SS.get("tm.run",0))+1,miss=num(SS.get("tm.miss",0)),d=today(),first=LS.get("tm.first","")!==d,m;SS.set("tm.run",run);SS.set("tm.miss",0);if(first)LS.set("tm.first",d);
+ if(goal)m=say("goal","good");
+ else if(run===3||run===5||run===10)m=say("run"+run,"good");
+ else if(run>=20&&run%10===0)m=run+" متتالية! "+say("run20","good");
+ else if(miss>=2)m=say("back","good");
+ else if(first)m=say("first","good");
+ else m=say("good","good");
+ toast(m,"good",sayMs(m));if(run>=10&&run%10===0)confetti(90)}
+function soothe(){var miss=num(SS.get("tm.miss",0))+1,m;SS.set("tm.run",0);SS.set("tm.miss",miss);m=say(miss%3===0?"bad3":"bad","bad");toast(m,"bad",sayMs(m))}
 
 /* ---------- واجهة برمجية للصفحات ---------- */
 var TM={
@@ -242,8 +255,8 @@ var TM={
  sound:SND,confetti:confetti,toast:toast,letterCard:letterCard,reportBox:reportBox,lines:LINES,pick:pick,phrase:function(cat){var a=PH()[cat];return a?pickFresh(cat,a):null},
  isMuted:function(){return muted},
  setMuted:function(v){muted=!!v;LS.set("tm.muted",muted);chip()},
- correct:function(key,xp,el){SND.correct();fx(el,"tm-glow");var p=Prog.load();if(key&&p.done[key]){toast(pickFresh("good",LINES.good),"good");return}if(key){p.done[key]=1;Prog.save(p)}addXP(xp||5,el);toast(pickFresh("good",LINES.good),"good")},
- wrong:function(el){SND.wrong();fx(el,"tm-shake");toast(pickFresh("bad",LINES.bad),"bad")},
+ correct:function(key,xp,el){SND.correct();fx(el,"tm-glow");var p=Prog.load();if(key&&p.done[key]){cheer();return}if(key){p.done[key]=1;Prog.save(p)}var d=today(),aim=p.daily||60,was=p.days[d]||0,now=addXP(xp||5,el).days[d]||0;cheer(was<aim&&now>=aim)},
+ wrong:function(el){SND.wrong();fx(el,"tm-shake");soothe()},
  complete:function(key,xp,msg,el){var p=Prog.load();if(p.done[key]){toast(msg||pick(LINES.good),"good");SND.correct();return false}p.done[key]=1;Prog.save(p);addXP(xp||20,el);SND.win();confetti(120);toast(msg||pick(LINES.good),"good");return true},
  isDone:function(key){return !!Prog.load().done[key]},
  best:function(key,score){var p=Prog.load();if(num(score)>(p.best[key]||0)){p.best[key]=num(score);Prog.save(p);return true}return false},
@@ -294,7 +307,7 @@ function mottos(){var ph=PH();if(!ph.dhikr)return;var toolTips=(ph.tool||{})[KEY
   else{cat=toolTips&&Math.random()<.6?"tooltip":pick(["tips","exam","proverb"])}
   if(cat==="tooltip"){m=[pick(toolTips),"نصيحة لهذه الأداة"]}else{m=pickFresh(cat,ph[cat])}
   render(el,m,"m-"+cat)});}
-function greet(){var d=today();if(LS.get("tm.greeted","")===d)return;LS.set("tm.greeted",d);var ph=PH();if(!ph.morning)return;setTimeout(function(){var nm=session&&!session.admin?" يا "+session.user:"";toast(pick(ph[timeCat()])+(nm?" ·"+nm:""),"",4200);SND.chime()},900)}
+function greet(){var d=today();if(LS.get("tm.greeted","")===d)return;LS.set("tm.greeted",d);var ph=PH();if(!ph.morning)return;var p=Prog.load(),gap=p.last?Math.round((new Date(d)-new Date(p.last))/864e5):0,cat=gap>=4&&ph.missed?"missed":gap===1&&p.streak>=2&&ph.days&&Math.random()<.5?"days":timeCat(),m=pick(ph[cat]);setTimeout(function(){var nm=session&&!session.admin?" يا "+session.user:"";toast(m+(nm?" ·"+nm:""),"",Math.max(4200,sayMs(m)));SND.chime()},900)}
 // تذكير بالاستراحة كل 25 دقيقة من المذاكرة الفعلية
 function breaks(){var t=SS.get("tm.active",0),last=Date.now();setInterval(function(){if(document.hidden)return;t+=30;SS.set("tm.active",t);if(t>0&&t%(25*60)===0){var w=TM.phrase("wellbeing");if(w){toast(w[0],"",6000);SND.chime()}}},30000)}
 
@@ -338,7 +351,9 @@ function lettersOf(v,vid){var out=[],patch={},m=v&&v.thanks;if(!v)return null;
  if(m&&m.text&&!m.seen&&LS.get("tm.thx."+vid,0)!==m.at){out.push(m);patch["thanks.seen"]=Date.now();LS.set("tm.thx."+vid,m.at)}
  var told=Math.max(stamp(v.toldAt),stamp(LS.get("tm.told."+vid,0))),fx=(v.reports||[]).filter(function(r){return r.status==="done"&&stamp(r.fixedAt)>told});
  if(fx.length){var top=Math.max.apply(null,fx.map(function(r){return stamp(r.fixedAt)})),names=[];fx.forEach(function(r){var w=String(r.where||r.lesson||r.subject||"").trim();if(w&&names.indexOf(w)<0)names.push(w)});
-  out.push({title:fx.length>1?"تم حل ملاحظاتك ✅":"تم حل ملاحظتك ✅",text:(fx.length>1?"راجعنا بلاغاتك وحليناها":"راجعنا بلاغك وحليناه")+(names.length?":\n"+names.slice(0,4).map(function(w){return "• "+w}).join("\n"):".")+"\nشكرًا لك، ملاحظتك أفادت كل الطلاب 🤍"});patch.toldAt=top;LS.set("tm.told."+vid,top)}
+  var rep=fx.map(function(r){return String(r.reply||"").trim().slice(0,300)}).filter(Boolean).join("\n");
+  if(rep&&fx.length===1)out.push({title:"وصلك رد على بلاغك ✅",text:rep+"\nشكرًا لك، ملاحظتك أفادت كل الطلاب 🤍"});
+  else out.push({title:fx.length>1?"تم حل ملاحظاتك ✅":"تم حل ملاحظتك ✅",text:(rep?rep+"\n":"")+(fx.length>1?"راجعنا بلاغاتك وحليناها":"راجعنا بلاغك وحليناه")+(names.length?":\n"+names.slice(0,4).map(function(w){return "• "+w}).join("\n"):".")+"\nشكرًا لك، ملاحظتك أفادت كل الطلاب 🤍"});patch.toldAt=top;LS.set("tm.told."+vid,top)}
  return out.length?{list:out,patch:patch}:null}
 function whenSeen(){return new Promise(function(res){if(!document.hidden)return res();document.addEventListener("visibilitychange",function f(){if(!document.hidden){document.removeEventListener("visibilitychange",f);res()}})})}
 function letter(){if(KEY==="login"||KEY==="admin")return;
