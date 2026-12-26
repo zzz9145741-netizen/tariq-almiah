@@ -115,8 +115,8 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 </div>
 
 <script src="tm.js"></script>
-<script src="event.js?v=1"></script>
-<script src="event-admin.js?v=1"></script>
+<script src="event.js?v=2"></script>
+<script src="event-admin.js?v=2"></script>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
@@ -135,7 +135,7 @@ TM.cloud.ready.then(function(c){
  if((c.user||c.fb)&&!c.admin){$("main").hidden=true;$("gate").hidden=false;$("gate").querySelector("p").textContent="هذه اللوحة لصاحب الموقع فقط. سجّل الدخول بحساب المدير.";$("cloudSt").hidden=true;return}
  if(!c.db){$("cloudSt").className="srcnote ana";$("cloudSt").textContent="قاعدة البيانات غير متصلة. تأكد من الاتصال بالإنترنت ومن ملف إعدادات Firebase.";return}
  $("cloudSt").textContent=c.write===false?"متصل بقاعدة البيانات (قراءة فقط في هذا العرض).":"متصل بقاعدة البيانات ✅";
- TM_EVENT_ADMIN($("evBox"),c.db);loadVisits();loadReps();loadStudents();});
+ try{TM_EVENT_ADMIN($("evBox"),c.db)}catch(e){$("evBox").textContent="ما اشتغل قسم الأحداث. حدّث الصفحة وجرّب مرة ثانية."}loadVisits();loadReps();loadStudents();});
 var PG={login:"الدخول",feedback:"بلّغ عن خطأ",profile:"لوحتي","text-adi":"نص: أرقت لمكفهر","text-banat":"نص: بانت سعاد","text-buruj":"نص: سورة البروج","text-hassan":"نص: عفت ذات الأصابع","text-nabigha":"نص: أتاني أبيت اللعن","text-saffat":"نص: إبراهيم الخليل","text-safina":"نص: القائم على حدود الله","text-tahur":"نص: الطهور شطر الإيمان"};
 function pageName(k){if(PG[k])return PG[k];var t=TM.TOOLS.filter(function(x){return x.f===k+".html"})[0];if(!t)return k;return t.t+(/^ar2-/.test(k)?" (عربي 2)":/^isl2-/.test(k)?" (إسلامية 2)":/^isl-/.test(k)?" (إسلامية 1)":"")}
 function bars(el,rows){el.innerHTML="";var mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat(1));rows.forEach(function(r){var d=document.createElement("div");d.className="vbar";d.innerHTML="<span></span><div><i></i></div><b></b>";d.querySelector("span").textContent=r[0];d.querySelector("i").style.width=(r[1]/mx*100)+"%";d.querySelector("b").textContent=r[1];el.appendChild(d)})}

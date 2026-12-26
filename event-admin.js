@@ -8,7 +8,7 @@ root.innerHTML='<form class="panel evf" autocomplete="off"><p class="srcnote" id
  '<div class="evg"><label class="evl"><span>عنوان صغير فوقها (اختياري)</span><input type="text" id="evHd" maxlength="90" placeholder="إلى كل طالب في طريق المئة"></label><label class="evl"><span>كلمة الزر (اختياري)</span><input type="text" id="evBt" maxlength="30" placeholder="بسم الله"></label>'+
  '<label class="evl"><span>عدّ تنازلي إلى (اختياري)</span><input type="datetime-local" id="evUn"></label><label class="evl"><span>يبقى ظاهرًا للزوار الجدد</span><select id="evEx"><option value="1">يومًا واحدًا</option><option value="3">3 أيام</option><option value="7" selected>أسبوعًا</option><option value="30">شهرًا</option><option value="0">حتى أوقفه</option></select></label></div>'+
  '<div class="row"><button class="btn" type="submit" id="evGo">أطلقه للجميع 🚀</button><button class="btn ghost" type="button" id="evTry">شاهده قبل الإطلاق</button><button class="btn ghost" type="button" id="evIdea">اقترح جملة</button><button class="btn ghost" type="button" id="evOff">أوقف الحدث الحالي</button></div><p class="st" id="evMsg" role="status"></p></form>';
-var $=function(i){return root.querySelector("#"+i)},ref=db.doc("config/event"),last=-1;
+var $=function(i){return root.querySelector("#"+i)},ref=db.collection("config").doc("event"),last=-1;
 function say(t,c){$("evMsg").textContent=t;$("evMsg").className="st "+(c||"")}
 function read(){var tx=$("evTx").value.trim();if(!tx){say("اكتب الجملة أولًا.","bad");$("evTx").focus();return null}
  var un=$("evUn").value?new Date($("evUn").value).getTime():0,d=Number($("evEx").value),now=Date.now();if(un&&un<=now){say("وقت العدّ التنازلي مضى، اختر وقتًا قادمًا.","bad");$("evUn").focus();return null}
