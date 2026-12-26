@@ -7,6 +7,9 @@ var BASE={id:"finals-2026-12",type:"dawn",head:"إلى كل طالب في طري
 var TYPES={dawn:"شروق عالمي",night:"ليلة روحانية",fire:"ألعاب نارية",ember:"جمر الهمّة",rain:"غيث",strip:"شريط إعلان"};
 var CSS='.tm-ev{--ac:#ffd98a;--on:#241503;position:fixed;inset:0;z-index:200;overflow:auto;background:#050b18;color:#f6f1e4;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;text-align:center;direction:rtl;outline:0;animation:evIn .6s ease both}'+
 '.tm-ev.night{--ac:#f3e2a4;--on:#0c2419}.tm-ev.ember{--ac:#ffbd7a;--on:#2a0d02}.tm-ev.rain{--ac:#b5e6ff;--on:#04203a}'+
+'.tm-ev.now{animation:none}.tm-ev.now .sky{animation:evIn .9s ease both}'+
+'.tm-ev.wait .a{animation-play-state:paused}.tm-ev.wait .in{pointer-events:none}'+
+'.tm-ev .tap{position:fixed;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);font-size:1.25rem;font-weight:700;color:var(--ac);pointer-events:none;animation:evIn .7s ease both}'+
 '.tm-ev.out{opacity:0;transition:opacity .5s}'+
 '.tm-ev .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(120% 70% at 50% 108%,#8a4a1c 0,#3b2a3a 34%,#0d1a33 64%,#050b18 100%)}'+
 '.tm-ev.night .sky{background:linear-gradient(#04110f,#0a2b27 62%,#1d5547)}'+
@@ -71,14 +74,16 @@ function boom(x,out,t){tone(x,out,t,{f:120,f2:38,v:.4,a:.006,l:.55});hiss(x,out,
 /* صوت ظهور السطر: هبّة ثم نبضة خفيفة، والسطر الأخير أقوى وأعمق */
 function word(x,out,t,top){hiss(x,out,t,{f:350,f2:top?3200:2200,q:.9,v:top?.34:.22,a:.28,l:top?.95:.7});tone(x,out,t+.3,{f:top?95:140,f2:top?42:75,v:top?.5:.2,a:.012,l:top?1.3:.4});if(top)[880,1320,1760].forEach(function(f,i){tone(x,out,t+.36+i*.07,{f:f,v:.045,a:.02,l:1.5})})}
 function muted(){return !!(window.TM&&TM.LS.get("tm.muted",false))}
-/* يبدأ وحده مع المشهد. وإن منعه المتصفح قبل أول لمسة، يبدأ مع أول لمسة أو ضغطة في أي مكان */
-function Sound(type,cues){var out=null,timer=0,wait=0,upto=0,storm=0,t0=performance.now(),dead=false;
+/* go() تبدأ ظهور الكلام (إن لم يبدأ) وتعيد لحظة بدايته: الكلام والصوت على ساعة واحدة.
+   lead: الضربة تأتي بعد الهبّة بقليل، فنقدّم الصوت ليقع مع ظهور السطر.
+   يبدأ وحده مع المشهد. وإن منعه المتصفح قبل أول لمسة، يبدأ مع أول لمسة أو ضغطة في أي مكان */
+function Sound(type,cues,go){var out=null,timer=0,upto=0,storm=0,dead=false;
  var EV=["pointerdown","pointerup","touchend","click","keydown"];
  function touch(){on()}
  function hands(add){EV.forEach(function(n){document[add?"addEventListener":"removeEventListener"](n,touch,true)})}
- function begin(){if(dead||out||muted()||!AX||AX.state!=="running")return;var t=AX.currentTime+.04,late=(performance.now()-t0)/1e3,lim=AX.createDynamicsCompressor();
+ function begin(){if(dead||out||muted()||!AX||AX.state!=="running")return;var t=AX.currentTime+.04,late=(performance.now()-go())/1e3,lead=.24+Math.min(.25,AX.outputLatency||AX.baseLatency||0),lim=AX.createDynamicsCompressor();
   out=AX.createGain();out.gain.value=.85;out.connect(lim);lim.connect(AX.destination);out.lim=lim;base(AX,out,type,t);upto=t;if(type==="rain")thunder(AX,out,t+.2);storm=t+13;
-  cues.forEach(function(c,i){if(c>=late-.05)word(AX,out,t+Math.max(0,c-late),i===cues.length-1)});fill();timer=setInterval(fill,700);hands(false)}
+  cues.forEach(function(c,i){if(c>=late-.05)word(AX,out,t+Math.max(0,c-late-lead),i===cues.length-1)});fill();timer=setInterval(fill,700);hands(false)}
  function fill(){var now=AX.currentTime;if(upto<now)upto=now+.05;if(now+2>upto){sprinkle(AX,out,type,upto,now+2);upto=now+2}if(type==="rain"&&now>storm){thunder(AX,out,now+.1);storm=now+12+RN()*9}}
  function off(){clearInterval(timer);if(!out)return;var o=out;out=null;o.gain.setTargetAtTime(0,AX.currentTime,.15);setTimeout(function(){o.disconnect();o.lim.disconnect()},900)}
  function on(){if(muted()||dead)return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AX=AX||new C();if(AX.state==="running")begin();else AX.resume().then(begin,function(){})}catch(e){}}
@@ -113,11 +118,16 @@ function show(e,mark){mark=mark||function(){};if(e.type==="strip"){strip(e,mark)
  var u=e.days&&dayList(e.days);if(u){u.style.setProperty("--d",(at+=.7)+"s");box.appendChild(u)}
  if(e.until>Date.now()){var k=countdown(e.until);k.style.setProperty("--d",(at+=.5)+"s");box.appendChild(k)}
  var b=el("button","a",e.btn||"بسم الله",at+.3);b.type="button";b.setAttribute("data-snd","none");box.appendChild(b);
- var fx;
- document.body.appendChild(d);var root=document.documentElement,ov=root.style.overflow,back=document.activeElement,shut=false;root.style.overflow="hidden";fx=Sound(e.type,calm?[.1]:cues);paint(c,e.type,fx.burst);d.focus({preventScroll:true});
+ var fx,t0=0,tap=null,w1=0,w2=0;
+ function go(){if(!t0){t0=performance.now();clearTimeout(w1);clearTimeout(w2);d.classList.remove("wait");if(tap)tap.remove()}return t0}
+ // الكلام ينتظر جاهزية الصوت. إن منعه المتصفح: نطلب لمسة ليبدآ معًا، وبلا لمسة يظهر الكلام وحده
+ if(calm||muted()||!(window.AudioContext||window.webkitAudioContext))go();else{d.classList.add("wait");w1=setTimeout(function(){tap=el("p","tap","المس الشاشة ✨");d.appendChild(tap);w2=setTimeout(go,7000)},600)}
+ // وراء الستارة: خلفية الحدث معتمة من أول لحظة، فلا يظهر الموقع من خلالها
+ if(document.documentElement.classList.contains("tm-gate"))d.classList.add("now");document.body.appendChild(d);if(window.TM_GATE)TM_GATE.lift();var root=document.documentElement,ov=root.style.overflow,back=document.activeElement,shut=false;root.style.overflow="hidden";fx=Sound(e.type,calm?[.1]:cues,go);paint(c,e.type,fx.burst);d.focus({preventScroll:true});
  function key(v){if(v.key==="Escape")close();else if(v.key==="Tab"){v.preventDefault();b.focus()}}
- function close(){if(shut)return;shut=true;fx.end();mark();document.removeEventListener("keydown",key);root.style.overflow=ov;d.classList.add("out");cheer();setTimeout(function(){d.remove();if(back&&back.focus)back.focus({preventScroll:true});done()},520)}
- b.onclick=close;document.addEventListener("keydown",key)})}
+ function close(){if(shut)return;shut=true;go();fx.end();mark();document.removeEventListener("keydown",key);root.style.overflow=ov;d.classList.add("out");cheer();setTimeout(function(){d.remove();if(back&&back.focus)back.focus({preventScroll:true});done()},520)}
+ // لمسة البداية نفسها لا تضغط الزر وهو لم يظهر بعد
+ b.onclick=function(){if(calm||t0&&performance.now()-t0>(at+.3)*1e3)close()};document.addEventListener("keydown",key)})}
 function clean(v){if(!v||v.on!==true||!v.id)return null;var n=function(k){k=Number(k);return isFinite(k)&&k>0?k:0},t=function(k,m){return String(k||"").trim().slice(0,m)};
  var e={id:t(v.id,40),type:TYPES.hasOwnProperty(v.type)?v.type:"dawn",head:t(v.head,90),text:t(v.text,300),btn:t(v.btn,30),until:n(v.until),exp:n(v.exp)};return e.text?e:null}
 /* ---- المتابعة: ما الحدث الحالي؟ وهل شاهده في هذه الزيارة؟ ---- */
@@ -127,12 +137,14 @@ function alive(){var n=Date.now(),l=Number(SS().get("tm.evt",0))||0,back=l>0&&n-
 function seen(id){var a=SS().get("tm.events",[]);return Array.isArray(a)&&a.indexOf(id)>=0}
 function mark(id){var a=SS().get("tm.events",[]);if(!Array.isArray(a))a=[];if(a.indexOf(id)<0)a.push(id);SS().set("tm.events",a.slice(-30))}
 function visible(){return new Promise(function(r){if(!document.hidden)return r();document.addEventListener("visibilitychange",function f(){if(!document.hidden){document.removeEventListener("visibilitychange",f);r()}})})}
-function offer(){queue=queue.then(visible).then(function(){var e=cur;if(!e||seen(e.id)||(e.exp&&e.exp<Date.now()))return;return show(e,function(){mark(e.id)})}).catch(function(){});return queue}
+function lift(){if(window.TM_GATE)TM_GATE.lift()}
+function offer(){queue=queue.then(visible).then(function(){var e=cur;if(!e||seen(e.id)||(e.exp&&e.exp<Date.now()))return lift();if(e.type==="strip")lift();return show(e,function(){mark(e.id)})}).catch(function(){});return queue}
 function start(){alive();document.addEventListener("visibilitychange",function(){if(document.hidden)SS().set("tm.evt",Date.now());else if(alive()&&cur&&!document.querySelector(".tm-ev,.tm-evs"))offer()});
- return new Promise(function(res){var first=true;
- function take(v){clearTimeout(t);if(v)LS().set("tm.evc",1);cur=v?clean(v):BASE;if(!cur||cur.type!=="strip")document.querySelectorAll(".tm-evs").forEach(function(o){o.remove()});var p=offer();if(first){first=false;p.then(res)}}
+ return new Promise(function(res){var first=true,was;
+ function take(v){clearTimeout(t);var k=v?JSON.stringify([v.on,v.id,v.type,v.text]):"";if(k===was)return;was=k;if(v)LS().set("tm.evc",1);cur=v?clean(v):BASE;var f=cur&&cur.type!=="strip"&&!(cur.exp&&cur.exp<Date.now());SS().set("tm.evq",f?cur.id:"none");LS().set("tm.evl",f?"full":"none");if(!cur||cur.type!=="strip")document.querySelectorAll(".tm-evs").forEach(function(o){o.remove()});var p=offer();if(first){first=false;p.then(res)}}
  // إن تأخرت القاعدة: نعرض الافتراضي فقط لمن لم يصله أي حدث من المدير من قبل
  var t=setTimeout(function(){if(first){if(LS().get("tm.evc",0)){first=false;res()}else take(null)}},4000);
+ if(window.TM_GATE)TM_GATE.data.then(function(v){if(v!==undefined&&was===undefined)take(v)});
  TM.cloud.ready.then(function(c){if(!c||!c.fb||!c.db)return take(null);c.db.doc("config/event").onSnapshot(function(s){take(s.exists?s.data():null)},function(){if(first)take(null)})}).catch(function(){if(first)take(null)})})}
 window.TM_EVENT={start:start,show:show,clean:clean,types:TYPES,base:BASE,fx:{base:base,sprinkle:sprinkle,thunder:thunder,boom:boom,word:word}};
 })();
