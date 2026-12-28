@@ -1,12 +1,52 @@
+// القيم المختارة من قائمة أول خيار فيها هو «الكل»؛ القائمة الفارغة تعني الكل.
+window.PickVals=function(sel){return [].filter.call(sel.options,function(o,i){return i>0&&o.selected}).map(function(o){return o.value})};
+// تبديل قيمة داخل قائمة مختارات؛ إذا اكتملت كل القيم (n) رجعت فارغة، أي الكل.
+window.PickToggle=function(a,v,n){var r=a.indexOf(v)>=0?a.filter(function(x){return x!==v}):a.concat([v]);return r.length>=n?[]:r};
 // أزرار اختيار بدل القائمة المنسدلة. القائمة الأصلية تبقى مخفية وتتزامن معها،
 // فكل الكود الذي يقرأ .value أو يستمع لـ change يعمل كما هو.
 // الاستعمال: Pick(selectEl)  — المجموعات (optgroup) تظهر زرًّا يفتح دروسها تحته.
+// اختيار متعدد: Pick(selectEl,{multi:true}) — أول خيار في القائمة هو «الكل»، ويبقى وحده. PickVals(selectEl) يعيد القيم المختارة، و[] يعني الكل.
+// opt.parent={w:["w1","w2"]}: الخيار w يشمل w1 وw2، فلا يجتمع معهما.
 window.Pick=(function(){
 "use strict";
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function lab(t){var m=String(t).match(/^(.*?)\s*\((\d+)\)\s*$/);return m?esc(m[1])+' <small>'+m[2]+'</small>':esc(t)}
 function chip(o,cls){return '<button type="button" class="ch'+(cls?" "+cls:"")+'" role="radio" aria-checked="false" data-v="'+esc(o.value)+'">'+lab(o.textContent)+'</button>'}
-return function(sel,opt){opt=opt||{};if(sel._pick)return sel._pick;
+function bare(t){return String(t).replace(/\s*\(\d+\)\s*$/,"").replace(/^\d+\.\s*/,"")}
+function multi(sel,opt){
+ var kids=opt.parent||{},openG=null,all=function(){return sel.options[0]},first=PickVals(sel);
+ sel.multiple=true;set(first);
+ var box=document.createElement("div");box.className="chs mult";box.setAttribute("role","group");if(opt.label)box.setAttribute("aria-label",opt.label);
+ sel.hidden=true;sel.setAttribute("aria-hidden","true");sel.tabIndex=-1;sel.insertAdjacentElement("afterend",box);
+ function rest(){return [].slice.call(sel.options,1)}
+ function set(vs){ // تطبيق الاختيار: لو اكتملت كل الخيارات رجعنا إلى «الكل»
+  var on=function(v){return vs.indexOf(v)>=0},up=function(v){return Object.keys(kids).some(function(p){return on(p)&&kids[p].indexOf(v)>=0})};
+  var r=rest(),full=r.length>0&&r.every(function(o){return kids[o.value]||on(o.value)||up(o.value)});
+  r.forEach(function(o){o.selected=!full&&on(o.value)});all().selected=!r.some(function(o){return o.selected})}
+ function toggle(v){var vs=PickVals(sel),i=vs.indexOf(v);if(i>=0)vs.splice(i,1);else{
+   vs=vs.filter(function(x){return !(kids[v]&&kids[v].indexOf(x)>=0)&&!(kids[x]&&kids[x].indexOf(v)>=0)});vs.push(v)}return vs}
+ function ck(on,attr,html,cls){return '<button type="button" class="ch'+(cls?" "+cls:"")+'" role="checkbox" aria-checked="'+on+'" '+attr+'>'+(on?'<i aria-hidden="true">✓</i>':'')+html+'</button>'}
+ function draw(){var vs=PickVals(sel),has=function(o){return vs.indexOf(o.value)>=0},grouped=false,picked="",sub="";
+  var top='<div class="pg">';
+  [].forEach.call(sel.children,function(c,gi){
+   if(c.tagName!=="OPTGROUP"){var isAll=c===all(),on=isAll?!vs.length:has(c);top+=ck(on,'data-v="'+esc(c.value)+'"',lab(c.textContent));return}
+   grouped=true;var os=[].slice.call(c.children),sl=os.filter(has),whole=os.length>0&&sl.length===os.length,isOpen=openG===gi;
+   top+='<button type="button" class="ch grp'+(isOpen?' open':'')+(sl.length?' some':'')+'" aria-expanded="'+isOpen+'" data-g="'+gi+'">'+esc(c.label)+' <small>'+(sl.length?sl.length+' من '+os.length:os.length)+'</small> '+(isOpen?'▴':'▾')+'</button>';
+   if(isOpen)sub='<div class="sub" role="group" aria-label="'+esc(c.label)+'">'+(os.length>1?ck(whole,'data-w="'+gi+'"','الوحدة كاملة','whole'):'')+os.map(function(o){return ck(has(o),'data-v="'+esc(o.value)+'"',lab(o.textContent))}).join("")+'</div>';
+   if(whole&&os.length>1)picked+='<button type="button" class="tagx" data-x="'+gi+'" aria-label="إزالة '+esc(c.label)+' كاملة">'+esc(c.label)+' (كاملة) <b aria-hidden="true">✕</b></button>';
+   else picked+=sl.map(function(o){return '<button type="button" class="tagx" data-r="'+esc(o.value)+'" aria-label="إزالة '+esc(bare(o.textContent))+'">'+esc(bare(o.textContent))+' <b aria-hidden="true">✕</b></button>'}).join("")});
+  box.innerHTML=top+'</div>'+sub+(grouped&&vs.length?'<div class="picked"><span>اخترت:</span>'+picked+(vs.length>1?'<button type="button" class="tagx clr" data-c="1">مسح الكل</button>':'')+'</div>':'')}
+ function fire(vs){set(vs);draw();sel.dispatchEvent(new Event("change",{bubbles:true}))}
+ box.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset,key=["g","v","w"].filter(function(k){return d[k]!=null})[0],val=key&&d[key];
+  if(key==="g"){openG=openG===+val?null:+val;draw()}
+  else if(d.c||(key==="v"&&val===all().value)){if(!PickVals(sel).length)return;fire([])}
+  else if(key==="v")fire(toggle(val));
+  else if(d.r!=null)fire(toggle(d.r));
+  else{var vs=PickVals(sel),os=[].map.call(sel.children[+(d.w!=null?d.w:d.x)].children,function(o){return o.value}),full=os.every(function(v){return vs.indexOf(v)>=0});
+   vs=vs.filter(function(v){return os.indexOf(v)<0});fire(full?vs:vs.concat(os))}
+  var f=key&&[].filter.call(box.querySelectorAll("button"),function(x){return x.dataset[key]===val})[0]||box.querySelector("button");if(f)f.focus({preventScroll:true})});
+ var api={refresh:draw,el:box};sel._pick=api;draw();return api}
+return function(sel,opt){opt=opt||{};if(sel._pick)return sel._pick;if(opt.multi)return multi(sel,opt);
  var box=document.createElement("div");box.className="chs";box.setAttribute("role","radiogroup");
  if(opt.label)box.setAttribute("aria-label",opt.label);
  sel.hidden=true;sel.setAttribute("aria-hidden","true");sel.tabIndex=-1;

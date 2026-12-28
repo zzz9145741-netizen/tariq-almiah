@@ -12,7 +12,7 @@
 <script src="event-gate.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 <link rel="stylesheet" href="isl.css">
 <style>
 .filters{display:flex;flex-direction:column;gap:8px}
@@ -45,9 +45,9 @@ select{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--l
 
 <main>
 <section class="filters">
-  <label class="flabel" for="lesson">الدرس</label>
+  <span class="flabel">الدرس <small class="fnote">(تقدر تختار أكثر من واحد)</small></span>
   <select id="lesson"></select>
-  <span class="flabel">المهارة</span>
+  <span class="flabel">المهارة <small class="fnote">(تقدر تختار أكثر من واحد)</small></span>
   <div class="chips" id="skills"></div>
   <span class="count" id="count"></span>
 </section>
@@ -57,6 +57,7 @@ select{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--l
 <footer class="site">المصادر: امتحانات دبلوم التعليم العام والعلوم الإسلامية للعلوم الإسلامية (1) الفصل الأول ونماذج إجاباتها الرسمية (2014/2015، 2015/2016 بدوريه، 2019/2020 بدوريه، 2021/2022، 2024/2025، 2025/2026)، وامتحان 2016/2017، وكتاب العلوم الإسلامية (1). استُبعد امتحان 2020/2021 لأنه على منهج مختلف.</footer>
 </div>
 
+<script src="picker.js?v=2"></script>
 <script src="exam-print.js?v=3"></script>
 <script src="isl-lessons-data.js?v=a1"></script>
 <script src="isl-bank-data.js?v=a1"></script>
@@ -65,7 +66,8 @@ select{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--l
 var L=window.ISL_LESSONS,B=window.ISL_BANK,U=window.ISL_UNITS;
 var SK={r:"حفظ",u:"فهم",a:"تطبيق",n:"تحليل",e:"تقويم"},LV={r:"e",u:"m",a:"m",n:"h",e:"h"};
 var LVN={e:["سهلة","حفظ وتذكّر: تعريفات وأسماء ونقاط من الكتاب"],m:["متوسطة","فهم وشرح وتطبيق على مواقف من الحياة"],h:["قدرات عليا","تحليل وتعليل ودلالة واستنتاج، ورد ونقاش وتقويم"]};
-var $=function(id){return document.getElementById(id)},cur=0,sk="all";
+var $=function(id){return document.getElementById(id)},cur=[],sk=[];
+function inL(q){return !cur.length||cur.indexOf(q.l)>=0}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function srcTag(q){if(q.w)return '<span class="sw w">نموذج الوزارة '+esc(q.src.replace(/^و\s*/,"")||q.y)+'</span>';return '<span class="sw b">الكتاب، الدرس '+q.l+'</span>'}
 // أسئلة الاختيار وصح/خطأ: خيارات تُضغط، وتظهر الإجابة بعد الاختيار
@@ -73,24 +75,25 @@ function optsOf(q){if(q.o)return {o:q.o,c:q.c};if(/^صح.خطأ/.test(q.q))retur
 function item(q){var op=optsOf(q);if(op)return '<div class="qx mc" data-c="'+op.c+'"><span class="qt">'+esc(q.q)+'</span><span class="tags"><span class="sw y">'+esc(q.y)+'</span><span class="sk">'+SK[q.s]+'</span></span><div class="opts">'+op.o.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div class="aw" hidden><p>'+esc(q.a)+'</p><span>'+srcTag(q)+'</span></div></div>';
  return '<details class="qx"><summary><span class="qt">'+esc(q.q)+'</span><span class="tags"><span class="sw y">'+esc(q.y)+'</span><span class="sk">'+SK[q.s]+'</span></span><span class="reveal">اضغط لرؤية الإجابة</span></summary><div class="aw"><p>'+esc(q.a)+'</p><span>'+srcTag(q)+'</span></div></details>'}
 // قائمة الدروس
-var sel=$("lesson");sel.innerHTML='<option value="0">كل الدروس</option>'+U.map(function(u){return '<optgroup label="'+esc(u.t)+'">'+L.filter(function(l){return l.u===u.k}).map(function(l){var c=B.filter(function(q){return q.l===l.n}).length;return '<option value="'+l.n+'">'+l.n+'. '+esc(l.t)+' ('+c+')</option>'}).join("")+'</optgroup>'}).join("");
-function chips(){var c=$("skills");c.innerHTML="";[["all","كل المهارات"]].concat(Object.keys(SK).map(function(k){return [k,SK[k]]})).forEach(function(p){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",p[0]===sk?"true":"false");var n=B.filter(function(q){return (!cur||q.l===cur)&&(p[0]==="all"||q.s===p[0])}).length;b.innerHTML=esc(p[1])+'<small>'+n+'</small>';b.onclick=function(){sk=p[0];render()};c.appendChild(b)})}
-function list(){return B.filter(function(q){return (!cur||q.l===cur)&&(sk==="all"||q.s===sk)})}
+var sel=$("lesson");sel.innerHTML='<option value="0">كل الدروس ('+B.length+')</option>'+U.map(function(u){return '<optgroup label="'+esc(u.t)+'">'+L.filter(function(l){return l.u===u.k}).map(function(l){var c=B.filter(function(q){return q.l===l.n}).length;return '<option value="'+l.n+'">'+l.n+'. '+esc(l.t)+' ('+c+')</option>'}).join("")+'</optgroup>'}).join("");
+function chips(){var c=$("skills"),sx=c.scrollLeft;c.innerHTML="";[["all","كل المهارات"]].concat(Object.keys(SK).map(function(k){return [k,SK[k]]})).forEach(function(p){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",(p[0]==="all"?!sk.length:sk.indexOf(p[0])>=0)?"true":"false");var n=B.filter(function(q){return inL(q)&&(p[0]==="all"||q.s===p[0])}).length;b.innerHTML=esc(p[1])+'<small>'+n+'</small>';b.onclick=function(){sk=p[0]==="all"?[]:PickToggle(sk,p[0],5);render()};c.appendChild(b)});c.scrollLeft=sk.length?sx:0}
+function list(){return B.filter(function(q){return inL(q)&&(!sk.length||sk.indexOf(q.s)>=0)})}
 function render(){chips();var qs=list();$("count").textContent=qs.length+" سؤالًا";var out=$("out"),h="";
- var lessons=cur?[cur]:L.map(function(l){return l.n});
+ var lessons=L.map(function(l){return l.n});
  lessons.forEach(function(n){var lq=qs.filter(function(q){return q.l===n});if(!lq.length)return;var l=L.filter(function(x){return x.n===n})[0];
   h+='<section class="block"><p class="ltitle">الدرس '+n+': '+esc(l.t)+' <a class="src" href="isl-lessons.html#l'+n+'">بطاقة الدرس</a></p>';
   ["e","m","h"].forEach(function(v){var vq=lq.filter(function(q){return LV[q.s]===v});if(!vq.length)return;h+='<div class="lv '+v+'"><h2><i></i>'+LVN[v][0]+' ('+vq.length+')</h2><p>'+LVN[v][1]+'</p><div class="qlist">'+vq.map(item).join("")+'</div></div>'});
   h+='</section>'});
  out.innerHTML=h||'<p class="srcnote">لا توجد أسئلة بهذا الاختيار.</p>'}
 $("out").addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;var box=b.closest(".mc");if(box.dataset.done)return;box.dataset.done="1";var c=+box.dataset.c,i=+b.dataset.i;box.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===c)o.classList.add("ok");else if(k===i)o.classList.add("no")});box.querySelector(".aw").hidden=false;if(window.TM)TM.sound[i===c?"correct":"wrong"]()});
-sel.onchange=function(){cur=+sel.value;try{history.replaceState(null,"",cur?"#l"+cur:location.pathname)}catch(e){}render()};
-var m=(location.hash||"").match(/^#l(\d+)$/);if(m){cur=+m[1];sel.value=String(cur)}
+sel.onchange=function(){cur=PickVals(sel).map(Number);try{history.replaceState(null,"",cur.length?"#l"+cur.join(","):location.pathname)}catch(e){}render()};
+var m=(location.hash||"").match(/^#l([\d,]+)$/);if(m){var hl=m[1].split(",");sel.multiple=true;[].forEach.call(sel.options,function(o,i){if(i)o.selected=hl.indexOf(o.value)>=0})}
+Pick(sel,{label:"الدرس",multi:true});cur=PickVals(sel).map(Number);
 render();
 function pt(q){if(q.o)return {t:"mc",q:q.q.replace(/^اختر:\s*/,""),o:q.o,c:q.c};if(/^صح.خطأ:/.test(q.q))return {t:"tf",q:q.q.replace(/^صح.خطأ:\s*/,""),c:/^صح/.test(q.a)?0:1};if(/^أكمل:/.test(q.q))return {t:"f",q:q.q.replace(/^أكمل:\s*/,"")};return {t:"es",q:q.q}}
-EXP.mount($("pr"),function(){var qs=list().map(function(q){var x=pt(q);x.a=q.a;x.m=x.t==="mc"?1:2;return x}),l=cur?L.filter(function(x){return x.n===cur})[0]:null;return {subject:"العلوم الإسلامية (1)",title:l?"أسئلة الدرس "+l.n+": "+l.t:"تجميعة أسئلة الوزارة",sub:"من اختبارات الوزارة السابقة",time:"مفتوح",total:qs.reduce(function(a,q){return a+q.m},0),note:"تجميعة للتدريب من موقع طريق المئة. الدرجات تقديرية.",sections:[["mc","أولًا: الاختيار من متعدد"],["f","ثانيًا: أكمل"],["tf","ثالثًا: صح أو خطأ"],["es","رابعًا: الأسئلة المقالية"]].map(function(g){var it=qs.filter(function(q){return q.t===g[0]});it.forEach(function(q,i){q.no=i+1});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it}}).filter(function(s){return s.items.length})}});
+EXP.mount($("pr"),function(){var qs=list().map(function(q){var x=pt(q);x.a=q.a;x.m=x.t==="mc"?1:2;return x}),cl=cur.map(function(n){return L.filter(function(x){return x.n===n})[0]});return {subject:"العلوم الإسلامية (1)",title:!cl.length?"تجميعة أسئلة الوزارة":cl.length===1?"أسئلة الدرس "+cl[0].n+": "+cl[0].t:cl.length<=3?"أسئلة: "+cl.map(function(x){return x.t}).join("، "):"أسئلة "+cl.length+(cl.length<=10?" دروس مختارة":" درسًا مختارًا"),sub:"من اختبارات الوزارة السابقة",time:"مفتوح",total:qs.reduce(function(a,q){return a+q.m},0),note:"تجميعة للتدريب من موقع طريق المئة. الدرجات تقديرية.",sections:[["mc","أولًا: الاختيار من متعدد"],["f","ثانيًا: أكمل"],["tf","ثالثًا: صح أو خطأ"],["es","رابعًا: الأسئلة المقالية"]].map(function(g){var it=qs.filter(function(q){return q.t===g[0]});it.forEach(function(q,i){q.no=i+1});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it}}).filter(function(s){return s.items.length}).map(function(s,i){s.t=s.t.replace(/^[^:]+:/,["أولًا","ثانيًا","ثالثًا","رابعًا"][i]+":");return s})}});
 // نسخة التنزيل: كل الأسئلة مع الإجابات مكشوفة
-window.islBankSheet=function(){var d=document.createElement("div");var qs=list();var lessons=cur?[cur]:L.map(function(l){return l.n});
+window.islBankSheet=function(){var d=document.createElement("div");var qs=list();var lessons=L.map(function(l){return l.n});
  lessons.forEach(function(n){var lq=qs.filter(function(q){return q.l===n});if(!lq.length)return;var l=L.filter(function(x){return x.n===n})[0];var s=document.createElement("section");s.style.marginBottom="16px";
   var t=document.createElement("h2");t.textContent="الدرس "+n+": "+l.t;t.style.cssText="font-size:18px;border-bottom:2px solid #e3e2d6;padding-bottom:4px;margin-bottom:8px";s.appendChild(t);
   ["e","m","h"].forEach(function(v){var vq=lq.filter(function(q){return LV[q.s]===v});if(!vq.length)return;var h3=document.createElement("h3");h3.textContent=LVN[v][0];h3.style.cssText="font-size:15px;color:#4d6b45;margin:8px 0 4px";s.appendChild(h3);

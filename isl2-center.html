@@ -10,7 +10,7 @@
 <script src="event-gate.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 <link rel="stylesheet" href="isl.css">
 <link rel="stylesheet" href="isl2.css">
 <style>
@@ -49,7 +49,7 @@
 <div class="tabs" id="tabs"><button data-t="bank">بنك الأسئلة</button><button data-t="mock">اختبار تجريبي</button><button data-t="finals">الاختبارات النهائية</button><button data-t="shape">شكل الاختبار</button></div>
 
 <section class="pane" data-pane="bank">
- <div class="box"><div class="flt"><div class="fld"><span class="flabel">الدرس</span><select class="sel" id="les"></select></div><div class="fld"><span class="flabel">نوع السؤال</span><select class="sel" id="typ"><option value="">كل الأنواع</option><option value="mc">اختيار من متعدد</option><option value="f">أكمل</option><option value="tf">صح أو خطأ</option><option value="es">مقالي</option></select></div><div class="fld"><span class="flabel">المهارة</span><select class="sel" id="skl"><option value="">كل المهارات</option><option value="r">حفظ وتذكّر</option><option value="u">فهم وشرح</option><option value="a">تطبيق ومواقف</option><option value="n">تحليل وتعليل واستنتاج</option><option value="e">تقويم ورد</option></select></div></div>
+ <div class="box"><div class="flt"><div class="fld"><span class="flabel">الدرس <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><select class="sel" id="les"></select></div><div class="fld"><span class="flabel">نوع السؤال <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><select class="sel" id="typ"><option value="">كل الأنواع</option><option value="mc">اختيار من متعدد</option><option value="f">أكمل</option><option value="tf">صح أو خطأ</option><option value="es">مقالي</option></select></div><div class="fld"><span class="flabel">المهارة <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><select class="sel" id="skl"><option value="">كل المهارات</option><option value="r">حفظ وتذكّر</option><option value="u">فهم وشرح</option><option value="a">تطبيق ومواقف</option><option value="n">تحليل وتعليل واستنتاج</option><option value="e">تقويم ورد</option></select></div></div>
  <div class="row sb"><span class="stat" id="cnt"></span><span class="row"><button type="button" class="btn ghost" id="quick">اختبار سريع (10)</button><button type="button" class="btn ghost" id="wrongs">أخطائي</button></span></div></div>
  <div id="bprint"></div>
  <div id="bout" class="pane"></div><div class="row"><button type="button" class="btn ghost" id="more" hidden>اعرض المزيد</button></div>
@@ -63,7 +63,7 @@
 <script src="isl2-lessons-data.js?v=a1"></script>
 <script src="isl2-exams-data.js?v=a2"></script>
 <script src="isl2.js"></script>
-<script src="picker.js"></script>
+<script src="picker.js?v=2"></script>
 <script src="exam-print.js?v=4"></script>
 <script>
 (function(){
@@ -83,16 +83,18 @@ function card(q){var d=document.createElement("div");d.className="qx mc";
  else{d=document.createElement("details");d.className="qx";d.innerHTML='<summary><span class="qt">'+esc(q.q)+'</span>'+tags(q)+'<span class="reveal">أجب أولًا، ثم اضغط لرؤية نموذج الإجابة</span></summary><div class="aw"><p>'+esc(q.a)+'</p>'+(q.n?'<p class="note" style="white-space:pre-line">تنبيه: '+esc(q.n)+'</p>':'')+'<div class="row"><button type="button" class="btn ghost" data-r="1">إجابتي صحيحة</button><button type="button" class="btn ghost" data-r="0">أخطأت</button></div></div>';
   d.querySelector(".aw .row").onclick=function(e){var b=e.target.closest("button");if(!b)return;mark(q.id,b.dataset.r==="1");this.innerHTML='<span class="kbd">'+(b.dataset.r==="1"?"✓ سُجّلت":"أُضيفت إلى أخطائك لتراجعها")+'</span>';if(window.TM){if(b.dataset.r==="1")TM.correct("isl2:q:"+q.id,1,d,"selfGood");else TM.wrong(d,"selfBad")}}}
  return d}
-function filter(){var l=+$("les").value,t=$("typ").value,s=$("skl").value;return B.filter(function(q){return (!l||q.l===l)&&(!t||q.t===t)&&(!s||q.sk===s)})}
+function lesV(){return PickVals($("les")).map(Number)}
+function lesTitle(v,all){return !v.length?all:v.length===1?"أسئلة الدرس "+v[0]+": "+lname(v[0]):v.length<=3?"أسئلة: "+v.map(lname).join("، "):"أسئلة "+v.length+(v.length<=10?" دروس مختارة":" درسًا مختارًا")}
+function filter(){var l=lesV(),t=PickVals($("typ")),s=PickVals($("skl"));return B.filter(function(q){return (!l.length||l.indexOf(q.l)>=0)&&(!t.length||t.indexOf(q.t)>=0)&&(!s.length||s.indexOf(q.sk)>=0)})}
 function draw(list,title){cur=list;shown=0;$("bout").innerHTML="";$("cnt").innerHTML='<span>'+(list.length===1?'سؤال واحد':list.length===2?'سؤالان':'<b>'+list.length+'</b> '+(list.length<=10?'أسئلة':'سؤالًا'))+(title?' · '+esc(title):'')+(quickMode&&list.length?'<small class="kbd" style="display:block">الطباعة الآن لهذه الأسئلة فقط، وليست كل أسئلة البنك.</small>':'')+'</span>'+(quickMode?'<button type="button" class="btn ghost" id="allq">اعرض كل الأسئلة</button>':'');if(quickMode)$("allq").onclick=go;more()}
-function more(){var sl=cur.slice(shown,shown+40),last=$("bout").dataset.last||"";sl.forEach(function(q){if(!+$("les").value&&!quickMode&&String(q.l)!==last){var hh=document.createElement("h2");hh.className="sech";hh.textContent="الدرس "+q.l+": "+lname(q.l);$("bout").appendChild(hh);last=String(q.l)}$("bout").appendChild(card(q))});$("bout").dataset.last=last;shown+=sl.length;$("more").hidden=shown>=cur.length;if(!cur.length)$("bout").innerHTML='<p class="srcnote">لا توجد أسئلة بهذا الاختيار.</p>'}
-function go(){quickMode=null;$("bout").dataset.last="";var f=filter();f=f.slice().sort(function(a,b){return a.l-b.l});draw(f);var l=+$("les").value;try{history.replaceState(null,"","#bank"+(l?"/"+l:""))}catch(e){}}
+function more(){var sl=cur.slice(shown,shown+40),last=$("bout").dataset.last||"";sl.forEach(function(q){if(lesV().length!==1&&!quickMode&&String(q.l)!==last){var hh=document.createElement("h2");hh.className="sech";hh.textContent="الدرس "+q.l+": "+lname(q.l);$("bout").appendChild(hh);last=String(q.l)}$("bout").appendChild(card(q))});$("bout").dataset.last=last;shown+=sl.length;$("more").hidden=shown>=cur.length;if(!cur.length)$("bout").innerHTML='<p class="srcnote">لا توجد أسئلة بهذا الاختيار.</p>'}
+function go(){quickMode=null;$("bout").dataset.last="";var f=filter();f=f.slice().sort(function(a,b){return a.l-b.l});draw(f);var l=lesV();try{history.replaceState(null,"","#bank"+(l.length?"/"+l.join(","):""))}catch(e){}}
 ["les","typ","skl"].forEach(function(k){$(k).onchange=go});$("more").onclick=more;
-$("quick").onclick=function(){var o=filter().filter(function(q){return q.t==="mc"||q.t==="tf"});if(o.length<3)o=filter();quickMode="q";draw(I2.shuffle(o).slice(0,10),"اختبار سريع");window.scrollTo(0,$("bout").offsetTop-140)};
+$("quick").onclick=function(){var a=filter(),o=PickVals($("typ")).length?a:a.filter(function(q){return q.t==="mc"||q.t==="tf"});if(o.length<3)o=a;quickMode="q";draw(I2.shuffle(o).slice(0,10),"اختبار سريع");window.scrollTo(0,$("bout").offsetTop-140)};
 $("wrongs").onclick=function(){quickMode="w";draw(B.filter(function(q){return WR[q.id]}),"أخطائي")};
 $("wrongs").textContent="أخطائي ("+Object.keys(WR).length+")";
 function shortAns(list){return list}
-EXP.mount($("bprint"),function(){var l=+$("les").value,ls=cur;return {subject:"العلوم الإسلامية (2)",title:quickMode==="w"?"أخطائي: أسئلة أخطأتُ فيها":quickMode?"اختبار سريع":l?"أسئلة الدرس "+l+": "+lname(l):"أسئلة الوزارة حسب الدروس",sub:quickMode?"أسئلة مختارة، وليست كل أسئلة البنك":"تجميعة من اختبارات الوزارة السابقة",time:"مفتوح",total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة من اختبارات الوزارة ونماذجها، للتدريب من موقع طريق المئة.",sections:[["mc","أولًا: الاختيار من متعدد"],["f","ثانيًا: أكمل"],["tf","ثالثًا: صح أو خطأ"],["es","رابعًا: الأسئلة المقالية"]].map(function(g){var it=ls.filter(function(q){return q.t===g[0]});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:q.q,t:q.t,o:q.o,c:q.c,a:q.a,m:q.m,n:q.n}})}}).filter(function(s){return s.items.length})}});
+EXP.mount($("bprint"),function(){var l=lesV(),ls=cur;return {subject:"العلوم الإسلامية (2)",title:quickMode==="w"?"أخطائي: أسئلة أخطأتُ فيها":quickMode?"اختبار سريع":lesTitle(l,"أسئلة الوزارة حسب الدروس"),sub:quickMode?"أسئلة مختارة، وليست كل أسئلة البنك":"تجميعة من اختبارات الوزارة السابقة",time:"مفتوح",total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة من اختبارات الوزارة ونماذجها، للتدريب من موقع طريق المئة.",sections:[["mc","أولًا: الاختيار من متعدد"],["f","ثانيًا: أكمل"],["tf","ثالثًا: صح أو خطأ"],["es","رابعًا: الأسئلة المقالية"]].map(function(g){var it=ls.filter(function(q){return q.t===g[0]});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:q.q,t:q.t,o:q.o,c:q.c,a:q.a,m:q.m,n:q.n}})}}).filter(function(s){return s.items.length}).map(function(s,i){s.t=s.t.replace(/^[^:]+:/,["أولًا","ثانيًا","ثالثًا","رابعًا"][i]+":");return s})}});
 
 /* ===== ورقة اختبار تفاعلية ===== */
 var timerId=null;
@@ -148,8 +150,8 @@ function shape(){var full=E.filter(function(e){return !e.part}),un={};U.forEach(
  var rows=U.map(function(u){var a=un[u.k],avg=a.reduce(function(x,y){return x+y},0)/a.length;return {t:u.t,avg:avg,l1:a[0],l2:a[2],min:Math.min.apply(0,a),max:Math.max.apply(0,a)}});
  $("shapeHost").innerHTML='<div class="box"><h2>الاختبار في دقيقة</h2><p>ثلاث ساعات، خمسة أسئلة، <b>70 درجة</b>:</p><div class="grid2"><div class="mini"><b>السؤال الأول · 28</b>موضوعي: 6 اختيار (درجة) + 6 أكمل (درجتان) + 5 صح/خطأ مع التصويب (درجتان).</div><div class="mini"><b>السؤال الثاني · 12</b>مقالي، أغلبه من العقيدة.</div><div class="mini"><b>السؤال الثالث · 10</b>مقالي، أغلبه من العقيدة والأخلاق.</div><div class="mini"><b>السؤال الرابع · 10</b>مقالي، أغلبه من الفقه.</div><div class="mini"><b>السؤال الخامس · 10</b>مقالي، أغلبه من الفقه والميراث.</div></div></div><div class="box"><h2>درجات الوحدات</h2><p class="kbd">محسوبة بندًا بندًا من '+full.length+' اختبارًا كاملًا.</p><div class="t2"><table><thead><tr><th>الوحدة</th><th class="c">المتوسط</th><th class="c">الأقل–الأعلى</th><th class="c">2025/26 د1</th><th class="c">2024/25 د1</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r.t)+'</td><td class="c"><b>'+r.avg.toFixed(1)+'</b></td><td class="c">'+r.min+'–'+r.max+'</td><td class="c">'+r.l1+'</td><td class="c">'+r.l2+'</td></tr>'}).join("")+'</tbody></table></div></div><div class="box"><h2>بنود تتكرر كل سنة</h2><ul><li>أول بند في كل سؤال مقالي: <b>تعريف أو دليل أو تعداد بدرجة واحدة</b>.</li><li>الميراث: نصيب مع التعليل (2) · تصحيح انكسار (2) · الحاجب والمحجوب (3–4) · أصل المسألة ونوع العصبة (2).</li><li>مواقف الحج والزكاة: «أرشد إلى التصرف الصحيح» أو «ما توجيهك».</li><li>العقيدة: «كيف تتمثل في حياتك»، و«استنتج من النصوص»، و«صنّف».</li></ul></div>'}
 var opened={};var initial=(location.hash||"").slice(1).split("/");
-if(initial[0]==="bank"&&+initial[1])$("les").value=String(+initial[1]);
-[["les","الدرس"],["typ","نوع السؤال"],["skl","المهارة"]].forEach(function(x){Pick($(x[0]),{label:x[1]})});
+if(initial[0]==="bank"&&initial[1]){var hl=initial[1].split(",");$("les").multiple=true;[].forEach.call($("les").options,function(o,i){if(i)o.selected=hl.indexOf(o.value)>=0});}
+[["les","الدرس"],["typ","نوع السؤال"],["skl","المهارة"]].forEach(function(x){Pick($(x[0]),{label:x[1],multi:true})});
 I2.tabs($("tabs"),function(k){if(opened[k])return;opened[k]=1;if(k==="bank")go();if(k==="mock")mockHome();if(k==="finals")finHome();if(k==="shape")shape()});
 })();
 </script>

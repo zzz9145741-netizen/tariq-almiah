@@ -321,6 +321,15 @@ img,video{max-width:100%;height:auto}
 .ch.wr{opacity:1;background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
 .ch.ans i,.ch.wr i{color:inherit}
 .chs{display:flex;flex-direction:column;gap:8px}
+.ch.some{border-color:var(--accent);color:var(--accent);font-weight:700}
+.ch.some small{color:inherit}
+.ch.whole{border-style:dashed}
+.picked{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem;color:var(--muted)}
+.tagx{font:inherit;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 11px;border-radius:10px;border:1px solid transparent;background:var(--accent-soft);color:var(--ink);cursor:pointer}
+.tagx b{color:var(--muted);font-size:.85em}
+.tagx:hover{border-color:var(--accent)}
+.tagx.clr{background:none;border-color:var(--line);color:var(--muted)}
+.fnote{font-weight:400;font-size:.92em}
 .chs .sub{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
 @media (max-width:520px){.pk,.pg{gap:5px}.pgl{display:none}.ch{min-height:36px;padding:3px 10px;font-size:.86rem;gap:4px}}
 /* تصحيح الإجابة: الصواب بجانب الخانة، وشرح الحل مرتّب */
