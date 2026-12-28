@@ -83,7 +83,7 @@
   <h1>بنك الأسئلة</h1>
   <div class="brief"><b class="t">باختصار</b>
     <p>أسئلة لكل درس بثلاثة مستويات: <span class="dot d1"></span> سهلة (تذكّر)، <span class="dot d2"></span> متوسطة (استخراج وتطبيق)، <span class="dot d3"></span> صعبة (تحليل ومقارنة ورأي). أغلبها جاء فعلًا في اختبارات الوزارة، ومكتوب بجانبه السنة ومصدر الإجابة.</p>
-    <p><b>طريقتان:</b> تصفّح الأسئلة وافتح الجواب بعد أن تحاول، أو اضغط «اختبار سريع» ليعطيك 10 أسئلة عشوائية واحدًا واحدًا.</p>
+    <p><b>طريقتان:</b> تصفّح الأسئلة وافتح الجواب بعد أن تحاول (وإذا اخترت أكثر من درس تظهر أسئلتها مخلوطة مثل الاختبار)، أو اضغط «اختبار سريع» ليعطيك 10 أسئلة عشوائية واحدًا واحدًا.</p>
   </div>
   <div class="motto" data-motto><p>أنت أقرب إلى المئة مما تظن.</p></div>
 </header>
@@ -94,6 +94,7 @@
   <span class="flabel">الدرس <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><div class="chips" id="fl"></div>
   <span class="flabel">المستوى <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><div class="chips" id="fv"></div>
   <span class="flabel">المصدر <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><div class="chips" id="fs"></div>
+  <div id="ord" style="display:flex;flex-direction:column;gap:inherit"></div>
   <div class="bar"><span class="n" id="count"></span><button type="button" class="btn" id="quizBtn">اختبار سريع (10 أسئلة)</button></div>
 </section>
 
@@ -113,7 +114,7 @@
 </div>
 
 <script src="bank-data.js?v=a1"></script>
-<script src="picker.js?v=2"></script>
+<script src="picker.js?v=4"></script>
 <script>
 // نسخة قابلة للتنزيل من بنك الأسئلة: كل الأسئلة مع إجاباتها، مرتبة حسب الدرس والمستوى
 window.bankSheet=function(){var L=window.LESSONS,B=window.BANK,VN={1:"سهل",2:"متوسط",3:"صعب"},SN={w:"الوزارة",b:"الكتاب",a:"تحليلية"};
@@ -135,11 +136,12 @@ function match(q,ign){return (ign==="l"||!fl.length||fl.indexOf(q.l)>=0)&&(ign==
 function chips(el,items,cur,set,ign){var sx=el.scrollLeft;el.innerHTML="";items.forEach(function(it){var n=B.filter(function(q){return match(q,ign)&&(it.k==="all"||it.k===0||q[ign]===it.k)}).length;var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",(it.k==="all"||it.k===0?!cur.length:cur.indexOf(it.k)>=0)?"true":"false");b.innerHTML=(it.dot?'<span class="dot d'+it.dot+'"></span>':"")+esc(it.t)+' <small>'+n+'</small>';b.onclick=function(){set(it.k==="all"||it.k===0?[]:PickToggle(cur,it.k,items.length-1));render()};el.appendChild(b);});el.scrollLeft=cur.length?sx:0}
 function tags(q){return '<div class="tags"><span class="t '+q.s+'">'+SN[q.s]+'</span>'+(q.y?'<span class="t y">جاء في '+esc(q.y)+'</span>':'')+'<span class="t l">'+esc(lname(q.l))+'</span></div>'}
 function list(){return B.filter(function(q){return match(q)})}
+var MX=MixCtl($("ord"),function(){render()});
 function render(){
  chips($("fl"),[{k:"all",t:"كل الدروس"}].concat(L.map(function(x){return{k:x.id,t:x.t}})),fl,function(k){fl=k},"l");
  chips($("fv"),[{k:0,t:"كل المستويات"},{k:1,t:"سهل",dot:1},{k:2,t:"متوسط",dot:2},{k:3,t:"صعب",dot:3}],fv,function(k){fv=k},"v");
  chips($("fs"),[{k:"all",t:"كل المصادر"},{k:"w",t:"الوزارة"},{k:"b",t:"الكتاب"},{k:"a",t:"تحليلية"}],fs,function(k){fs=k},"s");
- var qs=list();$("count").textContent=qs.length+" سؤالًا";
+ MX.show(fl.length!==1);var qs=MX.arrange(list());$("count").textContent=qs.length+" سؤالًا";
  var el=$("list");el.innerHTML="";
  if(!qs.length){el.innerHTML='<p class="srcnote">لا توجد أسئلة بهذه التصفية. جرّب مستوى أو مصدرًا آخر.</p>';return}
  qs.forEach(function(q){var d=document.createElement("details");d.className="qi";d.innerHTML='<summary><span class="dot d'+q.v+'" title="'+VN[q.v]+'"></span><span class="qt">'+esc(q.q)+'</span></summary><div class="ans"><p>'+esc(q.a)+'</p>'+tags(q)+'</div>';el.appendChild(d);});}

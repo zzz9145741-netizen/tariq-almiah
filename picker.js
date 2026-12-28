@@ -9,7 +9,9 @@ window.MixCtl=function(host,cb){var on=true;
  function draw(){host.innerHTML='<span class="flabel">ترتيب الأسئلة</span><div class="chs"><div class="pg"><span role="radiogroup" aria-label="ترتيب الأسئلة" style="display:contents">'+chip(true,"مخلوطة مثل الاختبار")+chip(false,"مرتبة حسب الدرس")+'</span>'+(on?'<button type="button" class="tagx clr" data-again="1">اخلطها من جديد</button>':'')+'</div></div>'}
  host.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var ag=b.dataset.again;if(!ag){var v=b.dataset.m==="1";if(v===on)return;on=v;draw()}cb();var f=host.querySelector(ag?"[data-again]":'[aria-checked="true"]');if(f)f.focus({preventScroll:true})});
  draw();
- var api={show:function(v){host.hidden=!v;host.style.display=v?"":"none"},mixed:function(){return on&&!host.hidden},arrange:function(a){return api.mixed()?api.shuffle(a):a},
+ var api={show:function(v){host.hidden=!v;host.style.display=v?"":"none"},mixed:function(){return on&&!host.hidden},arrange:function(a){return api.mixed()?api.spread(a):a},
+  // خلط موزّع: أسئلة كل درس (q.l) تتوزع على طول القائمة، فلا تتجمع أسئلة درس واحد وراء بعضها
+  spread:function(a){var n={},k={};a.forEach(function(q){n[q.l]=(n[q.l]||0)+1});return api.shuffle(a).map(function(q){k[q.l]=(k[q.l]||0)+1;return {q:q,p:(k[q.l]-1+Math.random())/n[q.l]}}).sort(function(x,y){return x.p-y.p}).map(function(x){return x.q})},
   shuffle:function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}};return api};
 // اسم الدرس داخل الإجابة فقط، حتى لا ينكشف قبل الحل
 window.lesOf=function(t){return '<p class="lesof" style="font-size:.86rem;color:var(--muted)">هذا السؤال من درس: <b>'+String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</b></p>'};
