@@ -46,12 +46,12 @@
 </div></header>
 <div class="wrap">
 <header class="hero"><p class="eyebrow">اللغة العربية (2) · الفصل الأول</p><h1>أداة الاختبارات</h1>
- <div class="brief"><b class="t">باختصار</b><p><b>بنك الأسئلة:</b> أسئلة اختبارات الوزارة تحت دروسها مع الإجابة. <b>الاختبار التجريبي:</b> 70 درجة بتوزيع الوزارة، يتغير كل مرة.</p></div></header>
+ <div class="brief"><b class="t">باختصار</b><p><b>بنك الأسئلة:</b> أسئلة اختبارات الوزارة مع الإجابة: اختر درسًا، أو أكثر من درس وتظهر لك أسئلتها مخلوطة مثل الاختبار. <b>الاختبار التجريبي:</b> 70 درجة بتوزيع الوزارة، يتغير كل مرة.</p></div></header>
 <main>
 <div class="tabs" id="tabs"><button data-t="bank">بنك الأسئلة</button><button data-t="mock">اختبار تجريبي</button></div>
 
 <section class="pane" data-pane="bank">
- <div class="box"><div class="flt"><div class="fld"><span class="flabel">الدرس <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><select class="sel" id="les"></select></div><div class="fld"><span class="flabel">نوع السؤال <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><select class="sel" id="typ"><option value="">كل الأنواع</option><option value="mc">اختيار من متعدد</option><option value="tf">صح أو خطأ</option><option value="es">مقالي</option></select></div></div>
+ <div class="box"><div class="flt"><div class="fld"><span class="flabel">الدرس <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><select class="sel" id="les"></select></div><div class="fld"><span class="flabel">نوع السؤال <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><select class="sel" id="typ"><option value="">كل الأنواع</option><option value="mc">اختيار من متعدد</option><option value="tf">صح أو خطأ</option><option value="es">مقالي</option></select></div><div class="fld" id="ord"></div></div>
  <div class="row sb"><span class="stat" id="cnt"></span><span class="row"><button type="button" class="btn ghost" id="quick">اختبار سريع (10)</button><button type="button" class="btn ghost" id="wrongs">أخطائي</button></span></div></div>
  <div id="bprint"></div>
  <div id="bout" class="pane"></div><div class="row"><button type="button" class="btn ghost" id="more" hidden>اعرض المزيد</button></div>
@@ -62,7 +62,7 @@
 </div>
 <script src="ar2-data.js?v=a1"></script>
 <script src="ar2.js?v=s1"></script>
-<script src="picker.js?v=2"></script>
+<script src="picker.js?v=3"></script>
 <script src="exam-print.js?v=3"></script>
 <script>
 (function(){
@@ -78,25 +78,27 @@ $("les").innerHTML='<option value="0">كل الدروس ('+B.length+')</option>'
 var cur=[],shown=0,quickMode=null;
 function mark(id,ok){if(ok){if(WR[id]){WR[id]--;if(WR[id]<=0)delete WR[id]}}else WR[id]=2;I2.set("wr",WR);$("wrongs").textContent="أخطائي ("+Object.keys(WR).length+")"}
 function tags(q){return '<span class="tags">'+q.ys.map(function(y){return '<span class="sw y">'+esc(y)+'</span>'}).join("")+(q.h?'<span class="sw h">حلّ مراجَع</span>':'<span class="sw w">نموذج الوزارة</span>')+'</span>'}
+function lo(q){return quickMode||lesV().length!==1?lesOf(lname(q.l)):""}
 function card(q){var d=document.createElement("div");d.className="qx mc";
- if(q.t==="mc"||q.t==="tf"){var op=q.t==="mc"?q.o:["صح","خطأ"];d.innerHTML=(q.p?psg(q.p):'')+'<span class="qt">'+fmt(q.q)+'</span>'+tags(q)+'<div class="opts">'+op.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+fmt(o)+'</button>'}).join("")+'</div><div class="aw" hidden><p>'+fmt(q.a)+'</p>'+(q.n?'<p class="note">'+esc(q.n)+'</p>':'')+'</div>';
+ if(q.t==="mc"||q.t==="tf"){var op=q.t==="mc"?q.o:["صح","خطأ"];d.innerHTML=(q.p?psg(q.p):'')+'<span class="qt">'+fmt(q.q)+'</span>'+tags(q)+'<div class="opts">'+op.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+fmt(o)+'</button>'}).join("")+'</div><div class="aw" hidden><p>'+fmt(q.a)+'</p>'+(q.n?'<p class="note">'+esc(q.n)+'</p>':'')+lo(q)+'</div>';
   d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b||d.dataset.done)return;d.dataset.done=1;var i=+b.dataset.i,ok=i===q.c;d.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===q.c)o.classList.add("ok");else if(k===i)o.classList.add("no")});d.querySelector(".aw").hidden=false;mark(q.id,ok);if(window.TM){if(ok)TM.correct("ar2:q:"+q.id,1,d);else TM.wrong(d)}})}
- else{d=document.createElement("div");d.className="qx";d.innerHTML=(q.p?psg(q.p):'')+'<details><summary><span class="qt">'+fmt(q.q)+'</span>'+tags(q)+'<span class="reveal">أجب أولًا، ثم اضغط لرؤية الإجابة</span></summary><div class="aw"><p>'+fmt(q.a)+'</p>'+(q.n?'<p class="note">'+esc(q.n)+'</p>':'')+'<div class="row"><button type="button" class="btn ghost" data-r="1">إجابتي صحيحة</button><button type="button" class="btn ghost" data-r="0">أخطأت</button></div></div></details>';
+ else{d=document.createElement("div");d.className="qx";d.innerHTML=(q.p?psg(q.p):'')+'<details><summary><span class="qt">'+fmt(q.q)+'</span>'+tags(q)+'<span class="reveal">أجب أولًا، ثم اضغط لرؤية الإجابة</span></summary><div class="aw"><p>'+fmt(q.a)+'</p>'+(q.n?'<p class="note">'+esc(q.n)+'</p>':'')+lo(q)+'<div class="row"><button type="button" class="btn ghost" data-r="1">إجابتي صحيحة</button><button type="button" class="btn ghost" data-r="0">أخطأت</button></div></div></details>';
   d.querySelector(".aw .row").onclick=function(e){var b=e.target.closest("button");if(!b)return;mark(q.id,b.dataset.r==="1");this.innerHTML='<span class="kbd">'+(b.dataset.r==="1"?"✓ سُجّلت":"أُضيفت إلى أخطائك لتراجعها")+'</span>';if(window.TM){if(b.dataset.r==="1")TM.correct("ar2:q:"+q.id,1,d,"selfGood");else TM.wrong(d,"selfBad")}}}
  return d}
 function lesV(){return PickVals($("les")).map(Number)}
 function lesTitle(v,all){return !v.length?all:v.length===1?"أسئلة الدرس "+v[0]+": "+lname(v[0]):v.length<=3?"أسئلة: "+v.map(lname).join("، "):"أسئلة "+v.length+(v.length<=10?" دروس مختارة":" درسًا مختارًا")}
 function filter(){var l=lesV(),t=PickVals($("typ"));return B.filter(function(q){return (!l.length||l.indexOf(q.l)>=0)&&(!t.length||t.indexOf(q.t)>=0)})}
 function draw(list,title){cur=list;shown=0;$("bout").innerHTML="";$("bout").dataset.last="";$("cnt").innerHTML='<span>'+(list.length===1?'سؤال واحد':list.length===2?'سؤالان':'<b>'+list.length+'</b> '+(list.length<=10?'أسئلة':'سؤالًا'))+(title?' · '+esc(title):'')+(quickMode&&list.length?'<small class="kbd" style="display:block">الطباعة الآن لهذه الأسئلة فقط، وليست كل أسئلة البنك.</small>':'')+'</span>'+(quickMode?'<button type="button" class="btn ghost" id="allq">اعرض كل الأسئلة</button>':'');if(quickMode)$("allq").onclick=go;more()}
-function more(){var sl=cur.slice(shown,shown+40),last=$("bout").dataset.last||"";sl.forEach(function(q){if(lesV().length!==1&&!quickMode&&String(q.l)!==last){var hh=document.createElement("h2");hh.className="sech";hh.textContent="الدرس "+q.l+": "+lname(q.l);$("bout").appendChild(hh);last=String(q.l)}$("bout").appendChild(card(q))});$("bout").dataset.last=last;shown+=sl.length;$("more").hidden=shown>=cur.length;if(!cur.length)$("bout").innerHTML='<p class="srcnote">لا توجد أسئلة بهذا الاختيار.</p>'}
-function go(){quickMode=null;draw(filter());var l=lesV();try{history.replaceState(null,"","#bank"+(l.length?"/"+l.join(","):""))}catch(e){}}
+function more(){var sl=cur.slice(shown,shown+40),last=$("bout").dataset.last||"";sl.forEach(function(q){if(lesV().length!==1&&!quickMode&&!MX.mixed()&&String(q.l)!==last){var hh=document.createElement("h2");hh.className="sech";hh.textContent="الدرس "+q.l+": "+lname(q.l);$("bout").appendChild(hh);last=String(q.l)}$("bout").appendChild(card(q))});$("bout").dataset.last=last;shown+=sl.length;$("more").hidden=shown>=cur.length;if(!cur.length)$("bout").innerHTML='<p class="srcnote">لا توجد أسئلة بهذا الاختيار.</p>'}
+var MX=MixCtl($("ord"),function(){go()});
+function go(){quickMode=null;var l=lesV();MX.show(l.length!==1);draw(MX.arrange(filter()));try{history.replaceState(null,"","#bank"+(l.length?"/"+l.join(","):""))}catch(e){}}
 ["les","typ"].forEach(function(k){$(k).onchange=go});$("more").onclick=more;
-$("quick").onclick=function(){var a=filter(),o=PickVals($("typ")).length?a:a.filter(function(q){return q.t==="mc"||q.t==="tf"});if(o.length<3)o=a;quickMode="q";draw(I2.shuffle(o).slice(0,10),"اختبار سريع");window.scrollTo(0,$("bout").offsetTop-140)};
-$("wrongs").onclick=function(){quickMode="w";draw(B.filter(function(q){return WR[q.id]}),"أخطائي")};
+$("quick").onclick=function(){var a=filter(),o=PickVals($("typ")).length?a:a.filter(function(q){return q.t==="mc"||q.t==="tf"});if(o.length<3)o=a;quickMode="q";MX.show(false);draw(I2.shuffle(o).slice(0,10),"اختبار سريع");window.scrollTo(0,$("bout").offsetTop-140)};
+$("wrongs").onclick=function(){quickMode="w";MX.show(false);draw(I2.shuffle(B.filter(function(q){return WR[q.id]})),"أخطائي")};
 $("wrongs").textContent="أخطائي ("+Object.keys(WR).length+")";
 function plain(s){return String(s||"").replace(/[‹›]/g,"")}
 function pq(q){var pre=q.p&&P[q.p]?"النص:\n"+P[q.p].x+"\n\n":"";return pre+q.q}
-EXP.mount($("bprint"),function(){var l=lesV(),ls=cur;return {subject:"اللغة العربية (2)",mk:1,title:quickMode==="w"?"أخطائي: أسئلة أخطأتُ فيها":quickMode?"اختبار سريع":lesTitle(l,"أسئلة الوزارة حسب الدروس"),sub:quickMode?"أسئلة مختارة، وليست كل أسئلة البنك":"من اختبارات الوزارة السابقة",time:"مفتوح",total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة من اختبارات الوزارة، للتدريب من موقع طريق المئة.",sections:[["mc","أولًا: الاختيار من متعدد"],["tf","ثانيًا: صح أو خطأ"],["es","ثالثًا: الأسئلة المقالية"]].map(function(g){var it=ls.filter(function(q){return q.t===g[0]});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:pq(q),t:q.t,o:q.o,c:q.c,a:plain(q.a),m:q.m,n:q.n}})}}).filter(function(s){return s.items.length}).map(function(s,i){s.t=s.t.replace(/^[^:]+:/,["أولًا","ثانيًا","ثالثًا","رابعًا"][i]+":");return s})}});
+EXP.mount($("bprint"),function(){var l=lesV(),ls=cur;return {subject:"اللغة العربية (2)",mk:1,title:quickMode==="w"?"أخطائي: أسئلة أخطأتُ فيها":quickMode?"اختبار سريع":lesTitle(l,MX.mixed()?"أسئلة الوزارة من كل الدروس":"أسئلة الوزارة حسب الدروس"),sub:quickMode?"أسئلة مختارة، وليست كل أسئلة البنك":"من اختبارات الوزارة السابقة",time:"مفتوح",total:ls.reduce(function(a,q){return a+q.m},0),note:"تجميعة من اختبارات الوزارة، للتدريب من موقع طريق المئة.",sections:[["mc","أولًا: الاختيار من متعدد"],["tf","ثانيًا: صح أو خطأ"],["es","ثالثًا: الأسئلة المقالية"]].map(function(g){var it=ls.filter(function(q){return q.t===g[0]});return {t:g[1],m:it.reduce(function(a,q){return a+q.m},0),items:it.map(function(q,i){return {no:i+1,q:pq(q),t:q.t,o:q.o,c:q.c,a:plain(q.a),m:q.m,n:q.n}})}}).filter(function(s){return s.items.length}).map(function(s,i){s.t=s.t.replace(/^[^:]+:/,["أولًا","ثانيًا","ثالثًا","رابعًا"][i]+":");return s})}});
 
 /* ===== ورقة اختبار تفاعلية ===== */
 var timerId=null;

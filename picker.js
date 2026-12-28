@@ -2,6 +2,17 @@
 window.PickVals=function(sel){return [].filter.call(sel.options,function(o,i){return i>0&&o.selected}).map(function(o){return o.value})};
 // تبديل قيمة داخل قائمة مختارات؛ إذا اكتملت كل القيم (n) رجعت فارغة، أي الكل.
 window.PickToggle=function(a,v,n){var r=a.indexOf(v)>=0?a.filter(function(x){return x!==v}):a.concat([v]);return r.length>=n?[]:r};
+// ترتيب الأسئلة عند جمع أكثر من درس: مخلوطة مثل الاختبار (الأصل)، أو مرتبة حسب الدرس.
+// show(false) يخفي الأزرار (درس واحد أو اختبار سريع)، وarrange(a) يعيد القائمة بالترتيب المطلوب، وmixed() هل العرض مخلوط الآن.
+window.MixCtl=function(host,cb){var on=true;
+ function chip(v,t){return '<button type="button" class="ch" role="radio" aria-checked="'+(on===v)+'" data-m="'+(v?1:0)+'">'+t+'</button>'}
+ function draw(){host.innerHTML='<span class="flabel">ترتيب الأسئلة</span><div class="chs"><div class="pg"><span role="radiogroup" aria-label="ترتيب الأسئلة" style="display:contents">'+chip(true,"مخلوطة مثل الاختبار")+chip(false,"مرتبة حسب الدرس")+'</span>'+(on?'<button type="button" class="tagx clr" data-again="1">اخلطها من جديد</button>':'')+'</div></div>'}
+ host.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var ag=b.dataset.again;if(!ag){var v=b.dataset.m==="1";if(v===on)return;on=v;draw()}cb();var f=host.querySelector(ag?"[data-again]":'[aria-checked="true"]');if(f)f.focus({preventScroll:true})});
+ draw();
+ var api={show:function(v){host.hidden=!v;host.style.display=v?"":"none"},mixed:function(){return on&&!host.hidden},arrange:function(a){return api.mixed()?api.shuffle(a):a},
+  shuffle:function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}};return api};
+// اسم الدرس داخل الإجابة فقط، حتى لا ينكشف قبل الحل
+window.lesOf=function(t){return '<p class="lesof" style="font-size:.86rem;color:var(--muted)">هذا السؤال من درس: <b>'+String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</b></p>'};
 // أزرار اختيار بدل القائمة المنسدلة. القائمة الأصلية تبقى مخفية وتتزامن معها،
 // فكل الكود الذي يقرأ .value أو يستمع لـ change يعمل كما هو.
 // الاستعمال: Pick(selectEl)  — المجموعات (optgroup) تظهر زرًّا يفتح دروسها تحته.
