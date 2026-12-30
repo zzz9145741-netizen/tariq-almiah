@@ -153,8 +153,12 @@ var cloud={db:null,user:null,vid:null,write:null,admin:false,ready:null,fb:false
 var FB=null;
 function loadJS(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 function setFbUser(u){cloud.fbUser=u||null;cloud.vid=u?u.uid:null;cloud.write=!!u;var ae=FB&&FB.cfg.adminEmail;cloud.admin=!!(u&&ae&&u.email&&u.email.toLowerCase()===String(ae).toLowerCase())}
-function fbEmail(name){var u=uid(name),d=(FB&&FB.cfg.userDomain)||"students.tariq-almiah.app";// الجزء قبل @ حده 64 حرفًا: الأسماء العربية الطويلة يُنقل باقيها إلى النطاق
- return u.slice(0,60)+"@"+(u.length>60?u.slice(60)+".":"")+d}
+function fbEmail(name,v){var u=uid(name),d=(FB&&FB.cfg.userDomain)||"students.tariq-almiah.app";// الجزء قبل @ حده 64 حرفًا: الأسماء العربية الطويلة يُنقل باقيها إلى النطاق
+ return u.slice(0,60)+"@"+(u.length>60?u.slice(60)+".":"")+(v>1?"r"+v+".":"")+d}
+var NET="ما قدرنا نوصل لقاعدة البيانات. تأكد من الإنترنت وحاول مرة ثانية.";
+function isNet(e){return !!e&&/network-request-failed|unavailable|deadline-exceeded|timeout/.test(e.code||"")}
+// قراءة صارمة: null يعني غير موجود فعلًا، والخطأ يُرمى ولا يُعامل كأنه فراغ
+function sGet(path){return cloud.db.doc(path).get().then(function(s){return s.exists?JSON.parse(JSON.stringify(s.data())):null})}
 function fbStart(){return loadJS(SCRIPT_BASE+"fb-config.js?v="+Math.floor(Date.now()/6e4)).then(function(){var c=window.TM_FB;if(!c||!c.apiKey||/PASTE|ضع/.test(c.apiKey))return null;var b="https://www.gstatic.com/firebasejs/10.12.2/";
  return loadJS(b+"firebase-app-compat.js").then(function(){return Promise.all([loadJS(b+"firebase-auth-compat.js"),loadJS(b+"firebase-firestore-compat.js")])}).then(function(){var app=firebase.apps.length?firebase.app():firebase.initializeApp(c);FB={app:app,auth:firebase.auth(),db:firebase.firestore(),cfg:c};cloud.fb=true;cloud.db=FB.db;
   return new Promise(function(res){var un=FB.auth.onAuthStateChanged(function(u){un();setFbUser(u);res(cloud)})})})}).catch(function(){return null})}
@@ -165,7 +169,9 @@ function cGet(path){return cloud.ready.then(function(){if(!cloud.db)return null;
 function cSet(path,data){return cloud.ready.then(function(){if(!canWrite())return false;return cloud.db.doc(path).set(data).then(function(){return true}).catch(function(e){if(e&&e.code==="invalid_argument")cloud.write=false;return false})})}
 // خزنة المستخدم: مستند واحد خاص بكل حساب claude (لا يقرؤه غيره إلا المشرف)
 var vaultQ=Promise.resolve();
-function vaultUpdate(fn){vaultQ=vaultQ.then(function(){return cloud.ready}).then(function(){if(!canWrite())return false;var p="vault/"+cloud.vid;return cGet(p).then(function(v){v=v||{accounts:{},progress:{}};v.accounts=v.accounts||{};v.progress=v.progress||{};fn(v);v.updated=Date.now();return cSet(p,v)})}).catch(function(){return false});return vaultQ}
+function vaultUpdate(fn){vaultQ=vaultQ.then(function(){return cloud.ready}).then(function(){if(!canWrite()||!mine())return false;var p="vault/"+cloud.vid;return sGet(p).then(function(v){v=v||{accounts:{},progress:{}};v.accounts=v.accounts||{};v.progress=v.progress||{};fn(v);v.updated=Date.now();return cSet(p,v)})}).catch(function(){return false});return vaultQ}
+// هل حساب Firebase المفتوح على هذا الجهاز هو حساب الطالب نفسه؟
+function mine(){if(!FB)return true;var u=cloud.fbUser,n=session&&!session.admin?session.user:null;if(!u||!u.email||cloud.admin)return false;return !n||u.email.toLowerCase().split("@")[0]===uid(n).slice(0,60).toLowerCase()}
 function vaultGet(){return cloud.ready.then(function(){if(!cloud.vid)return null;return cGet("vault/"+cloud.vid)})}
 
 /* ---------- الحسابات ---------- */
@@ -180,11 +186,15 @@ function accounts(){var a=LS.get("tm.accounts2",null);if(a&&typeof a==="object")
 function getAcc(u){var a=accounts(),k=key(u);return Object.prototype.hasOwnProperty.call(a,k)?a[k]:null}
 function putAcc(rec){var a=accounts();a[key(rec.name)]=rec;LS.set("tm.accounts2",a)}
 // الجلسة
-var SESSION_DAYS=30;
-function loadSession(){var adm=SS.get("tm.admin",null);if(adm&&adm.exp>Date.now())return {user:ADMIN.user,admin:true,exp:adm.exp};var s=LS.get("tm.session",null);if(!s||!s.user||s.admin)return null;if(!s.exp)s.exp=Date.now()+SESSION_DAYS*864e5;if(s.exp<Date.now()){LS.del("tm.session");return null}if(!getAcc(s.user)){LS.del("tm.session");return null}return s}
+var SESSION_DAYS=365;
+function loadSession(){var adm=SS.get("tm.admin",null);if(adm&&adm.exp>Date.now())return {user:ADMIN.user,admin:true,exp:adm.exp};var s=LS.get("tm.session",null);if(!s||!s.user||s.admin)return null;if(!s.exp)s.exp=Date.now()+SESSION_DAYS*864e5;if(s.exp<Date.now()){LS.del("tm.session");return null}if(!getAcc(s.user)){LS.del("tm.session");return null}
+ // نفس الجهاز يبقى على نفس الحساب: تتجدد الجلسة مع كل يوم يدخل فيه
+ if(!s.short&&s.exp-Date.now()>864e5&&s.exp-Date.now()<(SESSION_DAYS-1)*864e5){s.exp=Date.now()+SESSION_DAYS*864e5;LS.set("tm.session",s)}return s}
 var session=loadSession();
 function who(){return session&&!session.admin?session.user:"guest"}
 function isAdmin(){return !!(session&&session.admin)}
+function siteCfg(){return window.TM_SITE&&TM_SITE.cfg||{}}
+function isAdminName(u){u=String(u).toLowerCase();return u===ADMIN.user||(!!siteCfg().adminName&&u===String(siteCfg().adminName).toLowerCase())}
 // قفل المحاولات الفاشلة
 function lockState(){var l=LS.get("tm.lock",{n:0,until:0});return l}
 function lockLeft(){var l=lockState();return Math.max(0,Math.ceil((l.until-Date.now())/1000))}
@@ -198,36 +208,57 @@ var Auth={
  strength:strength,passProblem:passProblem,validName:validName,
  register:function(user,pass,email,remember){user=clean(user,20);email=clean(email,120);
   if(!hasCrypto())return Promise.reject("متصفحك قديم وما يدعم التشفير. حدّثه أو جرّب متصفح ثاني.");
+  if(siteCfg().signup===false)return Promise.reject("التسجيل مقفل حاليًا 🔒 كلّم المشرف عشان يفتحه لك.");
+  if(isAdminName(user))return Promise.reject("هذا الاسم محجوز. اختر اسمًا ثانيًا.");
   if(!validName(user))return Promise.reject("اسم المستخدم من 3 إلى 20 حرفًا: عربي أو إنجليزي أو أرقام أو _ . (بدون مسافات).");
   var pp=passProblem(pass,user);if(pp)return Promise.reject(pp);
   if(email&&!/^[^\s@<>"']{1,64}@[^\s@<>"']{1,100}\.[A-Za-zء-ي]{2,20}$/.test(email))return Promise.reject("الإيميل مكتوب بشكل غير صحيح، أو اتركه فاضي.");
   if(getAcc(user))return Promise.reject("هذا الاسم مستخدم على هذا الجهاز. جرّب اسمًا ثانيًا أو سجّل دخول.");
   var nameDoc="names/"+uid(user);
-  return cloud.ready.then(function(){if(!FB)return;return FB.auth.createUserWithEmailAndPassword(fbEmail(user),pass).then(function(cr){setFbUser(cr.user)}).catch(function(e){if(e&&e.code==="auth/network-request-failed")return;throw fbMsg(e)})}).then(function(){return cGet(nameDoc)}).then(function(ex){if(ex&&ex.owner&&ex.owner!==cloud.vid)throw "هذا الاسم محجوز لطالب ثاني. اختر اسمًا ثانيًا.";var s=salt16();return pbkdf2(pass,s,ITER).then(function(h){
-   var rec={name:user,salt:s,it:ITER,hash:h,email:email,created:Date.now()};putAcc(rec);
-   if(canWrite()){cSet(nameDoc,{owner:cloud.vid,at:Date.now()});vaultUpdate(function(v){v.accounts[key(user)]=rec})}
-   var guest=Prog.load("guest");setSession(user,remember);Prog.adopt(guest);badge("join");return session;})}).catch(function(e){throw err(e)})},
+  return cloud.ready.then(function(){if(!cloud.db)throw NET;return FB?sGet(nameDoc):null}).then(function(ex){if(ex)throw "هذا الاسم محجوز لطالب ثاني. اختر اسمًا ثانيًا.";if(!FB)return;
+   return FB.auth.createUserWithEmailAndPassword(fbEmail(user),pass).catch(function(e){if(!e||e.code!=="auth/email-already-in-use")throw e;
+    // محاولة سابقة انقطع فيها الإنترنت قبل حفظ الاسم: نفس كلمة المرور تكمل التسجيل
+    return FB.auth.signInWithEmailAndPassword(fbEmail(user),pass).catch(function(e2){throw isNet(e2)?e2:e})}).then(function(cr){setFbUser(cr.user)})
+  }).then(function(){var s=salt16();return pbkdf2(pass,s,ITER).then(function(h){
+   var rec={name:user,salt:s,it:ITER,hash:h,email:email,created:Date.now()},v={accounts:{},progress:{},updated:Date.now()};v.accounts[key(user)]=rec;
+   var save;if(FB){var b=cloud.db.batch();b.set(cloud.db.doc(nameDoc),{owner:cloud.vid,at:Date.now()});b.set(cloud.db.doc("vault/"+cloud.vid),v);save=b.commit()}
+   else save=canWrite()?cSet(nameDoc,{owner:cloud.vid,at:Date.now()}).then(function(){return vaultUpdate(function(x){x.accounts[key(user)]=rec})}):Promise.resolve();
+   return save.then(function(){putAcc(rec);var guest=Prog.load("guest");setSession(user,remember);Prog.adopt(guest);badge("join");return session})})}).catch(function(e){throw typeof e==="string"?e:isNet(e)?NET:e&&/^auth\//.test(e.code||"")?fbMsg(e):"ما انحفظ الحساب في قاعدة البيانات. تأكد من الإنترنت وحاول مرة ثانية."})},
  login:function(user,pass,remember){user=clean(user,40);var lm=lockedMsg();if(lm)return Promise.reject(lm);
   if(!hasCrypto())return Promise.reject("متصفحك قديم وما يدعم التشفير. حدّثه أو جرّب متصفح ثاني.");
-  if(user.toLowerCase()===ADMIN.user){return cloud.ready.then(function(){if(!FB||!FB.cfg.adminEmail)throw {code:"no-firebase"};return FB.auth.signInWithEmailAndPassword(FB.cfg.adminEmail,String(pass||""))}).then(function(c){setFbUser(c.user);if(!cloud.admin)throw {code:"not-admin"};okLogin();var exp=Date.now()+2*36e5;SS.set("tm.admin",{exp:exp});session={user:ADMIN.user,admin:true,exp:exp};return session}).catch(function(e){var c=e&&e.code||"";if(c==="auth/network-request-failed"||c==="no-firebase")throw "ما قدرت أتصل بقاعدة البيانات. تأكد من الإنترنت وحدّث الصفحة.";failed();var lm=lockedMsg();if(lm)throw lm;if(c==="auth/too-many-requests")throw "Firebase وقّف المحاولات مؤقتًا 🔒 انتظر شوي وجرّب.";if(c==="auth/user-disabled")throw "حساب المدير موقوف في Firebase.";throw "اسم المستخدم أو كلمة المرور غلط 🙈 ("+(c||"x")+")"})}
-  var local=getAcc(user),fbOk=false;
-  var pre=cloud.ready.then(function(){if(!FB)return;return FB.auth.signInWithEmailAndPassword(fbEmail(user),String(pass||"")).then(function(c){setFbUser(c.user);fbOk=true}).catch(function(e){if(!local&&e&&e.code!=="auth/network-request-failed"){failed();throw lockedMsg()||fbMsg(e)}})});
-  var p=pre.then(function(){if(local)return local;return vaultGet().then(function(v){var r=v&&v.accounts&&Object.prototype.hasOwnProperty.call(v.accounts,key(user))&&v.accounts[key(user)];if(!r||!r.salt||!r.hash){failed();throw lockedMsg()||"اسم المستخدم أو كلمة المرور غلط 🙈"}return r})});
-  return p.then(function(rec){return verify(rec,String(pass||"")).then(function(ok){if(!ok){failed();throw lockedMsg()||"اسم المستخدم أو كلمة المرور غلط 🙈"}okLogin();
-   // ترقية التشفير القديم تلقائيًا
-   var up=rec.it?Promise.resolve(rec):(function(){var s=salt16();return pbkdf2(pass,s,ITER).then(function(h){rec.salt=s;rec.it=ITER;rec.hash=h;return rec})})();
-   // ترحيل: حساب قديم على هذا الجهاز بلا حساب في Firebase ← ننشئه بنفس كلمة المرور
-   var mig=(FB&&!fbOk)?FB.auth.createUserWithEmailAndPassword(fbEmail(user),String(pass||"")).then(function(c){setFbUser(c.user)}).catch(function(){}):Promise.resolve();
-   return mig.then(function(){return up}).then(function(r){putAcc(r);if(canWrite())vaultUpdate(function(v){v.accounts[key(r.name)]=r});setSession(r.name,remember);return Prog.pull().then(function(){return session})})})}).catch(function(e){throw err(e)})},
+  if(isAdminName(user)){return cloud.ready.then(function(){if(!FB||!FB.cfg.adminEmail)throw {code:"no-firebase"};return FB.auth.signInWithEmailAndPassword(FB.cfg.adminEmail,String(pass||""))}).then(function(c){setFbUser(c.user);if(!cloud.admin)throw {code:"not-admin"};okLogin();var exp=Date.now()+2*36e5;SS.set("tm.admin",{exp:exp});session={user:ADMIN.user,admin:true,exp:exp};return session}).catch(function(e){var c=e&&e.code||"";if(c==="auth/network-request-failed"||c==="no-firebase")throw "ما قدرت أتصل بقاعدة البيانات. تأكد من الإنترنت وحدّث الصفحة.";failed();var lm=lockedMsg();if(lm)throw lm;if(c==="auth/too-many-requests")throw "Firebase وقّف المحاولات مؤقتًا 🔒 انتظر شوي وجرّب.";if(c==="auth/user-disabled")throw "حساب المدير موقوف في Firebase.";throw "اسم المستخدم أو كلمة المرور غلط 🙈 ("+(c||"x")+")"})}
+  var BAD="اسم المستخدم أو كلمة المرور غلط 🙈",local=getAcc(user);pass=String(pass||"");
+  function wrong(m){failed();throw lockedMsg()||m||BAD}
+  function fresh(old){var s=salt16();return pbkdf2(pass,s,ITER).then(function(h){return {name:old&&old.name||user,salt:s,it:ITER,hash:h,email:old&&old.email||"",created:old&&old.created||Date.now()}})}
+  function enter(rec){okLogin();putAcc(rec);setSession(rec.name,remember);return Prog.pull().then(function(){return session})}
+  // بلا اتصال: الحساب الموجود على هذا الجهاز يدخل بكلمة مروره المحفوظة عليه
+  function offline(){if(!local)throw NET;return verify(local,pass).then(function(ok){return ok?enter(local):wrong()})}
+  return cloud.ready.then(function(){
+   if(!FB){if(!cloud.db)return offline();return Promise.resolve(local||vaultGet().then(function(v){return v&&v.accounts&&Object.prototype.hasOwnProperty.call(v.accounts,key(user))?v.accounts[key(user)]:null})).then(function(r){return r&&r.salt&&r.hash?verify(r,pass).then(function(ok){return ok?enter(r):wrong()}):wrong()})}
+   var nm=null;return sGet("names/"+uid(user)).then(function(x){nm=x||false}).catch(function(){}).then(function(){return FB.auth.signInWithEmailAndPassword(fbEmail(user,nm&&nm.v),pass)}).then(function(c){return c},function(e){
+    if(isNet(e))return null;if(e&&e.code==="auth/too-many-requests")throw fbMsg(e);if(!local||!pass)return wrong();
+    return verify(local,pass).then(function(ok){if(!ok)return wrong();if(nm)throw "كلمة مرور هذا الحساب تغيّرت، أو الاسم محجوز لطالب ثاني. جرّب كلمة المرور الجديدة أو كلّم المشرف.";
+     // حساب قديم محفوظ على هذا الجهاز فقط: نسجّله في قاعدة البيانات بنفس الاسم وكلمة المرور
+     return FB.auth.createUserWithEmailAndPassword(fbEmail(user),pass).catch(function(e2){if(isNet(e2))return null;throw e2&&e2.code==="auth/email-already-in-use"?"هذا الاسم مسجّل بكلمة مرور ثانية. جرّبها أو كلّم المشرف.":fbMsg(e2)})})
+   }).then(function(c){if(!c)return offline();setFbUser(c.user);var vp="vault/"+cloud.vid,read=true;
+    return sGet(vp).catch(function(){read=false;return null}).then(function(v){var r=v&&v.accounts&&Object.prototype.hasOwnProperty.call(v.accounts,key(user))?v.accounts[key(user)]:null,base=r||local;
+     // Firebase قبل كلمة المرور، فهي الصحيحة: نحدّث نسخة هذا الجهاز بها
+     return (base&&base.it&&base.salt?verify(base,pass):Promise.resolve(false)).then(function(ok){return ok?base:fresh(base)}).then(function(rec){
+      var jobs=[];if(read&&(!r||r.hash!==rec.hash))jobs.push(vaultUpdate(function(x){x.accounts[key(rec.name)]=rec}));
+      if(nm===false)jobs.push(cSet("names/"+uid(user),{owner:cloud.vid,at:Date.now()}));
+      return Promise.all(jobs).then(function(){return enter(rec)}).then(function(s){var p=Prog.load();if(p.xp)Prog.push(p);return s})})})})
+  }).catch(function(e){throw err(e)})},
  logout:function(){if(FB)FB.auth.signOut().then(function(){setFbUser(null)}).catch(function(){});session=null;LS.del("tm.session");SS.del("tm.admin")},
  changePassword:function(oldp,newp){if(!session||session.admin)return Promise.reject("هذا الخيار للطلاب فقط.");var rec=getAcc(session.user);if(!rec)return Promise.reject("الحساب غير موجود على هذا الجهاز.");var pp=passProblem(newp,session.user);if(pp)return Promise.reject(pp);
-  return verify(rec,oldp).then(function(ok){if(!ok)throw "كلمة المرور الحالية غلط.";var s=salt16();return pbkdf2(newp,s,ITER).then(function(h){rec.salt=s;rec.it=ITER;rec.hash=h;putAcc(rec);if(canWrite())vaultUpdate(function(v){v.accounts[key(rec.name)]=rec});if(cloud.fbUser)cloud.fbUser.updatePassword(newp).catch(function(){});return true})})},
+  oldp=String(oldp||"");return cloud.ready.then(function(){if(!FB){if(cloud.db)return verify(rec,oldp).then(function(ok){if(!ok)throw "كلمة المرور الحالية غلط."});throw NET}
+   return sGet("names/"+uid(session.user)).then(function(nm){return FB.auth.signInWithEmailAndPassword(fbEmail(session.user,nm&&nm.v),oldp)}).then(function(c){setFbUser(c.user);return c.user.updatePassword(newp)}).catch(function(e){throw isNet(e)?NET:e&&e.code==="auth/too-many-requests"?fbMsg(e):e&&/^auth\/(invalid-credential|wrong-password|user-not-found|invalid-login-credentials)$/.test(e.code)?"كلمة المرور الحالية غلط.":"ما تغيّرت كلمة المرور. تأكد من الإنترنت وحاول مرة ثانية."})
+  }).then(function(){var s=salt16();return pbkdf2(newp,s,ITER).then(function(h){rec.salt=s;rec.it=ITER;rec.hash=h;delete rec.tmp;putAcc(rec);if(canWrite())vaultUpdate(function(v){v.accounts[key(rec.name)]=rec});return true})})},
  setEmail:function(email){if(!session||session.admin)return Promise.reject("هذا الخيار للطلاب فقط.");email=clean(email,120);if(email&&!/^[^\s@<>"']{1,64}@[^\s@<>"']{1,100}\.[A-Za-zء-ي]{2,20}$/.test(email))return Promise.reject("الإيميل مكتوب بشكل غير صحيح.");var rec=getAcc(session.user);if(!rec)return Promise.reject("الحساب غير موجود على هذا الجهاز.");rec.email=email;putAcc(rec);if(canWrite())vaultUpdate(function(v){v.accounts[key(rec.name)]=rec});return Promise.resolve(true)},
  email:function(){if(!session||session.admin)return"";var r=getAcc(session.user);return r?r.email||"":""},
  deleteLocal:function(){if(!session||session.admin)return;var a=accounts();delete a[key(session.user)];LS.set("tm.accounts2",a);LS.del(Prog.key());Auth.logout()},
  lockLeft:lockLeft
 };
-function setSession(user,remember){session={user:user,exp:Date.now()+(remember===false?1:SESSION_DAYS)*864e5};LS.set("tm.session",session)}
+function setSession(user,remember){session={user:user,exp:Date.now()+(remember===false?1:SESSION_DAYS)*864e5};if(remember===false)session.short=1;LS.set("tm.session",session)}
 
 /* ---------- التقدم ---------- */
 function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
@@ -241,7 +272,7 @@ var Prog={
  adopt:function(g){if(!g||!g.xp)return;var p=Prog.load();p.xp+=g.xp;for(var k in g.done)p.done[k]=g.done[k];for(var k2 in g.best)p.best[k2]=Math.max(p.best[k2]||0,g.best[k2]);for(var k3 in g.badges)p.badges[k3]=p.badges[k3]||g.badges[k3];for(var d in g.days)p.days[d]=(p.days[d]||0)+g.days[d];p.streak=Math.max(p.streak,g.streak);p.last=p.last>g.last?p.last:g.last;Prog.save(p);LS.del(Prog.key("guest"))},
  pushT:null,
  push:function(p){if(!session||session.admin)return;clearTimeout(Prog.pushT);var u=session.user;Prog.pushT=setTimeout(function(){vaultUpdate(function(v){v.progress[key(u)]={name:u,xp:p.xp,streak:p.streak,last:p.last,done:p.done,best:p.best,badges:p.badges,days:p.days,updated:Date.now()}})},2000)},
- pull:function(){if(!session||session.admin)return Promise.resolve();var u=session.user;return vaultGet().then(function(v){var r=v&&v.progress&&v.progress[key(u)];if(!r)return;var p=Prog.load();if(num(r.xp)>p.xp){p.xp=num(r.xp);p.streak=num(r.streak,999)||p.streak;p.last=typeof r.last==="string"?r.last:p.last;["done","best","badges","days"].forEach(function(f){if(r[f]&&typeof r[f]==="object")p[f]=Object.assign({},r[f],p[f])});LS.set(Prog.key(),p)}}).catch(function(){})}
+ pull:function(){if(!session||session.admin)return Promise.resolve();var u=session.user;if(!mine())return Promise.resolve();return vaultGet().then(function(v){var r=v&&v.progress&&v.progress[key(u)];if(!r)return;var p=Prog.load();if(num(r.xp)>p.xp){p.xp=num(r.xp);p.streak=num(r.streak,999)||p.streak;p.last=typeof r.last==="string"?r.last:p.last;["done","best","badges","days"].forEach(function(f){if(r[f]&&typeof r[f]==="object")p[f]=Object.assign({},r[f],p[f])});LS.set(Prog.key(),p)}}).catch(function(){})}
 };
 var LEVELS=[[0,"مبتدئ متحمس 🐣"],[100,"طالب نشيط 📘"],[250,"شاطر الفصل ✏️"],[450,"فنان العربي 🎨"],[700,"نجم المادة ⭐"],[1000,"خبير النصوص 🧠"],[1400,"أسطورة المئة 🦅"],[2000,"المتنبي الصغير 👑"]];
 function levelOf(xp){var i=0;for(var j=0;j<LEVELS.length;j++)if(xp>=LEVELS[j][0])i=j;var nx=LEVELS[i+1]?LEVELS[i+1][0]:null;return {n:i+1,name:LEVELS[i][1],from:LEVELS[i][0],to:nx}}
@@ -297,14 +328,13 @@ var TM={
  getBest:function(key){return Prog.load().best[key]||0},
  xp:function(n,el){return addXP(n,el)},
  click:function(){SND.click()},
- config:function(){return cGet("config/site").then(function(c){return c&&typeof c==="object"?c:{}})},
- setConfig:function(c){return cSet("config/site",c)},
+ fbEmail:fbEmail,hashPass:function(p){var s=salt16();return pbkdf2(p,s,ITER).then(function(h){return {salt:s,it:ITER,hash:h}})},
  loadScript:function(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 };
 window.TM=TM;
 
 /* ---------- الشريط العلوي والقائمة ---------- */
-function chip(){var c=document.querySelector(".tm-chip");if(!c)return;var p=Prog.load(),l=levelOf(p.xp);var nm=session?session.user:"ضيف";c.innerHTML='<span class="av"></span><span class="nm"></span><span class="xp"></span>';c.querySelector(".av").textContent=session&&session.admin?"⚙":(nm.charAt(0)||"؟");c.querySelector(".nm").textContent=nm;c.querySelector(".xp").textContent=session&&session.admin?"المدير":(p.xp+" ✨ · م"+l.n);c.title=l.name;var s=document.querySelector(".tm-sound");if(s){s.textContent=muted?"🔇":"🔊";s.setAttribute("aria-label",muted?"تشغيل الأصوات":"كتم الأصوات")}}
+function chip(){var c=document.querySelector(".tm-chip");if(!c)return;var p=Prog.load(),l=levelOf(p.xp);var nm=session?session.user:"دخول";c.innerHTML='<span class="av"></span><span class="nm"></span><span class="xp"></span>';c.querySelector(".av").textContent=session&&session.admin?"⚙":(nm.charAt(0)||"؟");c.querySelector(".nm").textContent=nm;c.querySelector(".xp").textContent=session&&session.admin?"المدير":(p.xp+" ✨ · م"+l.n);c.title=l.name;var s=document.querySelector(".tm-sound");if(s){s.textContent=muted?"🔇":"🔊";s.setAttribute("aria-label",muted?"تشغيل الأصوات":"كتم الأصوات")}}
 function buildBar(){var bar=document.querySelector(".topbar .wrap");if(!bar)return;
  var brand=bar.querySelector(".brand");if(brand&&!brand.querySelector("i"))brand.innerHTML='<i>100</i>طريق المئة';
  var nav=bar.querySelector("nav");if(nav)nav.remove();
@@ -317,6 +347,7 @@ function openDrawer(){if(document.querySelector(".tm-drawer"))return;SND.open();
  var inHome=FILE==="index.html",hs=(location.hash||"").slice(1),curS=inHome?(/^wat/.test(hs)?"wat":/^it/.test(hs)?"it":/^ar2/.test(hs)?"ar2":/^isl2/.test(hs)?"isl2":/^isl1/.test(hs)?"isl1":/^ar1/.test(hs)?"ar1":""):SUBJ;
  var html='<div class="shade"></div><div class="panel"><button type="button" class="close" data-snd="none">إغلاق ✕</button><h2>القائمة</h2><a href="index.html#home" class="tm-home"><span class="e">🏠</span>الرئيسية</a><p class="tm-group">المواد</p><div class="tm-list">';
  [["ar1","✒️"],["ar2","📘"],["isl1","📗"],["isl2","📕"],["it","💻"],["wat","🏰"]].forEach(function(s){html+='<a href="'+SUBJECTS[s[0]].home+'"'+(s[0]===curS?' aria-current="page"':'')+'><span class="e">'+s[1]+'</span>'+esc(SUBJECTS[s[0]].t)+'</a>'});
+ (siteCfg().subs||[]).forEach(function(s){if(s&&s.id&&s.t&&!s.off)html+='<a href="page.html?s='+encodeURIComponent(s.id)+'"><span class="e">'+esc(s.e||"📚")+'</span>'+esc(s.t)+'</a>'});
  html+='</div><p class="tm-group">التواصل والملاحظات</p><div class="tm-list"><a href="feedback.html"'+(FILE==="feedback.html"?' aria-current="page"':'')+'><span class="e">✉️</span>أرسل ملاحظة أو بلّغ عن خطأ</a></div><p class="tm-group">حسابي</p>';
  html+=''+(session?'<p class="srcnote">مسجّل باسم <b class="who"></b> · <a href="'+(session.admin?"admin.html":"profile.html")+'">'+(session.admin?"لوحة المدير":"لوحتي")+'</a></p>':'<a class="btn" href="login.html">سجّل دخولك واحفظ تقدّمك 🎟️</a>')+'</div>';
  d.innerHTML=html;document.body.appendChild(d);var w=d.querySelector(".who");if(w)w.textContent=session.user;
@@ -406,10 +437,19 @@ function letter(){if(KEY==="login"||KEY==="admin")return;
    return ref.get().then(function(s){SS.set("tm.ltr."+x.vid,1);var l=s.exists?lettersOf(s.data(),x.vid):null;if(!l)return;q=q.concat(l.list);ref.update(l.patch).catch(function(){})}).catch(function(){})})).then(function(){(function next(){var m=q.shift();if(m)letterCard(m,next)})()})})}).catch(function(){})}
 // شاشة حدث عامة تظهر مرة واحدة لكل زائر، ويطلقها المدير من لوحته (event.js)، وتنتظرها التحية ورسائل البلاغات
 function bigEvent(){if(KEY==="login"||KEY==="admin"||KEY==="review")return Promise.resolve();return TM.loadScript(SCRIPT_BASE+"event.js?v=6").then(function(){return window.TM_EVENT.start()}).catch(function(){})}
+// كلمة مرور أعطاها المدير: يُذكَّر الطالب بتغييرها مرة كل جلسة
+function tmpPass(){if(!session||session.admin||KEY==="login"||SS.get("tm.tp"))return;var r=getAcc(session.user);if(r&&r.tmp){SS.set("tm.tp",1);toast("غيّر كلمة المرور اللي أعطاك إياها المدير من لوحتي 🔑","good",7000)}}
+function confirmAcc(){if(!FB||!session||session.admin||KEY==="login"||navigator.onLine===false||SS.get("tm.cf",0))return;
+ var u=session.user,ask=function(t){SS.set("tm.cf",1);if(document.querySelector(".tm-cf"))return;var d=document.createElement("div");d.className="tm-cf";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","تأكيد الحساب");
+  d.innerHTML='<style>.tm-cf{position:fixed;inset:0;z-index:150;background:rgba(10,12,24,.55);display:grid;place-items:center;padding:16px}.tm-cf form{background:var(--paper);color:var(--ink);border-radius:18px;padding:20px;max-width:380px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;line-height:1.8}.tm-cf p{margin:0}.tm-cf input{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}.tm-cf .r{display:flex;gap:8px;flex-wrap:wrap}.tm-cf .m{color:var(--bad);font-weight:700}</style><form><b>أهلًا <span class="n"></span> 👋</b><p class="t"></p><input class="u" type="text" autocomplete="username" hidden><label>كلمة المرور<br><input class="p" type="password" autocomplete="current-password" maxlength="64" style="width:100%;box-sizing:border-box"></label><p class="m" role="alert"></p><div class="r"><button class="btn" type="submit">أكّد</button><button class="btn ghost l" type="button">بعدين</button></div></form>';
+  var q=function(c){return d.querySelector(c)};q(".n").textContent=u;q(".t").textContent=t;q(".u").value=u;document.body.appendChild(d);q(".p").focus();q(".l").onclick=function(){d.remove()};
+  q("form").onsubmit=function(e){e.preventDefault();var b=q(".btn");b.disabled=true;q(".m").textContent="";Auth.login(u,q(".p").value,true).then(function(){if(!mine())throw NET;d.remove();chip();toast("تم ✅ حسابك محفوظ في قاعدة البيانات، وتقدر تدخل به من أي جهاز.","good")}).catch(function(m){q(".m").textContent=err(m)}).then(function(){b.disabled=false})}};
+ if(!mine())return ask("أكّد كلمة مرورك مرة وحدة، عشان ينحفظ حسابك وتقدّمك في قاعدة البيانات وتدخل من أي جهاز.");
+ if(SS.get("tm.own",0))return;sGet("names/"+uid(u)).then(function(x){SS.set("tm.own",1);if(x&&x.owner&&x.owner!==cloud.vid)ask("كلمة مرور حسابك تغيّرت. اكتب الجديدة عشان يستمر حفظ تقدّمك.")}).catch(function(){})}
 function start(){var ev=bigEvent();buildBar();fab();toTop();autoHooks();visit();countVisit();clickSounds();breaks();
  var go=function(){mottos();if(KEY!=="login")ev.then(greet)};
  if(window.TM_PHRASES)go();else TM.loadScript(SCRIPT_BASE+"phrases.js").then(go).catch(go);
  var un=function(){ac();document.removeEventListener("pointerdown",un)};document.addEventListener("pointerdown",un);
- cloud.ready.then(function(){chip()});ev.then(letter);}
+ cloud.ready.then(function(){chip()});ev.then(letter);Promise.all([cloud.ready,ev]).then(function(){setTimeout(confirmAcc,1500);setTimeout(tmpPass,2500)});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();

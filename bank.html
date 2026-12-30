@@ -9,6 +9,7 @@
 <meta property="og:description" content="بنك أسئلة اللغة العربية (1) بثلاثة مستويات مع الإجابات. اللغة العربية (1) للصف الثاني عشر · معاهد العلوم الإسلامية">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_OM">
+<script src="site.js?v=1"></script>
 <script src="event-gate.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
@@ -153,7 +154,7 @@ function drawQuiz(){var box=$("quizBox");
  if(pos>=pool.length){var pct=Math.round(score/pool.length*100);if(window.TM){if(pool.length>=10){TM.best("bankquiz",score);if(score===10)TM.badge("quiz")}if(pct>=80){TM.sound.win();TM.confetti(120)}}box.innerHTML='<div class="quiz"><div class="end"><span>نتيجتك</span><b>'+score+' / '+pool.length+'</b><p>'+(pct>=90?"ممتاز! استمر على هذا المستوى.":pct>=60?"جيد. راجع الأسئلة التي أخطأت فيها، ثم أعد الاختبار.":"لا بأس. ارجع إلى الملخصات والبطاقات لهذا الدرس، ثم جرّب مرة ثانية.")+'</p><button type="button" class="btn" id="again">اختبار جديد</button></div></div>';$("again").onclick=startQuiz;return}
  var q=pool[pos];
  box.innerHTML='<div class="quiz"><div class="top"><b>اختبار سريع</b><span>'+(pos+1)+' من '+pool.length+' · صحيح: '+score+'</span></div><div class="q"><span class="dot d'+q.v+'"></span> '+esc(q.q)+'</div>'+(open?'<div class="a"><p>'+esc(q.a)+'</p>'+tags(q)+'</div>':'')+'<div class="acts">'+(open?'<button type="button" class="no" id="qn">✗ أخطأت</button><button type="button" class="yes" id="qy">✓ أصبت</button>':'<button type="button" class="full" id="qs">فكّر في الجواب، ثم اضغط لتراه</button>')+'</div></div>';
- if(open){$("qy").onclick=function(){score++;window.TM&&TM.correct("bank:"+B.indexOf(q),4,$("qy"),"selfGood");pos++;open=false;drawQuiz()};$("qn").onclick=function(){window.TM&&TM.wrong($("qn"),"selfBad");pos++;open=false;drawQuiz()};}
+ if(open){$("qy").onclick=function(){score++;window.TM&&TM.correct("bank:"+(q._i!=null?q._i:B.indexOf(q)),4,$("qy"),"selfGood");pos++;open=false;drawQuiz()};$("qn").onclick=function(){window.TM&&TM.wrong($("qn"),"selfBad");pos++;open=false;drawQuiz()};}
  else{$("qs").onclick=function(){open=true;drawQuiz()};}}
 $("quizBtn").onclick=function(){if($("quizBox").hidden)startQuiz();else endQuiz();};
 render();

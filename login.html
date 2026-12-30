@@ -127,6 +127,7 @@ form{display:flex;flex-direction:column;gap:13px}
 :focus-visible{outline-color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.owl-wrap,.tassel,.flame,.go::after{animation:none}}
 </style>
+<script src="site.js?v=1"></script>
 </head>
 <body data-tool="login">
 <header class="topbar"><div class="wrap"><a class="brand" href="index.html">طريق المئة</a></div></header>
@@ -288,7 +289,6 @@ form{display:flex;flex-direction:column;gap:13px}
           <p class="msg bad" id="err" role="alert" hidden></p>
           <button type="submit" class="go" id="go" data-snd="none">يالله ندخل 🚀</button>
           <p class="alt"><span id="altTxt">ما عندك حساب؟</span><a href="#" id="altLink">سوّ حساب جديد</a></p>
-          <p class="alt"><a href="index.html" style="color:var(--dim);font-weight:500">أو تابع كضيف بدون حساب ←</a></p>
         </form>
       </div>
       <div class="trust"><span>🔐 كلمات المرور مشفّرة</span><span>🛡️ حماية من التخمين</span><span>🧾 بدون إيميل إجباري</span></div>
@@ -384,7 +384,9 @@ $("altLink").onclick=function(e){e.preventDefault();setMode(mode==="login"?"reg"
 /* ===== الإرسال ===== */
 function clearErr(){$("err").hidden=true;["fUser","fPass","fPass2"].forEach(function(i){$(i).classList.remove("bad")})}
 function fail(msg,field){$("err").textContent=msg;$("err").hidden=false;if(field)$(field).classList.add("bad");$("card").classList.remove("shake");void $("card").offsetWidth;$("card").classList.add("shake");owl.classList.remove("shake");void owl.offsetWidth;owl.classList.add("shake");cover(false);setMood("sad");talk(/انتظر/.test(msg)?"lock":"err");window.TM&&TM.sound.wrong();setTimeout(function(){if(mood==="sad")setMood("")},2200)}
-function success(s){cover(false);setMood("happy");owl.classList.add("jump");setBright(1);spawn(46,true);shooting();talk("ok");if(window.TM){TM.sound.win();TM.confetti(140)}setTimeout(function(){location.href=s.admin?"admin.html":(mode==="login"?"profile.html":"index.html")},1500)}
+function success(s){cover(false);setMood("happy");owl.classList.add("jump");setBright(1);spawn(46,true);shooting();talk("ok");if(window.TM){TM.sound.win();TM.confetti(140)}setTimeout(function(){location.href=s.admin?"admin.html":nextPage()||(mode==="login"?"profile.html":"index.html")},1500)}
+// الصفحة التي جاء منها الطالب: من نفس الموقع فقط
+function nextPage(){var n=new URLSearchParams(location.search).get("next")||"";return /^[a-z0-9-]+\.html([?#][^\s"'<>\\]*)?$/i.test(n)&&!/^(login|admin)\.html/i.test(n)?n:""}
 $("form").addEventListener("submit",function(e){e.preventDefault();clearErr();if(!window.TM)return fail("ما قدرنا نحمّل الموقع. حدّث الصفحة.");
  var u=$("user").value.trim(),p=$("pass").value,rem=$("remember").checked;
  if(!u)return fail("اكتب اسم المستخدم 👤","fUser");if(!p)return fail("اكتب كلمة المرور 🔒","fPass");
@@ -397,7 +399,12 @@ $("form").addEventListener("submit",function(e){e.preventDefault();clearErr();if
 var s=window.TM&&TM.Auth.current();
 if(s){$("forms").hidden=true;$("logged").hidden=false;$("h1").textContent="حيّاك الله 🦉";$("sub").textContent="";$("loggedMsg").textContent=TM.pick(TM.lines.hi)+" يا "+s.user+"!";$("goHome").href=s.admin?"admin.html":"profile.html";$("goHome").textContent=s.admin?"لوحة المدير ⚙️":"لوحتي 🏆";setMood("happy");setBright(.9);talk("","حيّاك الله يا "+s.user+" 😄");
  $("out").onclick=function(){TM.Auth.logout();location.reload()}}
-else{var lk=window.TM&&TM.Auth.lockLeft();if(lk)fail("محاولات كثيرة غلط 🔒 انتظر شوي وجرب مرة ثانية.")}
+else{var cfg=window.TM_SITE&&TM_SITE.cfg||{},have=window.TM&&Object.keys(TM.LS.get("tm.accounts2",{})||{});
+ if(cfg.signup===false)$("sub").textContent="التسجيل مقفل حاليًا 🔒 اللي عنده حساب يقدر يدخل.";
+ else if(nextPage()&&have&&!have.length){setMode("reg");setTimeout(function(){$("sub").textContent="أول مرة هنا؟ سوّ حسابك باسم وكلمة مرور بس، وبعدها هذا الجهاز يتذكّرك."},300)}
+ else if(nextPage())$("sub").textContent="سجّل دخولك مرة وحدة، وهذا الجهاز يتذكّرك.";
+ if(have&&have.length===1&&!$("user").value)$("user").value=TM.LS.get("tm.accounts2",{})[have[0]].name||"";
+ var lk=window.TM&&TM.Auth.lockLeft();if(lk)fail("محاولات كثيرة غلط 🔒 انتظر شوي وجرب مرة ثانية.")}
 })();
 </script>
 </body>

@@ -39,7 +39,27 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 .vbar{display:grid;grid-template-columns:minmax(90px,170px) 1fr auto;gap:10px;align-items:center;font-size:.9rem}
 .vbar i{display:block;height:12px;border-radius:6px;background:var(--c-indigo);min-width:3px}
 .vbar b{font-variant-numeric:tabular-nums}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+#tabs[hidden]{display:none}
+#tabs button{font:inherit;font-weight:700;white-space:nowrap;padding:9px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+#tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+[data-pane]{display:flex;flex-direction:column;gap:26px}[data-pane][hidden]{display:none}
+.af{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:.95rem}.af>span{font-weight:700}.af small{color:var(--muted);line-height:1.8}
+.af input:not([type=radio]):not([type=checkbox]),.af select,.af textarea,.row select,.opl textarea,.row input:not([type=radio]):not([type=checkbox]):not([type=file]),.opl input[type=text]{font:inherit;width:100%;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-width:0;box-sizing:border-box}
+.af textarea,.opl textarea{line-height:1.8;resize:vertical}
+.row select,.row input[type=text],.row input[type=date]{width:auto;flex:1 1 170px}
+.evg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.opl{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.opl input[type=radio],.opl input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:var(--accent)}
+.ckg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px 12px}
+details.ad{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:0 14px}details.ad>summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:24px}details.ad>:last-child{padding-bottom:14px}
+.qtx{margin:0;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}.st:empty{display:none}.st{margin:0}
+.adlg{width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:18px;box-sizing:border-box}
+.adlg::backdrop{background:rgba(0,0,0,.5)}
+.guide h3{margin:10px 0 0}.guide ul,.guide ol{margin:0;padding-inline-start:22px;line-height:2}.guide p{margin:0;line-height:2}
+@media print{#tabs,.topbar,.hero,#main>:not([data-pane=guide]),.guide .row{display:none!important}}
 </style>
+<link rel="stylesheet" href="page.css?v=1">
+<script src="site.js?v=1"></script>
 </head>
 <body data-tool="admin">
 <header class="topbar"><div class="wrap"><a class="brand" href="index.html">طريق المئة</a><nav><a href="admin.html" aria-current="page">لوحة المدير</a></nav></div></header>
@@ -52,12 +72,27 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
   <p class="srcnote" id="cloudSt">جاري الاتصال بقاعدة بيانات الموقع…</p>
 </header>
 
+<nav id="tabs" hidden aria-label="أقسام اللوحة"><button type="button" data-tab="home" aria-selected="true">الرئيسية 🏠</button><button type="button" data-tab="edit" aria-selected="false">التعديل ✏️</button><button type="button" data-tab="add" aria-selected="false">الإضافة ➕</button><button type="button" data-tab="stu" aria-selected="false">الطلاب 🎓</button><button type="button" data-tab="set" aria-selected="false">الإعدادات ⚙️</button><button type="button" data-tab="back" aria-selected="false">النسخ والتراجع ↩️</button><button type="button" data-tab="guide" aria-selected="false">الدليل 📖</button></nav>
 <main id="main" hidden>
+<div data-pane="home">
 <section class="kpis">
   <div class="kpi" style="--c:var(--c-indigo)"><b id="kAcc">0</b><span>حسابات في قاعدة البيانات</span></div>
   <div class="kpi" style="--c:var(--c-coral)"><b id="kRep">0</b><span>بلاغات جديدة</span></div>
   <div class="kpi" style="--c:var(--c-green)"><b id="kAct">0</b><span>نشطين آخر 7 أيام</span></div>
   <div class="kpi" style="--c:var(--c-sun)"><b id="kLocal">0</b><span>حسابات على هذا الجهاز</span></div>
+</section>
+
+<section class="block">
+  <h2>البلاغات 🐞</h2>
+  <p class="srcnote">تظهر هنا البلاغات المرسلة «مباشرة». لما تضغط «تم الإصلاح» توصل لصاحب البلاغ رسالة شكر مرة واحدة، أول ما يدخل الموقع.</p>
+  <div class="row"><button class="btn ghost" type="button" id="showDone">أظهر المنجزة أيضًا</button></div>
+  <div id="reps" class="block"></div>
+</section>
+
+<section class="block">
+  <h2>أطلق حدثًا للموقع 🌍</h2>
+  <p class="srcnote">اكتب جملة واختر شكلها، ثم أطلقها. تظهر لكل زائر كلما دخل الموقع، وتصل حتى لمن يفتح الموقع في هذه اللحظة.</p>
+  <div id="evBox"></div>
 </section>
 
 <section class="block">
@@ -76,32 +111,47 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
 </section>
 
 <section class="block">
-  <h2>أطلق حدثًا للموقع 🌍</h2>
-  <p class="srcnote">اكتب جملة واختر شكلها، ثم أطلقها. تظهر لكل زائر كلما دخل الموقع، وتصل حتى لمن يفتح الموقع في هذه اللحظة.</p>
-  <div id="evBox"></div>
-</section>
-
-<section class="block">
-  <h2>البلاغات 🐞</h2>
-  <p class="srcnote">تظهر هنا البلاغات المرسلة «مباشرة». لما تضغط «تم الإصلاح» توصل لصاحب البلاغ رسالة شكر مرة واحدة، أول ما يدخل الموقع.</p>
-  <div class="row"><button class="btn ghost" type="button" id="showDone">أظهر المنجزة أيضًا</button></div>
-  <div id="reps" class="block"></div>
-</section>
-
-<section class="block">
-  <h2>الطلاب وتقدّمهم</h2>
-  <div class="tbl"><table><thead><tr><th>الاسم</th><th>النقاط</th><th>المستوى</th><th>أيام متتالية</th><th>آخر نشاط</th><th>أوسمة</th><th>إيميل</th></tr></thead><tbody id="stu"><tr><td colspan="7">لا يوجد بعد.</td></tr></tbody></table></div>
-  <p class="srcnote">تظهر هنا الحسابات التي حُفظت في قاعدة البيانات. الطالب الذي يفتح الموقع برابط عام يُحفظ حسابه وتقدّمه على جهازه فقط.</p>
-</section>
-
-<section class="block">
   <h2>أدوات المشرف</h2>
   <div class="row"><a class="btn" href="review.html">قائمة مراجعة المعلم 📋</a><a class="btn ghost" href="index.html">الموقع 🏠</a><button class="btn ghost" type="button" id="out">تسجيل خروج</button></div>
 </section>
 
+</div>
+<div data-pane="edit" hidden>
+<section class="block">
+  <h2>تعديل الكلمات ✏️</h2>
+  <p class="srcnote">غيّر أي كلمة أو عنوان في الموقع.</p>
+  <div id="words" class="block"></div>
+</section>
+<section class="block">
+  <h2>الأسئلة ❓</h2>
+  <p class="srcnote">ابحث عن أي سؤال، وعدّله أو أخفه، أو أضف سؤالًا جديدًا.</p>
+  <div id="qs" class="block"></div>
+</section>
+</div>
+<div data-pane="add" hidden>
+<section class="block">
+  <h2>ملخصات وأسئلة وروابط</h2>
+  <p class="srcnote">تظهر داخل المادة اللي تختارها، تحت «إضافات جديدة».</p>
+  <div id="pages" class="block"></div>
+</section>
+<section class="block">
+  <h2>مادة جديدة</h2>
+  <p class="srcnote">تظهر في الصفحة الرئيسية بجانب المواد.</p>
+  <div id="subs" class="block"></div>
+</section>
+</div>
+<div data-pane="stu" hidden>
+<section class="block">
+  <h2>الطلاب 🎓</h2>
+  <p class="srcnote">كل الحسابات المسجّلة، ونقاطهم، وكلمات المرور المنسية.</p>
+  <div id="stuBox" class="block"></div>
+</section>
+</div>
+<div data-pane="set" hidden>
+<div id="sets" class="block" style="gap:26px"></div>
 <section class="block">
   <h2>كلمة مرور المدير 🔑</h2>
-  <p class="srcnote">اسم دخول المدير: <b>zaid</b>. غيّر كلمة المرور من هنا (تحتاج كلمة المرور الحالية).</p>
+  <p class="srcnote">اسم دخول المدير: <b id="anm">zaid</b>. غيّر كلمة المرور من هنا (تحتاج كلمة المرور الحالية).</p>
   <form id="pwF" class="block" autocomplete="off" style="max-width:420px">
     <label>كلمة المرور الحالية<input type="password" id="pwOld" autocomplete="current-password" required></label>
     <label>كلمة المرور الجديدة<input type="password" id="pwNew" autocomplete="new-password" minlength="8" required></label>
@@ -110,11 +160,41 @@ input[type=text],input[type=tel],input[type=date]{font:inherit;padding:9px 12px;
     <p class="srcnote" id="pwMsg" role="status"></p>
   </form>
 </section>
+</div>
+<div data-pane="back" hidden>
+<div id="back" class="block" style="gap:26px"></div>
+</div>
+<div data-pane="guide" hidden>
+<section class="block guide">
+<h2>دليل المدير</h2>
+<p>كل شيء هنا يُحفظ في قاعدة البيانات ويظهر للطلاب خلال دقائق، بدون برامج وبدون كود.</p>
+<h3>أبغى أعدّل كلمة أو جملة</h3>
+<ol><li>من «التعديل» اختر الصفحة وافتحها.</li><li>اضغط النص اللي تبغى تغيّره، واكتب الجديد، واحفظ.</li><li>تقدر أيضًا تفتح أي صفحة في الموقع وتضغط «عدّل هذه الصفحة» تحت.</li></ol>
+<h3>أبغى أصلّح سؤالًا أو إجابة</h3>
+<ol><li>من «التعديل» انزل إلى «الأسئلة»، واختر البنك، وابحث بكلمة من السؤال.</li><li>اضغط «عدّل»، وغيّر السؤال أو الخيارات أو الإجابة الصحيحة.</li><li>لو السؤال ما يناسب، اضغط «أخفه». ما ينحذف، وتقدر ترجّعه.</li></ol>
+<h3>أبغى أضيف شيئًا جديدًا</h3>
+<ul><li>سؤال في بنك موجود: «التعديل» ثم «أضف سؤالًا جديدًا».</li><li>ملخص أو أسئلة أو رابط ملف: «الإضافة»، واختر المادة اللي يظهر فيها.</li><li>مادة كاملة جديدة: «الإضافة»، أضف المادة أول، ثم أضف لها الملخصات والأسئلة.</li></ul>
+<h3>طالب نسي كلمة المرور</h3>
+<p>من «الطلاب» ابحث عن اسمه واضغط «كلمة مرور جديدة»، وأعطه الكلمة. نقاطه تبقى مثل ما هي. تأكد أول أن اللي يطلب هو صاحب الحساب نفسه.</p>
+<h3>غلطت في تعديل</h3>
+<p>من «النسخ والتراجع» اضغط «تراجع عن هذا التغيير». ونزّل نسخة احتياطية قبل أي تعديل كبير.</p>
+<h3>بداية سنة جديدة</h3>
+<ul><li>نزّل نسخة احتياطية.</li><li>من «الإعدادات» حدّث مواعيد الاختبارات، وأخفِ أي مادة تغيّر منهجها إلى أن تتعدّل.</li><li>راجع الأسئلة على كتب السنة الجديدة، وعدّل اللي تغيّر.</li></ul>
+<h3>تسليم الموقع لشخص ثاني</h3>
+<ol><li>نزّل نسخة احتياطية واحفظها عندك.</li><li>من «الإعدادات» حط اسم دخول للمدير الجديد.</li><li>غيّر كلمة مرور المدير لكلمة جديدة، وأعطه الاسم والكلمة وجهًا لوجه أو في رسالة خاصة.</li><li>خلّه يدخل قدامك ويقرأ هذا الدليل، ثم يغيّر الكلمة بنفسه.</li></ol>
+<h3>أشياء ما تتغيّر من هنا</h3>
+<ul><li>شكل الموقع وطريقة عمل الأدوات، والتدريبات التفاعلية مثل علامات الإعراب. هذه تحتاج تعديلًا في ملفات الموقع نفسها.</li><li>ملكية الموقع (GitHub) وقاعدة البيانات (Firebase) تبقى عند صاحب الموقع الأول، وهو اللي يقدر يستعيد كلمة مرور المدير لو ضاعت.</li></ul>
+<div class="row"><button class="btn ghost" type="button" onclick="print()">اطبع الدليل 🖨️</button></div>
+</section>
+</div>
 </main>
 <footer class="site">لوحة المدير · طريق المئة</footer>
 </div>
 
 <script src="tm.js"></script>
+<script src="page-view.js?v=1"></script>
+<script src="admin-edit.js?v=1"></script>
+<script src="admin-tools.js?v=1"></script>
 <script src="event.js?v=6"></script>
 <script src="event-admin.js?v=2"></script>
 <script>
@@ -135,7 +215,7 @@ TM.cloud.ready.then(function(c){
  if((c.user||c.fb)&&!c.admin){$("main").hidden=true;$("gate").hidden=false;$("gate").querySelector("p").textContent="هذه اللوحة لصاحب الموقع فقط. سجّل الدخول بحساب المدير.";$("cloudSt").hidden=true;return}
  if(!c.db){$("cloudSt").className="srcnote ana";$("cloudSt").textContent="قاعدة البيانات غير متصلة. تأكد من الاتصال بالإنترنت ومن ملف إعدادات Firebase.";return}
  $("cloudSt").textContent=c.write===false?"متصل بقاعدة البيانات (قراءة فقط في هذا العرض).":"متصل بقاعدة البيانات ✅";
- try{TM_EVENT_ADMIN($("evBox"),c.db)}catch(e){$("evBox").textContent="ما اشتغل قسم الأحداث. حدّث الصفحة وجرّب مرة ثانية."}loadVisits();loadReps();loadStudents();});
+ try{TM_EVENT_ADMIN($("evBox"),c.db)}catch(e){$("evBox").textContent="ما اشتغل قسم الأحداث. حدّث الصفحة وجرّب مرة ثانية."}loadVisits();loadReps();TM_ADMIN_START();$("anm").textContent=TM_SITE.cfg.adminName||"zaid"});
 var PG={login:"الدخول",feedback:"بلّغ عن خطأ",profile:"لوحتي","text-adi":"نص: أرقت لمكفهر","text-banat":"نص: بانت سعاد","text-buruj":"نص: سورة البروج","text-hassan":"نص: عفت ذات الأصابع","text-nabigha":"نص: أتاني أبيت اللعن","text-saffat":"نص: إبراهيم الخليل","text-safina":"نص: القائم على حدود الله","text-tahur":"نص: الطهور شطر الإيمان"};
 function pageName(k){if(PG[k])return PG[k];var t=TM.TOOLS.filter(function(x){return x.f===k+".html"})[0];if(!t)return k;return t.t+(/^wat-/.test(k)?" (هذا وطني)":/^it-/.test(k)?" (التقنية)":/^ar2-/.test(k)?" (عربي 2)":/^isl2-/.test(k)?" (إسلامية 2)":/^isl-/.test(k)?" (إسلامية 1)":"")}
 function bars(el,rows){el.innerHTML="";var mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat(1));rows.forEach(function(r){var d=document.createElement("div");d.className="vbar";d.innerHTML="<span></span><div><i></i></div><b></b>";d.querySelector("span").textContent=r[0];d.querySelector("i").style.width=(r[1]/mx*100)+"%";d.querySelector("b").textContent=r[1];el.appendChild(d)})}
@@ -154,9 +234,6 @@ function drawReps(){var el=$("reps");el.innerHTML="";var n=0;reports.forEach(fun
  d.querySelector("button").onclick=function(){var ri=d.querySelector(".rp"),rt=ri?ri.value.trim():"";var ref=TM.cloud.db.doc("feedback/"+x.doc);ref.get().then(function(sn){var data=JSON.parse(JSON.stringify(sn.data()||{reports:[]}));var r=data.reports.filter(function(y){return y.at===x.r.at})[0];if(r){if(r.status==="done"){r.status="new";delete r.fixedAt;delete r.reply}else{r.status="done";r.fixedAt=Date.now();if(rt)r.reply=rt}}return ref.set(data)}).then(loadReps).catch(function(){})};el.appendChild(d)});
  $("kRep").textContent=n;if(!el.children.length)el.innerHTML='<p class="lede">لا توجد بلاغات '+(showDone?"":"جديدة ")+'حتى الآن 🎉</p>';}
 $("showDone").onclick=function(){showDone=!showDone;this.textContent=showDone?"أخفِ المنجزة":"أظهر المنجزة أيضًا";drawReps()};
-function loadStudents(){var db=TM.cloud.db;db.collection("vault").get().then(function(q){var rows=[],week=Date.now()-7*864e5,act=0;q.docs.forEach(function(d){var v=d.data()||{},A=v.accounts||{},P=v.progress||{};Object.keys(A).forEach(function(k){var a=A[k]||{},p=P[k]||{};if((Number(p.updated)||0)>week)act++;rows.push({n:String(a.name||k).slice(0,30),xp:Number(p.xp)||0,st:Number(p.streak)||0,last:String(p.last||"").slice(0,10),b:Object.keys(p.badges||{}).length,e:String(a.email||"").slice(0,120)})})});rows.sort(function(x,y){return y.xp-x.xp});$("kAcc").textContent=rows.length;$("kAct").textContent=act;
- var tb=$("stu");tb.innerHTML="";if(!rows.length){tb.innerHTML='<tr><td colspan="7">لا يوجد بعد.</td></tr>';return}
- rows.forEach(function(x){var tr=document.createElement("tr");[x.n,x.xp,TM.levelOf(x.xp).name,x.st,x.last,x.b,x.e||"—"].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}).catch(function(){})}
 })();
 </script>
 </body>

@@ -9,6 +9,7 @@
 <meta property="og:description" content="بطاقات مراجعة الأدب والنقد في اللغة العربية (1) بعبارة الكتاب. اللغة العربية (1) للصف الثاني عشر · معاهد العلوم الإسلامية">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_OM">
+<script src="site.js?v=1"></script>
 <script src="event-gate.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
@@ -131,8 +132,10 @@ var CU=(function(){try{var s=JSON.parse(localStorage.getItem("tm.session")||"nul
 function ck(i){return "tm.p."+CU+".card."+i}
 function get(i){try{var v=localStorage.getItem(ck(i));if(v==null){v=localStorage.getItem("card-"+i)}return parseInt(v||"0",10)}catch(e){return 0}}
 function set(i,v){try{localStorage.setItem(ck(i),String(v))}catch(e){}}
-var mem={};function box(i){return i in mem?mem[i]:(mem[i]=get(i))}
-function setBox(i,v){mem[i]=v;set(i,v)}
+var mem={};function box(i){return i in mem?mem[i]:(mem[i]=get(cid(i)))}
+// رقم البطاقة الأصلي ثابت حتى لو أخفى المدير بطاقة قبلها
+function cid(i){var c=C[i];return c&&c._i!=null?c._i:i}
+function setBox(i,v){mem[i]=v;set(cid(i),v)}
 function range(c){var m={quran:"15–19",hadith:"37–40",itidhar:"82–86"};if(m[c.d])return m[c.d];if(c.d==="sadr")return c.p===59?"59":"62–66";if(c.d==="madhahib")return c.p<30?"21–26":"42–47";return c.p<80?"69–73":"89–95";}
 function deckName(id){for(var i=0;i<D.length;i++)if(D[i].id===id)return D[i].t;return""}
 function inDeck(c){return deck==="all"||c.d===deck}
@@ -159,7 +162,7 @@ function renderStage(){var st=$("stage");st.innerHTML="";
  else{acts.innerHTML='<button type="button" class="no" id="noBtn">✗ ما عرفتها</button><button type="button" class="yes" id="yesBtn">✓ عرفتها</button>';}
  st.appendChild(acts);
  if(!open){$("flipBtn").onclick=function(){open=true;renderStage();};}
- else{$("yesBtn").onclick=function(){var nb=Math.min(3,Math.max(1,box(i))+1);setBox(i,nb);if(window.TM){TM.correct("cardk:"+i+":"+nb,2,$("yesBtn"));var m=0;C.forEach(function(c,j){if(box(j)>=3)m++});if(m>=25)TM.badge("card25");if(m>=C.length)TM.badge("cardall")}next();};$("noBtn").onclick=function(){setBox(i,1);window.TM&&TM.wrong($("noBtn"));next();};}}
+ else{$("yesBtn").onclick=function(){var nb=Math.min(3,Math.max(1,box(i))+1);setBox(i,nb);if(window.TM){TM.correct("cardk:"+cid(i)+":"+nb,2,$("yesBtn"));var m=0;C.forEach(function(c,j){if(box(j)>=3)m++});if(m>=25)TM.badge("card25");if(m>=C.length)TM.badge("cardall")}next();};$("noBtn").onclick=function(){setBox(i,1);window.TM&&TM.wrong($("noBtn"));next();};}}
 function next(){pos++;open=false;renderStage();renderProg();renderDecks();}
 function renderList(){var el=$("list");el.innerHTML="";D.forEach(function(d){if(deck!=="all"&&deck!==d.id)return;var h=document.createElement("h3");h.textContent=d.t;el.appendChild(h);
  C.forEach(function(c,i){if(c.d!==d.id)return;if(filter==="hard"&&box(i)!==1)return;if(filter==="exam"&&!c.x)return;var det=document.createElement("details");det.innerHTML='<summary>'+esc(c.q)+'</summary><div class="ans">'+esc(c.a)+'</div><div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+chips(c)+'</div>';el.appendChild(det);});});}

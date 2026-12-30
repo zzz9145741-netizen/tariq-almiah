@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لوحتي · طريق المئة</title>
 <meta name="robots" content="noindex">
+<script src="site.js?v=1"></script>
 <script src="event-gate.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
@@ -58,7 +59,7 @@
   <p class="eyebrow">لوحتي وتقدّمي</p>
   <h1><span class="emo">🏆</span><span id="hi">هلا والله!</span></h1>
   <p class="lede" id="sub">هنا تشوف وين وصلت، وكم باقي لك على المئة.</p>
-  <div class="guest" id="guest" hidden><p>أنت تذاكر كضيف 👤. تقدّمك محفوظ على هذا الجهاز فقط، وبينتقل لحسابك لما تسجّل.</p><a class="btn" href="login.html">سوّ حساب 🎟️</a></div>
+  <div class="guest" id="guest" hidden><p>سوّ حسابك عشان ينحفظ تقدّمك. اللي ذاكرته على هذا الجهاز بينتقل لحسابك.</p><a class="btn" href="login.html">سوّ حساب 🎟️</a></div>
 </header>
 
 <main>
@@ -110,7 +111,7 @@
 var $=function(id){return document.getElementById(id)};
 var s=TM.Auth.current(),p=TM.Prog.load(),L=TM.levelOf(p.xp);
 if(s&&s.admin){location.href="admin.html";return}
-$("hi").textContent=TM.pick(TM.lines.hi)+" يا "+(s?s.user:"ضيفنا")+"!";
+$("hi").textContent=TM.pick(TM.lines.hi)+" يا "+(s?s.user:"بطل")+"!";
 $("guest").hidden=!!s;$("accSec").hidden=!s;
 $("lvlName").textContent=L.name;$("xp").textContent=p.xp;
 var pct=L.to?Math.round((p.xp-L.from)/(L.to-L.from)*100):100;$("lvlBar").style.width=pct+"%";

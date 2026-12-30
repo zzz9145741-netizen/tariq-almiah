@@ -7,6 +7,7 @@
 <meta name="description" content="هذا وطني للصف الثاني عشر، الفصل الأول: بنك أسئلة لكل الدروس، فيه أسئلة اختبارات الوزارة من 2020/2021 إلى 2025/2026 بخرائطها وصورها مع نماذج إجاباتها، وأسئلة إضافية من نص الكتاب على نمط الاختبار.">
 <meta property="og:title" content="بنك الأسئلة · هذا وطني">
 <meta property="og:type" content="website">
+<script src="site.js?v=1"></script>
 <script src="event-gate.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
@@ -63,7 +64,7 @@ function src(q){return S[q.s].t+(isMin(q)?" · "+RD[q.rd]+" · سؤال "+q.k:""
 function tags(q){return '<span class="tags"><span class="sw '+(isMin(q)?"min":"our")+'">'+esc(src(q))+'</span></span>'}
 function fig(q){return q.img?'<a class="fig" href="'+esc(q.img.src)+'" target="_blank" rel="noopener"><img src="'+esc(q.img.src)+'" alt="'+esc(q.img.alt)+'" width="'+q.img.x+'" height="'+q.img.y+'" loading="lazy" style="max-width:min(100%,'+q.img.w+'px)"><small>اضغط الصورة لتكبيرها</small></a>':''}
 function table(q,key){return '<div class="t2"><table><thead><tr>'+q.h.map(function(h){return '<th scope="col">'+esc(h)+'</th>'}).join("")+'</tr></thead><tbody>'+q.r.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="'+(key?"key":"blank")+'">'+(key?esc(r[1]):"؟")+'</td></tr>'}).join("")+'</tbody></table></div>'}
-function page(q){return '<p class="pgn">الكتاب، ص '+esc(q.pg)+'</p>'}
+function page(q){return q.add?'':'<p class="pgn">الكتاب، ص '+esc(q.pg)+'</p>'}
 function note(q){return q.n?'<p class="note">'+esc(q.n)+'</p>':''}
 function lo(q){return quickMode||lesV().length!==1?lesOf(lname(q.l)):""}
 function card(q){var d=document.createElement("div");

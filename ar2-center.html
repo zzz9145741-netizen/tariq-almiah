@@ -7,6 +7,7 @@
 <meta name="description" content="اللغة العربية (2) للصف الثاني عشر: بنك أسئلة الوزارة لكل الدروس (النحو والصرف، والبلاغة، والعروض) مع الإجابات، واختبار تجريبي من 70 درجة بتوزيع الوزارة.">
 <meta property="og:title" content="أداة الاختبارات · اللغة العربية (2)">
 <meta property="og:type" content="website">
+<script src="site.js?v=1"></script>
 <script src="event-gate.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
@@ -77,7 +78,7 @@ var WR=I2.get("wr",{});
 $("les").innerHTML='<option value="0">كل الدروس ('+B.length+')</option>'+U.map(function(u){return '<optgroup label="'+esc(u.t)+'">'+L.filter(function(l){return l.u===u.k&&B.some(function(q){return q.l===l.n})}).map(function(l){return '<option value="'+l.n+'">'+esc(l.t)+' ('+B.filter(function(q){return q.l===l.n}).length+')</option>'}).join("")+'</optgroup>'}).join("");
 var cur=[],shown=0,quickMode=null;
 function mark(id,ok){if(ok){if(WR[id]){WR[id]--;if(WR[id]<=0)delete WR[id]}}else WR[id]=2;I2.set("wr",WR);$("wrongs").textContent="أخطائي ("+Object.keys(WR).length+")"}
-function tags(q){return '<span class="tags">'+q.ys.map(function(y){return '<span class="sw y">'+esc(y)+'</span>'}).join("")+(q.h?'<span class="sw h">حلّ مراجَع</span>':'<span class="sw w">نموذج الوزارة</span>')+'</span>'}
+function tags(q){return '<span class="tags">'+q.ys.map(function(y){return '<span class="sw y">'+esc(y)+'</span>'}).join("")+(q.add?'':q.h?'<span class="sw h">حلّ مراجَع</span>':'<span class="sw w">نموذج الوزارة</span>')+'</span>'}
 function lo(q){return quickMode||lesV().length!==1?lesOf(lname(q.l)):""}
 function card(q){var d=document.createElement("div");d.className="qx mc";
  if(q.t==="mc"||q.t==="tf"){var op=q.t==="mc"?q.o:["صح","خطأ"];d.innerHTML=(q.p?psg(q.p):'')+'<span class="qt">'+fmt(q.q)+'</span>'+tags(q)+'<div class="opts">'+op.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+fmt(o)+'</button>'}).join("")+'</div><div class="aw" hidden><p>'+fmt(q.a)+'</p>'+(q.n?'<p class="note">'+esc(q.n)+'</p>':'')+lo(q)+'</div>';

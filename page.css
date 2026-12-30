@@ -1,0 +1,21 @@
+/* الصفحات التي يضيفها المدير، ومعاينتها في لوحته */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.tl{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink)}
+.tl:hover{border-color:var(--accent)}
+.tl .e{flex:0 0 auto;font-size:1.4rem;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg)}
+.tl .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tl h3{font-size:1.04rem;margin:0}.tl p{color:var(--muted);font-size:.88rem;line-height:1.7;margin:0}
+.pgx{display:flex;flex-direction:column;gap:10px;line-height:2;overflow-wrap:anywhere}
+.pgx>*{margin:0}.pgx h2{margin-top:12px;font-size:1.3rem}.pgx h3{margin-top:6px;font-size:1.1rem}
+.pgx ul{padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
+.pgx img{max-width:100%;border-radius:12px;border:1px solid var(--line);align-self:flex-start}
+.pgx .pgn2{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-weight:600}
+.pgq{display:flex;flex-direction:column;gap:12px}
+.pgs{margin:0;font-weight:700;color:var(--muted)}
+.pgc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pgqt{margin:0;font-weight:700;line-height:1.9;white-space:pre-line}
+.pgo{display:flex;flex-direction:column;gap:8px;width:100%}
+.pgo button{font:inherit;text-align:start;padding:10px 14px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pgo button:disabled{cursor:default}.pgo button.ok{border-color:var(--good);color:var(--good);font-weight:700}.pgo button.no{border-color:var(--bad);color:var(--bad)}
+.pga{border-top:1px solid var(--line);padding-top:8px;width:100%;line-height:1.9;white-space:pre-line}.pga p{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}

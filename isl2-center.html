@@ -7,6 +7,7 @@
 <meta name="description" content="مركز اختبارات العلوم الإسلامية (2): بنك أسئلة لكل درس، واختبار تجريبي من 70 درجة، واختبارات الوزارة النهائية من 2014 إلى 2026 مع نماذج الإجابة، قابلة للطباعة. الصف الثاني عشر · معاهد العلوم الإسلامية">
 <meta property="og:title" content="مركز الاختبارات · العلوم الإسلامية (2)">
 <meta property="og:type" content="website">
+<script src="site.js?v=1"></script>
 <script src="event-gate.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&display=swap">
@@ -71,12 +72,12 @@ var E=window.ISL2_EXAMS,L=window.ISL2_LESSONS,U=window.ISL2_UNITS,$=I2.$,esc=I2.
 var SK={r:"حفظ",u:"فهم",a:"تطبيق",n:"تحليل",e:"تقويم"},RD={1:"الدور الأول",2:"الدور الثاني"},SEC=["","الأول","الثاني","الثالث","الرابع","الخامس"];
 function lname(n){return (L.filter(function(l){return l.n===n})[0]||{}).t||""}
 // البنك: كل الأسئلة مع دمج المكرر حرفيًا
-var B=[],seen={};E.forEach(function(e){e.q.forEach(function(q){var key=q.t+"|"+q.q.replace(/[^ء-ي0-9]/g,"")+"|"+(q.o?q.o.slice().sort().join():"");var tag=e.y+" "+(e.r===1?"د1":"د2");if(seen[key]&&seen[key].a===q.a){seen[key].ys.push(tag);return}var x=Object.assign({},q,{ys:[tag],id:e.id+"/"+q.s+q.k});if(!seen[key])seen[key]=x;B.push(x)})});
+var B=[],seen={};E.forEach(function(e){e.q.forEach(function(q){var key=q.t+"|"+q.q.replace(/[^ء-ي0-9]/g,"")+"|"+(q.o?q.o.slice().sort().join():"");var tag=e.y+" "+(e.r===1?"د1":"د2");if(seen[key]&&seen[key].a===q.a){seen[key].ys.push(tag);return}var x=Object.assign({},q,{ys:[tag],id:e.id+"/"+q.s+q.k});if(!seen[key])seen[key]=x;B.push(x)})});(window.ISL2_ADD||[]).forEach(function(q){B.push(q)});
 var WR=I2.get("wr",{});
 $("les").innerHTML='<option value="0">كل الدروس ('+B.length+')</option>'+U.map(function(u){return '<optgroup label="'+esc(u.t)+'">'+L.filter(function(l){return l.u===u.k}).map(function(l){return '<option value="'+l.n+'">'+l.n+'. '+esc(l.t)+' ('+B.filter(function(q){return q.l===l.n}).length+')</option>'}).join("")+'</optgroup>'}).join("");
 var cur=[],shown=0,quickMode=null;
 function mark(id,ok){if(ok){if(WR[id]){WR[id]--;if(WR[id]<=0)delete WR[id]}}else WR[id]=2;I2.set("wr",WR);$("wrongs").textContent="أخطائي ("+Object.keys(WR).length+")"}
-function tags(q){return '<span class="tags">'+q.ys.map(function(y){return '<span class="sw y">'+esc(y)+'</span>'}).join("")+'<span class="sk">'+SK[q.sk]+'</span><span class="sw w">نموذج الوزارة</span></span>'}
+function tags(q){return '<span class="tags">'+q.ys.map(function(y){return '<span class="sw y">'+esc(y)+'</span>'}).join("")+'<span class="sk">'+SK[q.sk]+'</span>'+(q.add?'':'<span class="sw w">نموذج الوزارة</span>')+'</span>'}
 function lo(q){return quickMode||lesV().length!==1?lesOf(lname(q.l)):""}
 function card(q){var d=document.createElement("div");d.className="qx mc";
  if(q.t==="mc"||q.t==="tf"){var op=q.t==="mc"?q.o:["صح","خطأ"];d.innerHTML='<span class="qt">'+(q.t==="tf"?I2.under(q.q):esc(q.q))+'</span>'+tags(q)+'<div class="opts">'+op.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div class="aw" hidden><p>'+esc(q.a)+'</p>'+(q.n?'<p class="note" style="white-space:pre-line">تنبيه: '+esc(q.n)+'</p>':'')+lo(q)+'</div>';
