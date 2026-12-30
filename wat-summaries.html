@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملخصات الدروس · هذا وطني</title>
+<meta name="description" content="ملخص لكل درس من دروس «هذا وطني» للصف الثاني عشر، الفصل الأول: ما تكرر في اختبارات الوزارة، ثم زبدة الدرس بجداول وخرائط وصور من الكتاب.">
+<meta property="og:title" content="ملخصات الدروس · هذا وطني">
+<meta property="og:type" content="website">
+<script src="event-gate.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="isl.css"><link rel="stylesheet" href="ar2.css"><link rel="stylesheet" href="wat.css?v=1"><link rel="stylesheet" href="it-sum.css?v=1"><link rel="stylesheet" href="wat-sum.css?v=1">
+</head>
+<body data-tool="wat-summaries">
+<header class="topbar"><div class="wrap"><a class="brand" href="index.html">طريق المئة</a>
+  <nav aria-label="أقسام الموقع"><a href="wat-summaries.html" aria-current="page">الملخصات</a><a href="wat-bank.html">بنك الأسئلة</a></nav></div></header>
+<div class="wrap">
+<header class="hero" id="hero"><p class="eyebrow">هذا وطني · الفصل الأول</p><h1>ملخصات الدروس</h1>
+ <div class="brief"><b class="t">باختصار</b><p>كل درس في صفحة واحدة: يبدأ بما تكرر في اختبارات الوزارة من 2020/2021 إلى 2025/2026، ثم زبدة الدرس بجداول قصيرة مع خرائط الكتاب وصوره.</p></div></header>
+<main>
+<section class="pane" id="home"><div class="stat" id="stat"></div><div id="units" class="pane"></div></section>
+<section class="pane" id="lesson" hidden></section>
+<div id="dl" data-dl="ملخص الدرس" data-dl-build="watSumSheet" data-dl-css="it-sum.css?v=1 wat-sum.css?v=1" hidden></div>
+</main>
+<footer class="site">المصادر: كتاب «هذا وطني» للصف الثاني عشر، طبعة 2026/2027، دروس الفصل الدراسي الأول (الوحدتان الأولى والثانية)، واختبارات الوزارة للفصل الأول من 2020/2021 إلى 2025/2026 مع نماذج إجاباتها. الصور والخرائط من الكتاب.</footer>
+</div>
+<script src="wat-data.js?v=a1"></script>
+<script src="wat-sum-data.js?v=a1"></script>
+<script src="ar2.js?v=s1"></script>
+<script>
+(function(){
+"use strict";
+var $=I2.$,esc=I2.esc,D=window.WAT_SUM,L=window.WAT_LESSONS,U=window.WAT_UNITS,Q=window.WAT_Q;
+var ORD=["","الأول","الثاني","الثالث"],UN=["","الأولى","الثانية"];
+var SEEN=I2.get("wat-sum",{}),cur=0;
+function les(n){return L.filter(function(l){return l.n===n})[0]}
+function sum(n){return D.filter(function(d){return d.n===n})[0]}
+function nq(n){return n===1?"سؤال واحد":n===2?"سؤالان":n+(n<=10?" أسئلة":" سؤالًا")}
+function times(n){return n===1?"جاء مرة واحدة":n===2?"جاء مرتين":"جاء "+n+(n<=10?" مرات":" مرة")}
+function ofMin(n){return Q.filter(function(q){return q.l===n&&q.s!=="us"}).length}
+function pages(l){return "ص "+l.p}
+// آخر سنة جاء فيها السؤال: المعرّف w261-5 يعني اختبار 2025/2026، الدور الأول
+function last(ids){var y=Math.max.apply(null,ids.map(function(i){return +i.slice(1,3)}));return "20"+(y-1)+"/20"+y}
+function rounds(ids){var n=ids.length;return n>1?'<span class="rd two">'+nq(n)+'، آخرها '+last(ids)+'</span>':'<span class="rd">'+last(ids)+'</span>'}
+function uniq(b){var s={};(b.ask||[]).forEach(function(a){a.q.forEach(function(i){s[i]=1})});return Object.keys(s).length}
+function ht(b){var n=uniq(b);return n?'<em class="ht">'+times(n)+' في الاختبارات</em>':''}
+function pg(p){return p==null?"":'<span class="pg">ص '+esc(p)+'</span>'}
+
+// ——— أنواع القطع ———
+function dots(a){return '<ul class="dot">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+function kv(a){return '<div class="kv">'+a.map(function(x){return '<p><b>'+esc(x[0])+':</b> '+esc(x[1])+'</p>'}).join("")+'</div>'}
+function eg(g){return g?'<span class="eg">مثال: '+esc(g)+'</span>':''}
+var K={
+ def:function(b){return (b.i?kv(b.i):'')+(b.more?'<p class="lb">'+esc(b.more.t)+'</p>'+dots(b.more.i):'')},
+ table:function(b){return '<div class="tb"><table><thead><tr>'+b.head.map(function(h){return '<th scope="col">'+esc(h)+'</th>'}).join("")+'</tr></thead><tbody>'+b.r.map(function(r){return '<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(function(c){return '<td>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'},
+ cards:function(b){return '<div class="cg">'+b.i.map(function(c){return '<div class="c1"><b>'+esc(c.t)+'</b>'+(c.x?'<p>'+esc(c.x)+'</p>':'')+eg(c.g)+'</div>'}).join("")+'</div>'},
+ steps:function(b){return '<ol class="st">'+b.i.map(function(c,i){return '<li><span class="n">'+(i+1)+'</span><div class="bd"><b>'+esc(c.t)+'</b>'+(c.x?'<p>'+esc(c.x)+'</p>':'')+eg(c.g)+'</div></li>'}).join("")+'</ol>'},
+ pair:function(b){return '<div class="pr2">'+[b.a,b.b].map(function(s){return '<div><b class="lb">'+esc(s.t)+'</b>'+dots(s.i)+'</div>'}).join("")+'</div>'}
+};
+// الصورة: في الصفحة رابط يفتحها كاملة، وفي ملف التنزيل صورة فقط
+function figs(b,dl){if(!b.img)return "";var one=b.img.length===1;
+ return '<div class="figs'+(one?" one":b.img.length>2?" many":"")+'">'+b.img.map(function(m){var src="wat-img/"+m.s+".webp",w=Math.round(Math.min(one?620:400,(dl?330:one?460:380)*m.w/m.z)),tg=dl?"div":"a";
+  return '<'+tg+' class="fig"'+(dl?'':' href="'+src+'" target="_blank" rel="noopener" title="اضغط الصورة لتكبيرها"')+'><img src="'+src+'" alt="'+esc(m.a)+'" width="'+m.w+'" height="'+m.z+'"'+(dl?'':' loading="lazy"')+' style="width:min(100%,'+w+'px)"><small>'+esc(m.c)+'</small></'+tg+'>'}).join("")+'</div>'}
+function block(b,i,dl){return '<section class="sb'+(b.ask?' ex':'')+'" data-i="'+i+'"><div class="hd"><h3>'+esc(b.h)+'</h3>'+ht(b)+pg(b.pg)+'</div>'+(b.x?'<p>'+esc(b.x)+'</p>':'')+K[b.k](b)+figs(b,dl)+(b.tip?'<p class="tipx"><b>تلميح:</b> '+esc(b.tip)+'</p>':'')+'</section>'}
+function line(a,dl){var s='<span>'+esc(a.x)+'</span>'+rounds(a.q);return '<li>'+(dl?'<div class="ln">'+s+'</div>':'<button type="button" class="ln" data-go="'+a.i+'">'+s+'</button>')+'</li>'}
+function exam(d,dl){var r=[];d.b.forEach(function(b,i){(b.ask||[]).forEach(function(a){r.push({i:i,x:a.x,q:a.q})})});
+ r.sort(function(a,b){return b.q.length-a.q.length||a.i-b.i});
+ var top=r.filter(function(a){return a.q.length>1}),one=r.filter(function(a){return a.q.length<2});
+ return '<section class="exam"><h3>ما تكرر في الاختبارات من هذا الدرس</h3><p class="sub">'+(dl?'مرتبة من الأكثر تكرارًا إلى الأقل.':'مرتبة من الأكثر تكرارًا. اضغط أي سطر لتصل إلى مكانه في الملخص.')+'</p><ul>'+top.map(function(a){return line(a,dl)}).join("")+'</ul>'+(one.length?'<details class="oneq"><summary>جاء مرة واحدة ('+one.length+')</summary><ul>'+one.map(function(a){return line(a,dl)}).join("")+'</ul></details>':'')+'</section>'}
+function title(l){return "الدرس "+ORD[l.d]+": "+l.f}
+function render(n,dl){var l=les(n),d=sum(n),u=U.filter(function(x){return x.n===l.u})[0];
+ return '<div class="sum"><header class="top"><p class="un">الوحدة '+UN[u.n]+': '+esc(u.t)+'</p><h2>'+esc(title(l))+'</h2><div class="meta"><span>'+pages(l)+'</span><span>'+nq(ofMin(n))+' من اختبارات الوزارة</span></div></header>'+exam(d,dl)+d.b.map(function(b,i){return block(b,i,dl)}).join("")+'</div>'}
+// يُستعمل في ملف التنزيل: بلا أزرار ولا روابط
+window.watSumSheet=function(){var e=document.createElement("div");e.innerHTML=render(cur||1,true);return e};
+
+// ——— الشاشات ———
+function drawHome(){var s=L.filter(function(l){return SEEN[l.n]}).length;$("stat").innerHTML=s?'<span>راجعت <b>'+s+'</b> من '+L.length+' دروس</span>':'';
+ $("units").innerHTML=U.map(function(u){return '<h2 class="sech">الوحدة '+UN[u.n]+': '+esc(u.t)+'</h2><div class="lgs">'+L.filter(function(l){return l.u===u.n}).map(function(l){return '<a href="#'+l.n+'"><span class="no">'+l.d+'</span><span class="tt"><b>'+esc(l.t)+'</b><small>'+pages(l)+' · '+nq(ofMin(l.n))+' من الاختبارات</small></span>'+(SEEN[l.n]?'<span class="ok" role="img" aria-label="راجعته">✓</span>':'')+'</a>'}).join("")+'</div>'}).join("")}
+function near(n,c,t){var l=les(n);return l?'<a class="'+c+'" href="#'+n+'"><small>'+t+'</small><b>'+esc(l.t)+'</b></a>':''}
+function seenBtn(n){return SEEN[n]?"✓ راجعت هذا الدرس":"أنهيت مراجعة الدرس"}
+function drawLesson(n){var all=Q.filter(function(q){return q.l===n}).length,h=$("lesson");
+ h.innerHTML='<div><a class="back" href="#">→ كل الدروس</a></div>'+render(n,false)+'<div class="row act"><a class="btn" href="wat-bank.html#bank/'+n+'">تدرّب على أسئلة الدرس ('+all+')</a><a class="btn ghost" href="wat-bank.html#bank/'+n+'/w">أسئلة الوزارة فقط ('+ofMin(n)+')</a><button type="button" class="btn ghost" id="seen" aria-pressed="'+!!SEEN[n]+'">'+seenBtn(n)+'</button></div><nav class="nx" aria-label="التنقل بين الدروس">'+near(n-1,"prv","الدرس السابق")+near(n+1,"nxt","الدرس التالي")+'</nav>';
+ $("seen").onclick=function(){if(SEEN[n])delete SEEN[n];else{SEEN[n]=1;if(window.TM&&TM.complete)TM.complete("wat:sum:"+n,15,"أحسنت، الدرس صار جاهزًا",this)}I2.set("wat-sum",SEEN);this.textContent=seenBtn(n);this.setAttribute("aria-pressed",!!SEEN[n])}}
+$("lesson").addEventListener("click",function(e){var b=e.target.closest("button[data-go]");if(!b)return;
+ var t=this.querySelector('.sb[data-i="'+b.dataset.go+'"]');t.scrollIntoView({behavior:"smooth",block:"start"});t.classList.add("hit");setTimeout(function(){t.classList.remove("hit")},1600)});
+function route(){var n=+(location.hash||"").slice(1);cur=n&&les(n)&&sum(n)?n:0;$("home").hidden=!!cur;$("hero").hidden=!!cur;$("lesson").hidden=!cur;$("dl").hidden=!cur;
+ if(cur){drawLesson(cur);var l=les(cur);$("dl").setAttribute("data-dl","ملخص "+l.t);document.title="ملخص "+l.t+" · هذا وطني"}else{drawHome();document.title="ملخصات الدروس · هذا وطني"}
+ window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+<script src="dlx.js"></script>
+<script src="tm.js"></script>
+</body>
+</html>

@@ -81,7 +81,7 @@
 .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .subj{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;border-inline-start:5px solid var(--sc)}
 .subj:hover{border-color:var(--sc)}
-.subj.ar{--sc:#8f5a1e}.subj.isl{--sc:#4d6b45}.subj.isl2{--sc:#7d4336}.subj.ar2{--sc:#2f5d8a}.subj.it{--sc:#14696d}
+.subj.ar{--sc:#8f5a1e}.subj.isl{--sc:#4d6b45}.subj.isl2{--sc:#7d4336}.subj.ar2{--sc:#2f5d8a}.subj.it{--sc:#14696d}.subj.wat{--sc:#66497c}
 .subj .e{font-size:1.8rem}
 .subj b{font-family:var(--display);font-size:1.3rem;word-spacing:.15em}
 .subj span{color:var(--muted);font-size:.92rem}
@@ -121,6 +121,7 @@
     <a class="subj isl" href="#isl1"><span class="e">📗</span><b>العلوم الإسلامية (1)</b><span>القرآن الكريم، والحديث الشريف، والسيرة النبوية.</span><span class="cnt">7 أدوات</span></a>
     <a class="subj isl2" href="#isl2"><span class="e">📕</span><b>العلوم الإسلامية (2)</b><span>العقيدة، والفقه: الزكاة والحج والميراث.</span><span class="cnt">6 أدوات</span></a>
     <a class="subj it" href="#it"><span class="e">💻</span><b>تقنية المعلومات</b><span>إدارة المشاريع، والتحوُّل الرقمي: ملخص لكل درس، وخرائط ذهنية للحفظ، وأسئلة الوزارة وأسئلة من عندنا.</span><span class="cnt">3 أدوات</span></a>
+    <a class="subj wat" href="#wat"><span class="e">🏰</span><b>هذا وطني</b><span>تاريخ عُمان، والبيئة: ملخصات بخرائط الكتاب وصوره، وأسئلة 11 اختبارًا وزاريًّا.</span><span class="cnt">أداتان</span></a>
   </div>
   <a class="bugnote" href="feedback.html"><span class="e">🐞</span><span><b>لقيت خطأ؟</b> الموقع جديد وقد يفوتنا شيء. إذا شفت معلومة غلط أو شيئًا لا يعمل، صوّره وأرسله لنا، وكل بلاغ يفيد كل الطلاب.</span><span class="go">بلّغ الآن ←</span></a>
   <div class="welcome" id="welcome">
@@ -223,6 +224,15 @@
    <a class="tl" href="it-summaries.html" data-k="it-summaries"><span class="e">📒</span><span class="tx"><h3>ملخصات الدروس</h3><p>زبدة كل درس في صفحة: ما جاء في الاختبار، والمهارات العملية بخطوات قصيرة.</p></span></a>
    <a class="tl" href="it-maps.html" data-k="it-maps"><span class="e">🧠</span><span class="tx"><h3>الخرائط الذهنية</h3><p>كل عنوان بعدد نقاطه وصورها وكلمة تجمعها، وخريطة للتعاريف، ومقارنات تفك التشابه.</p></span></a>
    <a class="tl" href="it-bank.html" data-k="it-bank"><span class="e">🗂️</span><span class="tx"><h3>بنك الأسئلة</h3><p>الوحدة الأولى: إدارة المشاريع، والوحدة الثانية: التحوُّل الرقمي. كل سؤال مكتوب عليه مصدره.</p></span></a>
+  </div>
+</section>
+
+<section class="view" id="wat" data-view hidden>
+  <button type="button" class="back" data-back="home">→ كل المواد</button>
+  <header class="hero" style="padding-top:8px"><p class="eyebrow">الصف الثاني عشر · الفصل الأول</p><h1>هذا وطني</h1><p class="lede">دروس الفصل الأول من طبعة 2026/2027: عُمان في عصور النباهنة واليعاربة والبوسعيد، ثم البيئة وقضاياها. راجع الملخص أولًا، ثم حلّ أسئلة الوزارة من 2020/2021 إلى 2025/2026 مع نماذج إجاباتها.</p></header>
+  <div class="tools">
+   <a class="tl" href="wat-summaries.html" data-k="wat-summaries"><span class="e">📒</span><span class="tx"><h3>ملخصات الدروس</h3><p>كل درس في صفحة: ما تكرر في الاختبارات، ثم زبدة الدرس بالجداول والخرائط والصور.</p></span></a>
+   <a class="tl" href="wat-bank.html" data-k="wat-bank"><span class="e">🗂️</span><span class="tx"><h3>بنك الأسئلة</h3><p>اختر درسًا أو عدة دروس تختلط أسئلتها. الأسئلة بصورها وخرائطها كما جاءت في الاختبار.</p></span></a>
   </div>
 </section>
 

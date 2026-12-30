@@ -13,12 +13,12 @@ function table(it,key){return '<table class="tb"><tr>'+it.h.map(function(x){retu
 function lines(m){var n=Math.max(1,Math.min(6,Math.round(m*1.6))),s="";for(var i=0;i<n;i++)s+='<div class="ln"></div>';return s}
 // d={title,sub,subject,time,total,note,sections:[{t,m,items:[{no,q,t,o,c,a,m,n}]}]}
 function body(d,key){
- var h='<div class="hd"><div class="r"><span>المادة: <b>'+esc(d.subject)+'</b></span><span>الصف: <b>الثاني عشر</b></span><span>الزمن: <b>'+esc(d.time||"ثلاث ساعات")+'</b></span></div><h1>'+esc(d.title)+(key?" — نموذج الإجابة":"")+'</h1>'+(d.sub?'<h2>'+esc(d.sub)+'</h2>':'')+'<div class="r"><span>الدرجة الكلية: <b>'+d.total+'</b></span><span>عدد الأسئلة: <b>'+(d.nq||d.sections.length)+'</b></span><span>الإجابة في الورقة نفسها</span></div></div>';
- if(!key)h+='<div class="nm"><span>الاسم: ..............................................</span><span>الشعبة: ...............</span><span>التاريخ: ..... / ..... / ........</span><span>الدرجة: ......... / '+d.total+'</span></div>';
- d.sections.forEach(function(s,si){h+='<div class="sec"><div class="t"><span>'+esc(s.t||("السؤال "+ORD[si+1]+":"))+'</span><i>'+(key?"":"....... / ")+s.m+'</i></div>';var last="";
+ var h='<div class="hd"><div class="r"><span>المادة: <b>'+esc(d.subject)+'</b></span><span>الصف: <b>الثاني عشر</b></span><span>الزمن: <b>'+esc(d.time||"ثلاث ساعات")+'</b></span></div><h1>'+esc(d.title)+(key?" — نموذج الإجابة":"")+'</h1>'+(d.sub?'<h2>'+esc(d.sub)+'</h2>':'')+'<div class="r">'+(d.nm?'':'<span>الدرجة الكلية: <b>'+d.total+'</b></span>')+'<span>عدد الأسئلة: <b>'+(d.nq||d.sections.length)+'</b></span><span>الإجابة في الورقة نفسها</span></div></div>';
+ if(!key)h+='<div class="nm"><span>الاسم: ..............................................</span><span>الشعبة: ...............</span><span>التاريخ: ..... / ..... / ........</span>'+(d.nm?'':'<span>الدرجة: ......... / '+d.total+'</span>')+'</div>';
+ d.sections.forEach(function(s,si){h+='<div class="sec"><div class="t"><span>'+esc(s.t||("السؤال "+ORD[si+1]+":"))+'</span>'+(d.nm?'':'<i>'+(key?"":"....... / ")+s.m+'</i>')+'</div>';var last="";
   s.items.forEach(function(it){var g=it.t==="mc"?"ظلّل الشكل المقترن بالإجابة الصحيحة من البدائل المعطاة:":it.t==="f"?"أكمل العبارات الآتية بما يناسبها:":it.t==="tf"&&d.mk?"ظلّل (صح) أمام العبارة الصحيحة، و(خطأ) أمام العبارة الخطأ:":it.t==="tf"?"ظلّل الشكل أمام العبارة الصحيحة، وصوّب ما تحته خط إن كانت العبارة خطأ:":"";
    if(g&&g!==last)h+='<p class="g">'+g+'</p>';last=g;
-   var mk='<span class="m">('+it.m+(it.m===1?" درجة":it.m===2?" درجتان":it.m===1.5?" درجة ونصف":" درجات")+')</span>';
+   var mk=d.nm?'':'<span class="m">('+it.m+(it.m===1?" درجة":it.m===2?" درجتان":it.m===1.5?" درجة ونصف":" درجات")+')</span>';
    h+='<div class="q"><div class="h"><span class="no">'+esc(it.no)+'.</span><span class="tx">'+(it.t==="tf"&&!d.mk?under(it.q):um(it.q))+(it.s?' <span class="src">['+esc(it.s)+']</span>':'')+'</span>'+(it.t==="tf"?'<span class="tf"><span><i class="b'+(key&&it.c===0?" on":"")+'"></i>صح</span><span><i class="b'+(key&&it.c===1?" on":"")+'"></i>خطأ</span></span>':'')+mk+'</div>';
    if(it.im)h+='<img class="im" src="'+esc(it.im)+'" alt=""'+(it.imw?' style="width:'+Math.round(it.imw*.8)+'px"':'')+'>';
    if(it.t==="tb")h+=table(it,key);

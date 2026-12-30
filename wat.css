@@ -1,0 +1,39 @@
+/* هذا وطني — بنفسجي هادئ؛ يُحمَّل بعد ar2.css ويغيّر ألوانها فقط، مع أشكال بنك الأسئلة */
+:root{
+  --hue:#66497c;
+  --accent:#66497c; --accent-soft:#f0ebf4; --accent-ink:#ffffff;
+  --bg:#f8f6fa; --line:#e3dce8;
+  --amber-grad:#66497c; --amber-ink:#ffffff; --c-brand:#66497c;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --hue:#c3a9d8; --accent:#c3a9d8; --accent-soft:#271e30; --accent-ink:#1d1226;
+  --bg:#141117; --line:#372e40; --amber-grad:#c3a9d8; --amber-ink:#1d1226; --c-brand:#c3a9d8}}
+:root[data-theme="dark"]{
+  --hue:#c3a9d8; --accent:#c3a9d8; --accent-soft:#271e30; --accent-ink:#1d1226;
+  --bg:#141117; --line:#372e40; --amber-grad:#c3a9d8; --amber-ink:#1d1226; --c-brand:#c3a9d8}
+
+.flt{display:flex;flex-direction:column;gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.sech{font-size:1.25rem;border-bottom:2px solid var(--accent);padding-bottom:4px;margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.sech small{color:var(--muted);font-weight:400;font-size:.8rem;font-family:var(--body)}
+.parth{font-size:1rem;font-family:var(--body);font-weight:700;border-inline-start:4px solid var(--accent);padding-inline-start:10px;margin-top:4px}
+.parth.our{border-color:var(--gold)}
+.parth small{color:var(--muted);font-weight:400}
+.qx{display:flex;flex-direction:column;gap:8px}
+.qt{white-space:pre-line}
+.sw.min{background:var(--accent-soft);color:var(--accent)}
+.sw.our{background:var(--gold-soft);color:var(--gold)}
+.aw p{white-space:pre-line}
+.aw b.hd{color:var(--accent)}
+.qx .aw{gap:8px}
+.note{font-size:.85rem;background:var(--gold-soft);border-radius:8px;padding:4px 10px}
+.pgn{font-size:.8rem;color:var(--muted)}
+.fig{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--muted)}
+.fig img{height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;box-sizing:border-box}
+.fig small{font-size:.75rem}
+.t2 td.blank{text-align:center;color:var(--muted);width:34%}
+.t2 td.key{font-weight:700;color:var(--good);background:var(--good-soft);width:34%}
+@media (max-width:520px){.t2 td.key,.t2 td.blank{width:40%}}
+/* الخيارات والأسئلة متعددة الأسطر */
+.opt{white-space:pre-line}
+.fig img{background:#fff}

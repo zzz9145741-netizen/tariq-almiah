@@ -1,0 +1,12 @@
+/* إضافات ملخصات «هذا وطني»: الصور والأسئلة التي جاءت مرة واحدة. تُحمَّل بعد it-sum.css وتُضاف إلى ملف التنزيل */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;align-items:start}
+.figs.one{grid-template-columns:1fr}
+.figs.many{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+@media (max-width:560px){.figs.many{grid-template-columns:1fr 1fr}}
+.fig{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--muted)}
+.fig img{height:auto;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px;box-sizing:border-box}
+.fig small{font-size:.82rem;text-align:center;line-height:1.6}
+a.fig:hover img{border-color:var(--accent)}
+.oneq summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--gold);padding:8px 2px;min-height:40px;box-sizing:border-box}
+.oneq ul{margin-top:4px}
+.exam .rd{font-variant-numeric:tabular-nums}
