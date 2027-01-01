@@ -178,7 +178,10 @@ function vaultGet(){return cloud.ready.then(function(){if(!cloud.vid)return null
 var RESERVED=/^(zaid|mudeer|admin|administrator|root|system|null|undefined|guest|ضيف|مدير|المدير|مشرف|المشرف|__proto__|prototype|constructor)$/i;
 var WEAK=["123456","1234567","12345678","123456789","1234567890","111111","000000","654321","abc123","abcdef","password","passw0rd","qwerty","qwerty123","123123","112233","121212","696969","iloveyou","oman123","oman2026","asdfgh"];
 function validName(u){return /^[A-Za-z0-9_.ء-ي٠-٩]{3,20}$/.test(u)&&!RESERVED.test(u)&&!/^[._]|[._]$/.test(u)}
-function passProblem(p,user){p=String(p||"");if(p.length<8)return "كلمة المرور 8 أحرف على الأقل.";if(p.length>64)return "كلمة المرور طويلة جدًا (64 حرفًا كحد أقصى).";if(WEAK.indexOf(p.toLowerCase())>=0||/^(.)\1+$/.test(p))return "كلمة المرور سهلة جدًا ويمكن تخمينها 😅 اختر غيرها.";if(user&&p.toLowerCase().indexOf(String(user).toLowerCase())>=0)return "لا تحط اسم المستخدم داخل كلمة المرور.";if(!/[0-9]/.test(p)||!/[^0-9]/.test(p))return "خلّ كلمة المرور فيها حروف وأرقام مع بعض.";return ""}
+// لوحة الجوال العربية تكتب ٤٨٢١ والإنجليزية 4821: نحفظها بصيغة واحدة
+function ascii(p){return String(p||"").replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)})}
+function fbIn(em,p){return FB.auth.signInWithEmailAndPassword(em,p).then(function(c){return {user:c.user,pass:p}},function(e){var q=ascii(p);if(q===p||isNet(e)||e&&e.code==="auth/too-many-requests")throw e;return FB.auth.signInWithEmailAndPassword(em,q).then(function(c){return {user:c.user,pass:q}},function(e2){throw isNet(e2)?e2:e})})}
+function passProblem(p,user){p=ascii(p);if(p.length<8)return "كلمة المرور 8 أحرف على الأقل.";if(p.length>64)return "كلمة المرور طويلة جدًا (64 حرفًا كحد أقصى).";if(WEAK.indexOf(p.toLowerCase())>=0||/^(.)\1+$/.test(p))return "كلمة المرور سهلة جدًا ويمكن تخمينها 😅 اختر غيرها.";if(user&&p.toLowerCase().indexOf(String(user).toLowerCase())>=0)return "لا تحط اسم المستخدم داخل كلمة المرور.";if(!/[0-9]/.test(p)||!/[^0-9]/.test(p))return "خلّ كلمة المرور فيها حروف وأرقام مع بعض.";return ""}
 function strength(p){p=String(p||"");var s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[0-9]/.test(p)&&/[^0-9]/.test(p))s++;if(/[A-Z]/.test(p)&&/[a-z]/.test(p)||/[ء-ي]/.test(p)&&/[A-Za-z]/.test(p))s++;if(/[^A-Za-z0-9ء-ي]/.test(p))s++;if(WEAK.indexOf(p.toLowerCase())>=0)s=0;return Math.min(4,s)}
 function key(u){return "n:"+String(u).toLowerCase()}
 function accounts(){var a=LS.get("tm.accounts2",null);if(a&&typeof a==="object")return a;// ترحيل الصيغة القديمة
@@ -206,7 +209,7 @@ var Auth={
  current:function(){return session},
  isAdmin:isAdmin,
  strength:strength,passProblem:passProblem,validName:validName,
- register:function(user,pass,email,remember){user=clean(user,20);email=clean(email,120);
+ register:function(user,pass,email,remember){pass=ascii(pass);user=clean(user,20);email=clean(email,120);
   if(!hasCrypto())return Promise.reject("متصفحك قديم وما يدعم التشفير. حدّثه أو جرّب متصفح ثاني.");
   if(siteCfg().signup===false)return Promise.reject("التسجيل مقفل حاليًا 🔒 كلّم المشرف عشان يفتحه لك.");
   if(isAdminName(user))return Promise.reject("هذا الاسم محجوز. اختر اسمًا ثانيًا.");
@@ -232,10 +235,10 @@ var Auth={
   function fresh(old){var s=salt16();return pbkdf2(pass,s,ITER).then(function(h){return {name:old&&old.name||user,salt:s,it:ITER,hash:h,email:old&&old.email||"",created:old&&old.created||Date.now()}})}
   function enter(rec){okLogin();putAcc(rec);setSession(rec.name,remember);return Prog.pull().then(function(){return session})}
   // بلا اتصال: الحساب الموجود على هذا الجهاز يدخل بكلمة مروره المحفوظة عليه
-  function offline(){if(!local)throw NET;return verify(local,pass).then(function(ok){return ok?enter(local):wrong()})}
+  function offline(){if(!local)throw NET;return verify(local,pass).then(function(ok){return ok||ascii(pass)!==pass&&verify(local,ascii(pass))}).then(function(ok){return ok?enter(local):wrong()})}
   return cloud.ready.then(function(){
    if(!FB){if(!cloud.db)return offline();return Promise.resolve(local||vaultGet().then(function(v){return v&&v.accounts&&Object.prototype.hasOwnProperty.call(v.accounts,key(user))?v.accounts[key(user)]:null})).then(function(r){return r&&r.salt&&r.hash?verify(r,pass).then(function(ok){return ok?enter(r):wrong()}):wrong()})}
-   var nm=null;return sGet("names/"+uid(user)).then(function(x){nm=x||false}).catch(function(){}).then(function(){return FB.auth.signInWithEmailAndPassword(fbEmail(user,nm&&nm.v),pass)}).then(function(c){return c},function(e){
+   var nm=null;return sGet("names/"+uid(user)).then(function(x){nm=x||false}).catch(function(){}).then(function(){return fbIn(fbEmail(user,nm&&nm.v),pass)}).then(function(c){pass=c.pass;return c},function(e){
     if(isNet(e))return null;if(e&&e.code==="auth/too-many-requests")throw fbMsg(e);if(!local||!pass)return wrong();
     return verify(local,pass).then(function(ok){if(!ok)return wrong();if(nm)throw "كلمة مرور هذا الحساب تغيّرت، أو الاسم محجوز لطالب ثاني. جرّب كلمة المرور الجديدة أو كلّم المشرف.";
      // حساب قديم محفوظ على هذا الجهاز فقط: نسجّله في قاعدة البيانات بنفس الاسم وكلمة المرور
@@ -248,17 +251,34 @@ var Auth={
       if(nm===false)jobs.push(cSet("names/"+uid(user),{owner:cloud.vid,at:Date.now()}));
       return Promise.all(jobs).then(function(){return enter(rec)}).then(function(s){var p=Prog.load();if(p.xp)Prog.push(p);return s})})})})
   }).catch(function(e){throw err(e)})},
- logout:function(){if(FB)FB.auth.signOut().then(function(){setFbUser(null)}).catch(function(){});session=null;LS.del("tm.session");SS.del("tm.admin")},
- changePassword:function(oldp,newp){if(!session||session.admin)return Promise.reject("هذا الخيار للطلاب فقط.");var rec=getAcc(session.user);if(!rec)return Promise.reject("الحساب غير موجود على هذا الجهاز.");var pp=passProblem(newp,session.user);if(pp)return Promise.reject(pp);
+ logout:function(){if(FB)FB.auth.signOut().then(function(){setFbUser(null)}).catch(function(){});session=null;LS.del("tm.session");SS.del("tm.admin");LS.set("tm.noauto",1);try{navigator.credentials.preventSilentAccess().catch(function(){})}catch(e){}},
+ // الدخول التلقائي: لو ضاعت الجلسة من الجهاز نرجّع آخر حساب دخل منه، من غير كتابة شيء.
+ // لا يعمل بعد الخروج باليد، ولا لمن ألغى «تذكّرني»، ولا لحساب المدير.
+ auto:function(busy){if(session)return Promise.resolve(session);if(LS.get("tm.noauto",0)||navigator.onLine===false)return Promise.resolve(null);
+  return cloud.ready.then(function(){var u=cloud.fbUser;if(!FB||cloud.admin||busy&&busy())return null;if(!u||!u.email)return null;
+   return sGet("vault/"+cloud.vid).then(function(v){var a=v&&v.accounts||{},lp=u.email.toLowerCase().split("@")[0],rec=null;Object.keys(a).forEach(function(k){var r=a[k];if(r&&r.name&&r.salt&&r.hash&&validName(r.name)&&uid(r.name).slice(0,60).toLowerCase()===lp)rec=r});
+    if(!rec||busy&&busy())return null;putAcc(rec);setSession(rec.name,true);return Prog.pull().then(function(){return session})})}).catch(function(){return null}).then(function(s){if(s||!FB||cloud.admin||busy&&busy())return s;
+   // كلمة المرور التي حفظها الطالب في المتصفح نفسه (كروم وأمثاله)، مرة واحدة في كل تبويب
+   if(!window.PasswordCredential||!navigator.credentials||SS.get("tm.cred",0))return null;SS.set("tm.cred",1);
+   return navigator.credentials.get({password:true,mediation:"optional"}).then(function(c){if(!c||!c.password||isAdminName(c.id)||busy&&busy())return null;return Auth.login(c.id,c.password,true)}).catch(function(){return null})})},
+ // بعد دخول ناجح: المتصفح يحفظ كلمة المرور، ونطلب منه ألا يمسح بيانات الموقع من نفسه
+ keep:function(user,pass){try{if(navigator.storage&&navigator.storage.persist&&!/firefox/i.test(navigator.userAgent))navigator.storage.persist().catch(function(){})}catch(e){}
+  try{if(window.PasswordCredential&&session&&!session.admin&&!session.short)navigator.credentials.store(new PasswordCredential({id:session.user,name:session.user,password:ascii(pass)})).catch(function(){})}catch(e){}},
+ // هل الاسم متاح؟ null = ما قدرنا نعرف (بلا إنترنت)
+ nameFree:function(u){u=clean(u,20);if(!validName(u)||isAdminName(u))return Promise.resolve({ok:false,bad:true,sug:[]});
+  return cloud.ready.then(function(){if(!FB)return null;return sGet("names/"+uid(u)).then(function(x){if(!x&&!getAcc(u))return {ok:true,sug:[]};
+   var n=function(){return 10+crypto.getRandomValues(new Uint8Array(1))[0]%90},c=[u.slice(0,17)+"_"+n(),u.slice(0,18)+n()].filter(validName);
+   return Promise.all(c.map(function(k){return sGet("names/"+uid(k)).then(function(y){return y?null:k})})).then(function(r){return {ok:false,sug:r.filter(Boolean)}})})}).catch(function(){return null})},
+ changePassword:function(oldp,newp){if(!session||session.admin)return Promise.reject("هذا الخيار للطلاب فقط.");var rec=getAcc(session.user);if(!rec)return Promise.reject("الحساب غير موجود على هذا الجهاز.");newp=ascii(newp);var pp=passProblem(newp,session.user);if(pp)return Promise.reject(pp);
   oldp=String(oldp||"");return cloud.ready.then(function(){if(!FB){if(cloud.db)return verify(rec,oldp).then(function(ok){if(!ok)throw "كلمة المرور الحالية غلط."});throw NET}
-   return sGet("names/"+uid(session.user)).then(function(nm){return FB.auth.signInWithEmailAndPassword(fbEmail(session.user,nm&&nm.v),oldp)}).then(function(c){setFbUser(c.user);return c.user.updatePassword(newp)}).catch(function(e){throw isNet(e)?NET:e&&e.code==="auth/too-many-requests"?fbMsg(e):e&&/^auth\/(invalid-credential|wrong-password|user-not-found|invalid-login-credentials)$/.test(e.code)?"كلمة المرور الحالية غلط.":"ما تغيّرت كلمة المرور. تأكد من الإنترنت وحاول مرة ثانية."})
+   return sGet("names/"+uid(session.user)).then(function(nm){return fbIn(fbEmail(session.user,nm&&nm.v),oldp)}).then(function(c){setFbUser(c.user);return c.user.updatePassword(newp)}).catch(function(e){throw isNet(e)?NET:e&&e.code==="auth/too-many-requests"?fbMsg(e):e&&/^auth\/(invalid-credential|wrong-password|user-not-found|invalid-login-credentials)$/.test(e.code)?"كلمة المرور الحالية غلط.":"ما تغيّرت كلمة المرور. تأكد من الإنترنت وحاول مرة ثانية."})
   }).then(function(){var s=salt16();return pbkdf2(newp,s,ITER).then(function(h){rec.salt=s;rec.it=ITER;rec.hash=h;delete rec.tmp;putAcc(rec);if(canWrite())vaultUpdate(function(v){v.accounts[key(rec.name)]=rec});return true})})},
  setEmail:function(email){if(!session||session.admin)return Promise.reject("هذا الخيار للطلاب فقط.");email=clean(email,120);if(email&&!/^[^\s@<>"']{1,64}@[^\s@<>"']{1,100}\.[A-Za-zء-ي]{2,20}$/.test(email))return Promise.reject("الإيميل مكتوب بشكل غير صحيح.");var rec=getAcc(session.user);if(!rec)return Promise.reject("الحساب غير موجود على هذا الجهاز.");rec.email=email;putAcc(rec);if(canWrite())vaultUpdate(function(v){v.accounts[key(rec.name)]=rec});return Promise.resolve(true)},
  email:function(){if(!session||session.admin)return"";var r=getAcc(session.user);return r?r.email||"":""},
  deleteLocal:function(){if(!session||session.admin)return;var a=accounts();delete a[key(session.user)];LS.set("tm.accounts2",a);LS.del(Prog.key());Auth.logout()},
  lockLeft:lockLeft
 };
-function setSession(user,remember){session={user:user,exp:Date.now()+(remember===false?1:SESSION_DAYS)*864e5};if(remember===false)session.short=1;LS.set("tm.session",session)}
+function setSession(user,remember){session={user:user,exp:Date.now()+(remember===false?1:SESSION_DAYS)*864e5};if(remember===false){session.short=1;LS.set("tm.noauto",1)}else LS.del("tm.noauto");LS.set("tm.session",session)}
 
 /* ---------- التقدم ---------- */
 function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
@@ -439,10 +459,10 @@ function letter(){if(KEY==="login"||KEY==="admin")return;
 function bigEvent(){if(KEY==="login"||KEY==="admin"||KEY==="review")return Promise.resolve();return TM.loadScript(SCRIPT_BASE+"event.js?v=6").then(function(){return window.TM_EVENT.start()}).catch(function(){})}
 // كلمة مرور أعطاها المدير: يُذكَّر الطالب بتغييرها مرة كل جلسة
 function tmpPass(){if(!session||session.admin||KEY==="login"||SS.get("tm.tp"))return;var r=getAcc(session.user);if(r&&r.tmp){SS.set("tm.tp",1);toast("غيّر كلمة المرور اللي أعطاك إياها المدير من لوحتي 🔑","good",7000)}}
-function confirmAcc(){if(!FB||!session||session.admin||KEY==="login"||navigator.onLine===false||SS.get("tm.cf",0))return;
+function confirmAcc(){if(!FB||!session||session.admin||KEY==="login"||navigator.onLine===false||SS.get("tm.cf",0)||LS.get("tm.cfl",0)>Date.now())return;
  var u=session.user,ask=function(t){SS.set("tm.cf",1);if(document.querySelector(".tm-cf"))return;var d=document.createElement("div");d.className="tm-cf";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","تأكيد الحساب");
   d.innerHTML='<style>.tm-cf{position:fixed;inset:0;z-index:150;background:rgba(10,12,24,.55);display:grid;place-items:center;padding:16px}.tm-cf form{background:var(--paper);color:var(--ink);border-radius:18px;padding:20px;max-width:380px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;line-height:1.8}.tm-cf p{margin:0}.tm-cf input{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}.tm-cf .r{display:flex;gap:8px;flex-wrap:wrap}.tm-cf .m{color:var(--bad);font-weight:700}</style><form><b>أهلًا <span class="n"></span> 👋</b><p class="t"></p><input class="u" type="text" autocomplete="username" hidden><label>كلمة المرور<br><input class="p" type="password" autocomplete="current-password" maxlength="64" style="width:100%;box-sizing:border-box"></label><p class="m" role="alert"></p><div class="r"><button class="btn" type="submit">أكّد</button><button class="btn ghost l" type="button">بعدين</button></div></form>';
-  var q=function(c){return d.querySelector(c)};q(".n").textContent=u;q(".t").textContent=t;q(".u").value=u;document.body.appendChild(d);q(".p").focus();q(".l").onclick=function(){d.remove()};
+  var q=function(c){return d.querySelector(c)};q(".n").textContent=u;q(".t").textContent=t;q(".u").value=u;document.body.appendChild(d);q(".p").focus();q(".l").onclick=function(){LS.set("tm.cfl",Date.now()+3*864e5);d.remove()};
   q("form").onsubmit=function(e){e.preventDefault();var b=q(".btn");b.disabled=true;q(".m").textContent="";Auth.login(u,q(".p").value,true).then(function(){if(!mine())throw NET;d.remove();chip();toast("تم ✅ حسابك محفوظ في قاعدة البيانات، وتقدر تدخل به من أي جهاز.","good")}).catch(function(m){q(".m").textContent=err(m)}).then(function(){b.disabled=false})}};
  if(!mine())return ask("أكّد كلمة مرورك مرة وحدة، عشان ينحفظ حسابك وتقدّمك في قاعدة البيانات وتدخل من أي جهاز.");
  if(SS.get("tm.own",0))return;sGet("names/"+uid(u)).then(function(x){SS.set("tm.own",1);if(x&&x.owner&&x.owner!==cloud.vid)ask("كلمة مرور حسابك تغيّرت. اكتب الجديدة عشان يستمر حفظ تقدّمك.")}).catch(function(){})}

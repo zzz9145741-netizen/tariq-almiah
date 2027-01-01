@@ -26,6 +26,8 @@ body{min-height:100vh}
 /* ===== المشهد ===== */
 .scene{position:relative;overflow:hidden;background:linear-gradient(180deg,#070a22 0%,#121845 38%,#3a2b5c 66%,#a6566a 84%,#f0a06a 100%);min-height:640px;isolation:isolate}
 @media (max-width:880px){.scene{min-height:400px;height:62vw;max-height:520px}}
+/* الجوال: مشهد أقصر عشان الخانات تظهر بدون نزول */
+@media (max-width:520px){.scene{min-height:0;height:270px}.caption{padding:14px 20px 24px}.caption span{display:none}}
 .scene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #sky{z-index:0}#fx{z-index:3}
 .scene svg.land{position:absolute;inset:0;width:100%;height:100%;z-index:1}
@@ -119,6 +121,11 @@ form{display:flex;flex-direction:column;gap:13px}
 .alt a{color:var(--gold);font-weight:700}
 .trust{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .trust span{font-size:.78rem;color:var(--dim);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:3px 10px}
+.nm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem;color:var(--dim);margin:6px 2px 0}
+.nm.ok{color:#8fe3a8}.nm.no{color:#ffc48a}#accs{margin:0 2px 10px}
+.mini{font:inherit;font-size:.84rem;font-weight:700;min-height:36px;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:var(--cream);cursor:pointer}
+.mini:hover{background:rgba(255,255,255,.14)}.mini:focus-visible{outline:2px solid var(--gold);outline-offset:2px}#sug,#mailBtn{margin:8px 0 0 6px}
+.nm[hidden],.mini[hidden]{display:none}
 .logged{display:flex;flex-direction:column;gap:12px}
 .logged .big{font-family:var(--display);font-size:1.5rem}
 .lbtn{display:inline-flex;align-items:center;gap:6px;justify-content:center;font:inherit;font-weight:700;padding:11px 18px;border-radius:14px;text-decoration:none;border:1px solid rgba(255,255,255,.15);color:var(--cream);background:rgba(255,255,255,.06);cursor:pointer}
@@ -274,16 +281,20 @@ form{display:flex;flex-direction:column;gap:13px}
         <button type="button" role="tab" id="tLogin" aria-selected="true" data-snd="none">تسجيل الدخول</button>
         <button type="button" role="tab" id="tReg" aria-selected="false" data-snd="none">حساب جديد</button>
       </div>
+      <div class="nm" id="accs" hidden></div>
       <div class="card3d" id="card">
         <form id="form" novalidate autocomplete="on">
           <div class="f" id="fUser"><input id="user" placeholder=" " autocomplete="username" maxlength="20" spellcheck="false" autocapitalize="off"><label for="user">اسم المستخدم</label><span class="ic">👤</span></div>
-          <div class="f" id="fPass"><input id="pass" type="password" placeholder=" " autocomplete="current-password" maxlength="64"><label for="pass">كلمة المرور</label><span class="ic">🔒</span><button type="button" class="eye" id="eye" aria-label="إظهار كلمة المرور" data-snd="none">🙈</button></div>
+          <div class="nm" id="nameHint" aria-live="polite" hidden></div>
+          <div class="f" id="fPass"><input id="pass" type="password" placeholder=" " autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64"><label for="pass">كلمة المرور</label><span class="ic">🔒</span><button type="button" class="eye" id="eye" aria-label="إظهار كلمة المرور" data-snd="none">🙈</button></div>
           <div id="regOnly" hidden>
             <div class="meter" id="meter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <p class="hint" id="pHint">8 أحرف على الأقل، فيها حروف وأرقام.</p>
-            <div class="f" id="fPass2" style="margin-top:8px"><input id="pass2" type="password" placeholder=" " autocomplete="new-password" maxlength="64"><label for="pass2">أعد كتابة كلمة المرور</label><span class="ic">🔁</span></div>
-            <div class="f" style="margin-top:13px"><input id="email" type="email" placeholder=" " autocomplete="email" maxlength="120" spellcheck="false"><label for="email">الإيميل (اختياري)</label><span class="ic">✉️</span></div>
-            <p class="hint">الإيميل مب شرط. يفيد بس لو نسيت بياناتك.</p>
+            <button type="button" class="mini" id="sug" data-snd="none">🎲 اقترح لي كلمة مرور سهلة</button>
+            <div class="f" id="fPass2" style="margin-top:8px" hidden><input id="pass2" type="password" placeholder=" " autocomplete="new-password" maxlength="64"><label for="pass2">أعد كتابة كلمة المرور</label><span class="ic">🔁</span></div>
+            <button type="button" class="mini" id="mailBtn" data-snd="none">✉️ أضف إيميل (اختياري)</button>
+            <div id="mailBox" hidden><div class="f" style="margin-top:13px"><input id="email" type="email" placeholder=" " autocomplete="email" maxlength="120" spellcheck="false"><label for="email">الإيميل (اختياري)</label><span class="ic">✉️</span></div>
+            <p class="hint">الإيميل مب شرط. يفيد بس لو نسيت بياناتك.</p></div>
           </div>
           <div class="row"><label><input type="checkbox" id="remember" checked> تذكّرني على هذا الجهاز</label><span id="forgot">نسيت كلمة المرور؟ كلّم المشرف</span></div>
           <p class="msg bad" id="err" role="alert" hidden></p>
@@ -296,7 +307,7 @@ form{display:flex;flex-direction:column;gap:13px}
     <div class="logged" id="logged" hidden>
       <p class="big" id="loggedMsg"></p>
       <p class="msg ok">أنت مسجّل دخول ✅</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="lbtn pri" id="goHome" href="profile.html">لوحتي 🏆</a><a class="lbtn" href="index.html">الرئيسية 🏠</a><button type="button" class="lbtn" id="out">تسجيل خروج 👋</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="lbtn pri" id="goHome" href="profile.html">لوحتي 🏆</a><a class="lbtn" href="index.html">الرئيسية 🏠</a><button type="button" class="lbtn" id="out">مب أنت؟ بدّل الحساب</button></div>
     </div>
   </div>
 </div>
@@ -370,42 +381,68 @@ setBright(.25);
 function cover(on){owl.classList.toggle("cover",on);owl.classList.toggle("peek",on&&shown)}
 ["user","email"].forEach(function(id){var el=$(id);el.addEventListener("focus",function(){target=el;cover(false);setMood("wow");talk("user");lookAtInput(el)});el.addEventListener("input",function(){lookAtInput(el);progress();clearErr()});el.addEventListener("blur",function(){target=null;setMood("")})});
 ["pass","pass2"].forEach(function(id){var el=$(id);el.addEventListener("focus",function(){target=el;cover(true);setMood("");talk(shown?"peek":"pass")});el.addEventListener("input",function(){progress();clearErr();if(id==="pass"&&mode==="reg")meter()});el.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(a!==$("pass")&&a!==$("pass2")&&a!==$("eye")){target=null;cover(false)}},10)})});
-$("eye").addEventListener("click",function(){shown=!shown;$("pass").type=$("pass2").type=shown?"text":"password";$("eye").textContent=shown?"🐵":"🙈";$("eye").setAttribute("aria-label",shown?"إخفاء كلمة المرور":"إظهار كلمة المرور");cover(true);talk(shown?"peek":"pass");window.TM&&TM.sound.toggle();$("pass").focus()});
+// في الحساب الجديد كلمة المرور ظاهرة، فما نحتاج خانة التأكيد. لو أخفاها الطالب ترجع الخانة.
+function show(on){shown=on;$("pass").type=$("pass2").type=on?"text":"password";$("eye").textContent=on?"🐵":"🙈";$("eye").setAttribute("aria-label",on?"إخفاء كلمة المرور":"إظهار كلمة المرور");$("fPass2").hidden=mode!=="reg"||on;if(on)$("pass2").value=""}
+$("eye").addEventListener("click",function(){show(!shown);cover(true);talk(shown?"peek":"pass");window.TM&&TM.sound.toggle();$("pass").focus()});
 function meter(){var p=$("pass").value,s=window.TM?TM.Auth.strength(p):0,pr=window.TM?TM.Auth.passProblem(p,$("user").value):"";$("meter").setAttribute("data-s",p?s:0);$("pHint").textContent=p?(pr||["","ضعيفة 😬","مقبولة 🙂","قوية 💪","قوية جدًا 🛡️"][s]):"8 أحرف على الأقل، فيها حروف وأرقام.";if(p.length>=8){if(s<=1)talk("weak");else if(s>=3)talk("strong")}}
 
 /* ===== التبديل بين الدخول والتسجيل ===== */
 function setMode(m){if(m===mode)return;mode=m;$("card").classList.remove("flip");void $("card").offsetWidth;$("card").classList.add("flip");window.TM&&TM.sound.whoosh();
- setTimeout(function(){$("tLogin").setAttribute("aria-selected",m==="login");$("tReg").setAttribute("aria-selected",m==="reg");$("seg").classList.toggle("reg",m==="reg");$("regOnly").hidden=m==="login";$("forgot").hidden=m!=="login";
-  $("go").textContent=m==="login"?"يالله ندخل 🚀":"سوّ لي حساب ✨";$("pass").autocomplete=m==="login"?"current-password":"new-password";$("h1").textContent=m==="login"?"أهلًا بعودتك 👋":"يا هلا بالجديد ✨";$("sub").textContent=m==="login"?"سجّل دخولك وكمّل من وين وقفت.":"حساب في ثواني، والإيميل اختياري.";$("altTxt").textContent=m==="login"?"ما عندك حساب؟":"عندك حساب؟";$("altLink").textContent=m==="login"?"سوّ حساب جديد":"سجّل دخول";clearErr();progress();if(m==="reg")meter()},280);
+ setTimeout(function(){$("tLogin").setAttribute("aria-selected",m==="login");$("tReg").setAttribute("aria-selected",m==="reg");$("seg").classList.toggle("reg",m==="reg");$("regOnly").hidden=m==="login";show(m==="reg");$("accs").hidden=m==="reg"||!$("accs").firstChild;nameCheck();$("forgot").hidden=m!=="login";
+  $("go").textContent=m==="login"?"يالله ندخل 🚀":"سوّ لي حساب ✨";$("pass").autocomplete=m==="login"?"current-password":"new-password";$("h1").textContent=m==="login"?"أهلًا بعودتك 👋":"يا هلا بالجديد ✨";$("sub").textContent=m==="login"?"سجّل دخولك وكمّل من وين وقفت.":"اسم وكلمة مرور بس، مرة وحدة، وبعدها هذا الجهاز يتذكّرك.";$("altTxt").textContent=m==="login"?"ما عندك حساب؟":"عندك حساب؟";$("altLink").textContent=m==="login"?"سوّ حساب جديد":"سجّل دخول";clearErr();progress();if(m==="reg")meter()},280);
  $("seg").classList.toggle("reg",m==="reg");talk(m==="login"?"hi":"reg")}
 $("tLogin").onclick=function(){setMode("login")};$("tReg").onclick=function(){setMode("reg")};
 $("altLink").onclick=function(e){e.preventDefault();setMode(mode==="login"?"reg":"login")};
 
+/* ===== تسهيل التسجيل ===== */
+function btn(t,f){var b=document.createElement("button");b.type="button";b.className="mini";b.textContent=t;b.onclick=f;return b}
+var nT=0,nId=0;
+function nameOf(){return $("user").value.trim().replace(/\s+/g,"_")}
+function nameCheck(){clearTimeout(nT);var id=++nId,box=$("nameHint"),u=nameOf();box.hidden=true;box.textContent="";if(mode!=="reg"||u.length<3||!window.TM||!TM.Auth.nameFree)return;
+ nT=setTimeout(function(){TM.Auth.nameFree(u).then(function(r){if(id!==nId||!r)return;box.hidden=false;box.className="nm "+(r.ok?"ok":"no");
+  if(r.ok){box.textContent="«"+u+"» متاح ✅";return}
+  box.textContent=r.bad?"هذا الاسم ما ينفع. استخدم حروف وأرقام بس، بدون رموز.":"«"+u+"» محجوز. ";if(r.bad)return;
+  r.sug.forEach(function(s){box.appendChild(btn(s,function(){$("user").value=s;nameCheck();$("pass").focus()}))});
+  box.appendChild(btn("هذا حسابي، أبغى أدخل",function(){setMode("login");$("pass").focus()}))})},450)}
+$("user").addEventListener("input",nameCheck);
+$("user").addEventListener("blur",function(){if(/\s/.test($("user").value))$("user").value=nameOf()});
+$("mailBtn").onclick=function(){$("mailBox").hidden=false;$("mailBtn").hidden=true;$("email").focus()};
+var WORDS="نخلة قمر نجم بحر جبل وادي صقر غزال قلعة شراع لبان رمان ورد مطر برق رعد نسيم شمس فجر نهر جسر كتاب قلم مفتاح فانوس قهوة تمر عسل زيتون ليمون فلج سدر صدف مرجان هلال ريشة حصان خيمة مركب سحاب بستان ميناء".split(" ");
+$("sug").onclick=function(){var r=crypto.getRandomValues(new Uint32Array(3)),a=WORDS[r[0]%WORDS.length],b=WORDS.filter(function(w){return w!==a})[r[1]%(WORDS.length-1)];$("pass").value=a+"-"+b+"-"+(1000+r[2]%9000);show(true);progress();clearErr();meter();$("pHint").textContent="صوّرها أو خلّ المتصفح يحفظها 📸";window.TM&&TM.sound.click()};
+
 /* ===== الإرسال ===== */
+var sending=false,who=null;
 function clearErr(){$("err").hidden=true;["fUser","fPass","fPass2"].forEach(function(i){$(i).classList.remove("bad")})}
 function fail(msg,field){$("err").textContent=msg;$("err").hidden=false;if(field)$(field).classList.add("bad");$("card").classList.remove("shake");void $("card").offsetWidth;$("card").classList.add("shake");owl.classList.remove("shake");void owl.offsetWidth;owl.classList.add("shake");cover(false);setMood("sad");talk(/انتظر/.test(msg)?"lock":"err");window.TM&&TM.sound.wrong();setTimeout(function(){if(mood==="sad")setMood("")},2200)}
 // كل دخول أو تسجيل ناجح زيارة جديدة: يظهر حدث المدير لصاحب الحساب ولو شوهد قبله في نفس التبويب (event.js)
 function newVisit(){try{["tm.events","tm.evq"].forEach(function(k){sessionStorage.removeItem(k)})}catch(e){}}
-function success(s){newVisit();cover(false);setMood("happy");owl.classList.add("jump");setBright(1);spawn(46,true);shooting();talk("ok");if(window.TM){TM.sound.win();TM.confetti(140)}setTimeout(function(){location.href=s.admin?"admin.html":nextPage()||(mode==="login"?"profile.html":"index.html")},1500)}
+function success(s){newVisit();if(who&&TM.Auth.keep)TM.Auth.keep(who[0],who[1]);cover(false);setMood("happy");owl.classList.add("jump");setBright(1);spawn(46,true);shooting();talk("ok");if(window.TM){TM.sound.win();TM.confetti(140)}setTimeout(function(){location.href=s.admin?"admin.html":nextPage()||(mode==="login"?"profile.html":"index.html")},1500)}
 // الصفحة التي جاء منها الطالب: من نفس الموقع فقط
 function nextPage(){var n=new URLSearchParams(location.search).get("next")||"";return /^[a-z0-9-]+\.html([?#][^\s"'<>\\]*)?$/i.test(n)&&!/^(login|admin)\.html/i.test(n)?n:""}
 $("form").addEventListener("submit",function(e){e.preventDefault();clearErr();if(!window.TM)return fail("ما قدرنا نحمّل الموقع. حدّث الصفحة.");
- var u=$("user").value.trim(),p=$("pass").value,rem=$("remember").checked;
+ var u=nameOf(),p=$("pass").value,rem=$("remember").checked;
  if(!u)return fail("اكتب اسم المستخدم 👤","fUser");if(!p)return fail("اكتب كلمة المرور 🔒","fPass");
- if(mode==="reg"&&$("pass2").value!==p)return fail("كلمتا المرور مب نفس الشي 🤔","fPass2");
- var b=$("go");b.disabled=true;var old=b.textContent;b.textContent="لحظة… ⏳";TM.sound.click();
+ if(mode==="reg"&&!shown&&$("pass2").value!==p)return fail("كلمتا المرور مب نفس الشي 🤔","fPass2");
+ var b=$("go");b.disabled=true;var old=b.textContent;b.textContent="لحظة… ⏳";TM.sound.click();sending=true;who=[u,p];
+ // المتصفح يعرض حفظ كلمة المرور لما تكون الخانة من نوع «كلمة مرور» وقت الإرسال
+ var was=shown;$("pass").type="password";
  var job=mode==="login"?TM.Auth.login(u,p,rem):TM.Auth.register(u,p,$("email").value,rem);
- job.then(success).catch(function(m){fail(typeof m==="string"?m:"صار خطأ. حاول مرة ثانية.",/مرور/.test(m)?"fPass":/اسم/.test(m)?"fUser":null)}).then(function(){b.disabled=false;b.textContent=old})});
+ job.then(success).catch(function(m){fail(typeof m==="string"?m:"صار خطأ. حاول مرة ثانية.",/مرور/.test(m)?"fPass":/اسم/.test(m)?"fUser":null)}).then(function(){sending=false;b.disabled=false;b.textContent=old;if(was&&shown&&!(window.TM&&TM.Auth.current()))$("pass").type="text"})});
 
 /* ===== لو كان مسجّلًا ===== */
 var s=window.TM&&TM.Auth.current();
 if(s){$("forms").hidden=true;$("logged").hidden=false;$("h1").textContent="حيّاك الله 🦉";$("sub").textContent="";$("loggedMsg").textContent=TM.pick(TM.lines.hi)+" يا "+s.user+"!";$("goHome").href=s.admin?"admin.html":"profile.html";$("goHome").textContent=s.admin?"لوحة المدير ⚙️":"لوحتي 🏆";setMood("happy");setBright(.9);talk("","حيّاك الله يا "+s.user+" 😄");
- $("out").onclick=function(){TM.Auth.logout();location.reload()}}
+ // الطالب المسجّل يدخل مباشرة من غير ما يضغط شيء
+ var goT=s.admin?0:setTimeout(function(){location.replace(nextPage()||"index.html")},1600);if(!s.admin)$("sub").textContent="ندخلك الحين…";
+ $("out").onclick=function(){clearTimeout(goT);TM.Auth.logout();location.reload()}}
 else{var cfg=window.TM_SITE&&TM_SITE.cfg||{},have=window.TM&&Object.keys(TM.LS.get("tm.accounts2",{})||{});
  if(cfg.signup===false)$("sub").textContent="التسجيل مقفل حاليًا 🔒 اللي عنده حساب يقدر يدخل.";
- else if(nextPage()&&have&&!have.length){setMode("reg");setTimeout(function(){$("sub").textContent="أول مرة هنا؟ سوّ حسابك باسم وكلمة مرور بس، وبعدها هذا الجهاز يتذكّرك."},300)}
+ else if(nextPage()&&have&&!have.length){setMode("reg");setTimeout(function(){$("sub").textContent="أول مرة هنا؟ اسم وكلمة مرور بس، مرة وحدة، وبعدها هذا الجهاز يتذكّرك."},300)}
  else if(nextPage())$("sub").textContent="سجّل دخولك مرة وحدة، وهذا الجهاز يتذكّرك.";
  if(have&&have.length===1&&!$("user").value)$("user").value=TM.LS.get("tm.accounts2",{})[have[0]].name||"";
+ if(have&&have.length>1){var ac=TM.LS.get("tm.accounts2",{});$("accs").appendChild(document.createTextNode("ادخل بحساب: "));have.slice(-4).reverse().forEach(function(k){$("accs").appendChild(btn(ac[k].name,function(){$("user").value=ac[k].name;progress();clearErr();$("pass").focus()}))});$("accs").hidden=mode==="reg"}
+ // لو الجهاز نسي الجلسة نرجّع آخر حساب من غير كتابة، إلا لو بدأ الطالب يكتب
+ var first=$("user").value;if(window.TM&&TM.Auth.auto)TM.Auth.auto(function(){return sending||!!$("pass").value||$("user").value!==first}).then(function(a){if(!a||a.admin||sending)return;$("forms").hidden=true;$("logged").hidden=false;$("out").hidden=true;$("h1").textContent="حيّاك الله 🦉";$("sub").textContent="عرفناك، ندخلك الحين…";$("loggedMsg").textContent="أهلًا يا "+a.user+"!";mode="login";success(a)});
  var lk=window.TM&&TM.Auth.lockLeft();if(lk)fail("محاولات كثيرة غلط 🔒 انتظر شوي وجرب مرة ثانية.")}
 })();
 </script>
