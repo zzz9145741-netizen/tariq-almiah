@@ -32,6 +32,8 @@
 .qlist{display:flex;flex-direction:column;gap:8px}
 .qx{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .qx .qt{font-weight:600;white-space:pre-line}
+.qx .cx{display:block;white-space:pre-line;background:var(--bg);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:10px;padding:9px 14px;line-height:2}
+.qx .aw p,.qx .aw li{white-space:pre-line}
 .qx .qt .dot{margin-inline-end:6px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 @media (max-width:520px){.opts.o4{grid-template-columns:1fr}}
@@ -117,7 +119,7 @@
 <footer class="site">من موقع طريق المئة · اللغة العربية (1) للصف الثاني عشر</footer>
 </div>
 
-<script src="bank-data.js?v=a3"></script>
+<script src="bank-data.js?v=a4"></script>
 <script src="qtable.js?v=1"></script>
 <script src="picker.js?v=4"></script>
 <script>
@@ -127,7 +129,7 @@ window.bankSheet=function(){var L=window.LESSONS,B=window.BANK,VN={1:"سهل",2:
  L.forEach(function(l){var qs=B.filter(function(q){return q.l===l.id}).sort(function(a,b){return a.v-b.v});if(!qs.length)return;
   var sec=document.createElement("section");sec.style.cssText="margin-bottom:18px";var h=document.createElement("h2");h.textContent=l.t+" ("+qs.length+")";h.style.cssText="font-size:19px;border-bottom:2px solid #e6e2d9;padding-bottom:4px;margin-bottom:8px";sec.appendChild(h);
   qs.forEach(function(q,i){var d=document.createElement("div");d.style.cssText="border:1px solid #e6e2d9;border-radius:10px;padding:8px 12px;margin-bottom:6px;break-inside:avoid";
-   var p=document.createElement("p");p.style.fontWeight="600";p.style.whiteSpace="pre-line";p.textContent=(i+1)+". "+q.q+(q.t==="tf"?"\n(صح / خطأ)":q.o?"\n"+q.o.map(function(o,k){return "أبجده".charAt(k)+") "+o}).join("   "):"");var m=document.createElement("p");m.style.cssText="font-size:12px;color:#636979";m.textContent="المستوى: "+VN[q.v]+" · المصدر: "+SN[q.s]+(q.y?" · جاء في "+q.y:"");var a=document.createElement("p");a.style.cssText="margin-top:4px;color:#1f7a3f";a.textContent="الإجابة: "+q.a;
+   var p=document.createElement("p");p.style.fontWeight="600";p.style.whiteSpace="pre-line";p.textContent=(i+1)+". "+q.q+(q.t==="tf"?"\n(صح / خطأ)":q.o?"\n"+q.o.map(function(o,k){return "أبجده".charAt(k)+") "+o}).join("   "):"");var m=document.createElement("p");m.style.cssText="font-size:12px;color:#636979";m.textContent="المستوى: "+VN[q.v]+" · المصدر: "+SN[q.s]+(q.y?" · جاء في "+q.y:"");var a=document.createElement("p");a.style.cssText="margin-top:4px;color:#1f7a3f;white-space:pre-line";a.textContent="الإجابة: "+(q.a.indexOf("\n")>0?"\n":"")+q.a;
    d.appendChild(p);if(q.tb){var w=document.createElement("div");w.innerHTML=QT.paper(q);d.appendChild(w)}d.appendChild(m);d.appendChild(a);sec.appendChild(d)});root.appendChild(sec)});return root};
 </script>
 <script>
@@ -161,8 +163,9 @@ function wrongsN(){$("wrongs").textContent="أخطائي ("+B.filter(function(q)
 function mark(q,ok,el,self){var k=key(q);if(ok){if(WR[k]&&--WR[k]<=0)delete WR[k]}else WR[k]=2;try{localStorage.setItem("ar1.wr",JSON.stringify(WR))}catch(e){}wrongsN();
  if(window.TM){if(ok)TM.correct("bank:"+k,4,el,self?"selfGood":undefined);else TM.wrong(el,self?"selfBad":undefined)}
  if(mode==="q"){ans++;if(ok)score++;if(ans===MODE_Q.length)result()}}
-function card(q){var d=document.createElement("div");d.className="qx";
- var head='<span class="qt"><span class="dot d'+q.v+'" title="'+VN[q.v]+'"></span>'+esc(q.q)+'</span>'+tags(q);
+// النص أو الأبيات (كل ما قبل آخر سطر فارغ) في صندوق، والسؤال تحته
+function card(q){var d=document.createElement("div");d.className="qx";var x=q.q.lastIndexOf("\n\n"),cx=x>0?'<span class="cx">'+esc(q.q.slice(0,x))+'</span>':"";
+ var head=cx+'<span class="qt"><span class="dot d'+q.v+'" title="'+VN[q.v]+'"></span>'+esc(x>0?q.q.slice(x+2):q.q)+'</span>'+tags(q);
  if(q.t!=="es"){var op=q.t==="tf"?["صح","خطأ"]:q.o;
   d.innerHTML=head+'<div class="opts o'+(q.t==="tf"?2:4)+'">'+op.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div class="aw" aria-live="polite" hidden><p>'+esc(q.a)+'</p></div>';
   d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b||d.dataset.done)return;d.dataset.done=1;var i=+b.dataset.i;d.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===q.c)o.classList.add("ok");else if(k===i)o.classList.add("no")});d.querySelector(".aw").hidden=false;mark(q,i===q.c,d)})}

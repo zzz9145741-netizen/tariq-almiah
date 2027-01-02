@@ -128,7 +128,7 @@ function cnt(pre){var n=0;for(var k in p.done)if(k.indexOf(pre)===0)n++;return n
 var cardKey=TM.Prog.key()+".card.",mastered=0;try{for(var i=0;i<200;i++){var v=localStorage.getItem(cardKey+i);if(v&&parseInt(v,10)>=3)mastered++}}catch(e){}
 var exBest=Math.max(TM.getBest("exam:A"),TM.getBest("exam:B"));
 var T=[
- {f:"decoder.html",t:"🔍 مفكك الأسئلة",c:"--c-coral",n:cnt("try:decoder.html"),of:10,u:"تمرين"},
+ {f:"decoder.html",t:"🔍 مفكك الأسئلة",c:"--c-coral",n:cnt("try:decoder.html"),of:15,u:"تمرين"},
  {f:"texts.html",t:"📜 النصوص الثمانية",c:"--c-teal",n:cnt("text:"),of:8,u:"نص"},
  {f:"memorize.html",t:"🧠 الحفظ بدون أخطاء",c:"--c-sun",n:cnt("memo:"),of:6,u:"مقطع"},
  {f:"cards.html",t:"🃏 البطاقات المتقنة",c:"--c-rose",n:mastered,of:87,u:"بطاقة"},
