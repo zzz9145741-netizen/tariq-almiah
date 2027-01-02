@@ -42,7 +42,7 @@
 .opt.ok{border-color:var(--good);background:var(--good-soft);color:var(--good);font-weight:700}
 .opt.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
 .opt.ok::before{content:"✓ "}.opt.no::before{content:"✗ "}
-.qx textarea{font:inherit;width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.qx>textarea{font:inherit;width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);resize:vertical}
 .qx summary{cursor:pointer;list-style:none;font-size:.88rem;color:var(--accent);font-weight:700;padding:6px 0}
 .qx summary::-webkit-details-marker{display:none}
 .qx details[open] summary{display:none}
@@ -117,7 +117,8 @@
 <footer class="site">من موقع طريق المئة · اللغة العربية (1) للصف الثاني عشر</footer>
 </div>
 
-<script src="bank-data.js?v=a2"></script>
+<script src="bank-data.js?v=a3"></script>
+<script src="qtable.js?v=1"></script>
 <script src="picker.js?v=4"></script>
 <script>
 // نسخة قابلة للتنزيل من بنك الأسئلة: كل الأسئلة مع إجاباتها، مرتبة حسب الدرس والمستوى
@@ -127,7 +128,7 @@ window.bankSheet=function(){var L=window.LESSONS,B=window.BANK,VN={1:"سهل",2:
   var sec=document.createElement("section");sec.style.cssText="margin-bottom:18px";var h=document.createElement("h2");h.textContent=l.t+" ("+qs.length+")";h.style.cssText="font-size:19px;border-bottom:2px solid #e6e2d9;padding-bottom:4px;margin-bottom:8px";sec.appendChild(h);
   qs.forEach(function(q,i){var d=document.createElement("div");d.style.cssText="border:1px solid #e6e2d9;border-radius:10px;padding:8px 12px;margin-bottom:6px;break-inside:avoid";
    var p=document.createElement("p");p.style.fontWeight="600";p.style.whiteSpace="pre-line";p.textContent=(i+1)+". "+q.q+(q.t==="tf"?"\n(صح / خطأ)":q.o?"\n"+q.o.map(function(o,k){return "أبجده".charAt(k)+") "+o}).join("   "):"");var m=document.createElement("p");m.style.cssText="font-size:12px;color:#636979";m.textContent="المستوى: "+VN[q.v]+" · المصدر: "+SN[q.s]+(q.y?" · جاء في "+q.y:"");var a=document.createElement("p");a.style.cssText="margin-top:4px;color:#1f7a3f";a.textContent="الإجابة: "+q.a;
-   d.appendChild(p);d.appendChild(m);d.appendChild(a);sec.appendChild(d)});root.appendChild(sec)});return root};
+   d.appendChild(p);if(q.tb){var w=document.createElement("div");w.innerHTML=QT.paper(q);d.appendChild(w)}d.appendChild(m);d.appendChild(a);sec.appendChild(d)});root.appendChild(sec)});return root};
 </script>
 <script>
 (function(){
@@ -165,7 +166,7 @@ function card(q){var d=document.createElement("div");d.className="qx";
  if(q.t!=="es"){var op=q.t==="tf"?["صح","خطأ"]:q.o;
   d.innerHTML=head+'<div class="opts o'+(q.t==="tf"?2:4)+'">'+op.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div class="aw" aria-live="polite" hidden><p>'+esc(q.a)+'</p></div>';
   d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b||d.dataset.done)return;d.dataset.done=1;var i=+b.dataset.i;d.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===q.c)o.classList.add("ok");else if(k===i)o.classList.add("no")});d.querySelector(".aw").hidden=false;mark(q,i===q.c,d)})}
- else{d.innerHTML=head+'<textarea aria-label="إجابتك" placeholder="اكتب إجابتك هنا..."></textarea><details><summary>أجب أولًا، ثم اضغط لرؤية الإجابة</summary><div class="aw"><p>'+esc(q.a)+'</p><div class="row"><button type="button" class="btn ghost" data-r="1">إجابتي صحيحة</button><button type="button" class="btn ghost" data-r="0">أخطأت</button></div></div></details>';
+ else{d.innerHTML=head+(q.tb?QT.html(q):'<textarea aria-label="إجابتك" placeholder="اكتب إجابتك هنا..."></textarea>')+'<details><summary>أجب أولًا، ثم اضغط لرؤية الإجابة</summary><div class="aw">'+(q.tb?QT.ans(q):'<p>'+esc(q.a)+'</p>')+'<div class="row"><button type="button" class="btn ghost" data-r="1">إجابتي صحيحة</button><button type="button" class="btn ghost" data-r="0">أخطأت</button></div></div></details>';
   d.querySelector(".row").onclick=function(e){var b=e.target.closest("button");if(!b)return;var ok=b.dataset.r==="1";this.onclick=null;this.innerHTML='<span class="srcnote">'+(ok?"✓ سُجّلت":"أُضيفت إلى أخطائك لتراجعها")+'</span>';mark(q,ok,d,true)}}
  return d}
 function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}

@@ -22,6 +22,8 @@ function body(d,key){
    h+='<div class="q"><div class="h"><span class="no">'+esc(it.no)+'.</span><span class="tx">'+(it.t==="tf"&&!d.mk?under(it.q):um(it.q))+(it.s?' <span class="src">['+esc(it.s)+']</span>':'')+'</span>'+(it.t==="tf"?'<span class="tf"><span><i class="b'+(key&&it.c===0?" on":"")+'"></i>صح</span><span><i class="b'+(key&&it.c===1?" on":"")+'"></i>خطأ</span></span>':'')+mk+'</div>';
    if(it.im)h+='<img class="im" src="'+esc(it.im)+'" alt=""'+(it.imw?' style="width:'+Math.round(it.imw*.8)+'px"':'')+'>';
    if(it.t==="tb")h+=table(it,key);
+   else if(it.tb&&window.QT&&QT.paper(it,key))h+=QT.paper(it,key);
+   else if(it.tb&&window.QT&&key)h+=QT.paper(it)+'<div class="ak">'+esc(it.a)+'</div>';
    else if(it.t==="mc")h+='<div class="o">'+it.o.map(function(o,i){return '<div><i class="b'+(key&&i===it.c?" on":"")+'"></i>'+um(o)+'</div>'}).join("")+'</div>';
    else if(it.t==="tf"){if(key)h+=it.c===1?'<div class="ak">'+esc(it.a)+'</div>':'';else if(!d.mk)h+='<div class="ln" style="width:55%"></div>'}
    else if(key)h+='<div class="ak">'+esc(it.a)+'</div>';

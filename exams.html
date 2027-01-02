@@ -124,7 +124,8 @@
 <footer class="site">من موقع طريق المئة · اللغة العربية (1) للصف الثاني عشر</footer>
 </div>
 
-<script src="exams-data.js?v=a2"></script>
+<script src="qtable.js?v=1"></script>
+<script src="exams-data.js?v=a3"></script>
 <script>
 (function(){
 var E=window.EXAMS,cur=E[0],graded=false,scores={};
@@ -146,9 +147,9 @@ function render(){var paper=$("paper");paper.innerHTML="";var n=0;
   h+='<div class="items">';
   s.I.forEach(function(it,ii){n++;var id=si+"-"+ii;
    h+='<div class="it"><div class="qh"><span class="n">'+n+'</span><span class="qq">'+esc(it.q)+'</span><span class="mk">'+it.m+(it.m===1?" درجة":" درجات")+'</span></div>';
-   h+='<textarea aria-label="إجابتك على السؤال '+n+'" placeholder="إجابتك (اختياري)" data-ans="'+id+'"></textarea>';
+   h+=it.tb?QT.html(it,false,{ans:id}):'<textarea aria-label="إجابتك على السؤال '+n+'" placeholder="إجابتك (اختياري)" data-ans="'+id+'"></textarea>';
    if(graded){var opts="";for(var v=0;v<=it.m;v+=0.5){opts+='<option value="'+v+'"'+(scores[id]===v?" selected":"")+'>'+v+'</option>';}
-    h+='<div class="key"><p>'+esc(it.a)+'</p><div class="row"><span class="st '+it.s+'">'+SN[it.s]+'</span><label>درجتك: <select data-score="'+id+'"><option value="">اختر</option>'+opts+'</select> من '+it.m+'</label></div></div>';}
+    h+='<div class="key">'+(it.tb?QT.ans(it):'<p>'+esc(it.a)+'</p>')+'<div class="row"><span class="st '+it.s+'">'+SN[it.s]+'</span><label>درجتك: <select data-score="'+id+'"><option value="">اختر</option>'+opts+'</select> من '+it.m+'</label></div></div>';}
    h+='</div>';});
   h+='</div>';sec.innerHTML=h;paper.appendChild(sec);});
  paper.querySelectorAll("select[data-score]").forEach(function(sel){sel.onchange=function(){var v=sel.value;if(v==="")delete scores[sel.dataset.score];else scores[sel.dataset.score]=parseFloat(v);sum();};});
