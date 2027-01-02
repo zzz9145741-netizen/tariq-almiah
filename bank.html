@@ -30,13 +30,24 @@
 .btn{font:inherit;font-weight:600;padding:8px 18px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .qlist{display:flex;flex-direction:column;gap:8px}
-.qi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.qi summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:flex-start}
-.qi summary::-webkit-details-marker{display:none}
-.qi summary .dot{margin-top:.6em;flex:0 0 auto}
-.qi summary .qt{flex:1;font-weight:500}
-.qi[open] summary .qt{font-weight:600}
-.qi .ans{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.qx{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.qx .qt{font-weight:600;white-space:pre-line}
+.qx .qt .dot{margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+@media (max-width:520px){.opts.o4{grid-template-columns:1fr}}
+.opt{font:inherit;text-align:start;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px;line-height:1.6}
+.opts.o2 .opt{text-align:center;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border-color:var(--good);background:var(--good-soft);color:var(--good);font-weight:700}
+.opt.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.opt.ok::before{content:"✓ "}.opt.no::before{content:"✗ "}
+.qx textarea{font:inherit;width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.qx summary{cursor:pointer;list-style:none;font-size:.88rem;color:var(--accent);font-weight:700;padding:6px 0}
+.qx summary::-webkit-details-marker{display:none}
+.qx details[open] summary{display:none}
+.aw{padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:8px}
+.aw .row,.bar .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .t{font-size:.74rem;font-weight:700;padding:1px 9px;border-radius:999px}
 .t.w{background:var(--good-soft);color:var(--good)}
@@ -45,15 +56,6 @@
 .t.y{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 .t.l{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .quiz{background:var(--paper);border:2px solid var(--accent);border-radius:18px;overflow:hidden}
-.quiz .top{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap}
-.quiz .top b{color:var(--accent)}
-.quiz .q{padding:18px 16px;font-size:1.1rem;font-weight:600;line-height:1.9}
-.quiz .a{padding:14px 16px;background:var(--accent-soft);border-top:2px dashed var(--accent)}
-.quiz .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px}
-.quiz .acts button{font:inherit;font-weight:700;padding:11px;border-radius:12px;border:0;cursor:pointer}
-.quiz .acts .full{grid-column:1/-1;background:var(--accent);color:var(--accent-ink)}
-.quiz .acts .no{background:var(--bad-soft);color:var(--bad)}
-.quiz .acts .yes{background:var(--good-soft);color:var(--good)}
 .quiz .end{padding:24px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 .quiz .end b{font-family:var(--display);font-size:2rem;color:var(--accent)}
 .more{display:flex;gap:8px;flex-wrap:wrap}
@@ -84,7 +86,7 @@
   <h1>بنك الأسئلة</h1>
   <div class="brief"><b class="t">باختصار</b>
     <p>أسئلة لكل درس بثلاثة مستويات: <span class="dot d1"></span> سهلة (تذكّر)، <span class="dot d2"></span> متوسطة (استخراج وتطبيق)، <span class="dot d3"></span> صعبة (تحليل ومقارنة ورأي). أغلبها جاء فعلًا في اختبارات الوزارة، ومكتوب بجانبه السنة ومصدر الإجابة.</p>
-    <p><b>طريقتان:</b> تصفّح الأسئلة وافتح الجواب بعد أن تحاول (وإذا اخترت أكثر من درس تظهر أسئلتها مخلوطة مثل الاختبار)، أو اضغط «اختبار سريع» ليعطيك 10 أسئلة عشوائية واحدًا واحدًا.</p>
+    <p><b>طريقة الحل:</b> في الاختياري والصح والخطأ اضغط إجابتك ويظهر لك الصحيح مباشرة. وفي المقالي اكتب إجابتك، ثم اكشف الإجابة واحكم على نفسك. وكل سؤال تخطئ فيه ينحفظ في «أخطائي» لتراجعه.</p>
   </div>
   <div class="motto" data-motto><p>أنت أقرب إلى المئة مما تظن.</p></div>
 </header>
@@ -93,14 +95,15 @@
 <div data-dl="بنك الأسئلة" data-dl-build="bankSheet"></div>
 <section class="block filters">
   <span class="flabel">الدرس <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><div class="chips" id="fl"></div>
+  <span class="flabel">نوع السؤال <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><div class="chips" id="ft"></div>
   <span class="flabel">المستوى <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><div class="chips" id="fv"></div>
   <span class="flabel">المصدر <small class="fnote">(تقدر تختار أكثر من واحد)</small></span><div class="chips" id="fs"></div>
   <div id="ord" style="display:flex;flex-direction:column;gap:inherit"></div>
-  <div class="bar"><span class="n" id="count"></span><button type="button" class="btn" id="quizBtn">اختبار سريع (10 أسئلة)</button></div>
+  <div class="bar"><span class="n" id="count"></span><span class="row"><button type="button" class="btn" id="quizBtn">اختبار سريع (10)</button><button type="button" class="btn ghost" id="wrongs">أخطائي</button></span></div>
 </section>
 
-<section id="quizBox" hidden></section>
-<section class="qlist" id="list" aria-live="polite"></section>
+<section class="qlist" id="list"></section>
+<section id="quizBox" aria-live="polite" hidden></section>
 
 <section class="block">
   <h2>أسئلة أكثر في صفحات النصوص</h2>
@@ -108,13 +111,13 @@
   <div class="more"><a href="text-saffat.html#questions">الصافات</a><a href="text-buruj.html#questions">البروج</a><a href="text-safina.html#questions">حديث السفينة</a><a href="text-tahur.html#questions">الطهور</a><a href="text-hassan.html#questions">حسان</a><a href="text-banat.html#questions">بانت سعاد</a><a href="text-nabigha.html#questions">النابغة</a><a href="text-adi.html#questions">عدي بن زيد</a></div>
 </section>
 
-<p class="srcnote"><b>علامات المصدر:</b> «الوزارة» = الإجابة منقولة من نموذج إجابة رسمي · «الكتاب» = الإجابة من الكتاب المدرسي · «تحليلية» = من إعدادنا، ويراجعها المعلم.</p>
+<p class="srcnote"><b>علامات المصدر:</b> «الوزارة» = الإجابة منقولة من نموذج إجابة رسمي · «الكتاب» = الإجابة من الكتاب المدرسي · «تحليلية» = من إعدادنا، ويراجعها المعلم. وبعض أسئلة «أكمل» والإجابة القصيرة حوّلناها إلى اختيار من متعدد: خياراتها الخاطئة من إعدادنا، وإجابتها كما هي.</p>
 <div class="motto" data-motto><p>من جدّ وجد، ومن زرع حصد.</p></div>
 </main>
 <footer class="site">من موقع طريق المئة · اللغة العربية (1) للصف الثاني عشر</footer>
 </div>
 
-<script src="bank-data.js?v=a1"></script>
+<script src="bank-data.js?v=a2"></script>
 <script src="picker.js?v=4"></script>
 <script>
 // نسخة قابلة للتنزيل من بنك الأسئلة: كل الأسئلة مع إجاباتها، مرتبة حسب الدرس والمستوى
@@ -123,40 +126,56 @@ window.bankSheet=function(){var L=window.LESSONS,B=window.BANK,VN={1:"سهل",2:
  L.forEach(function(l){var qs=B.filter(function(q){return q.l===l.id}).sort(function(a,b){return a.v-b.v});if(!qs.length)return;
   var sec=document.createElement("section");sec.style.cssText="margin-bottom:18px";var h=document.createElement("h2");h.textContent=l.t+" ("+qs.length+")";h.style.cssText="font-size:19px;border-bottom:2px solid #e6e2d9;padding-bottom:4px;margin-bottom:8px";sec.appendChild(h);
   qs.forEach(function(q,i){var d=document.createElement("div");d.style.cssText="border:1px solid #e6e2d9;border-radius:10px;padding:8px 12px;margin-bottom:6px;break-inside:avoid";
-   var p=document.createElement("p");p.style.fontWeight="600";p.textContent=(i+1)+". "+q.q;var m=document.createElement("p");m.style.cssText="font-size:12px;color:#636979";m.textContent="المستوى: "+VN[q.v]+" · المصدر: "+SN[q.s]+(q.y?" · جاء في "+q.y:"");var a=document.createElement("p");a.style.cssText="margin-top:4px;color:#1f7a3f";a.textContent="الإجابة: "+q.a;
+   var p=document.createElement("p");p.style.fontWeight="600";p.style.whiteSpace="pre-line";p.textContent=(i+1)+". "+q.q+(q.t==="tf"?"\n(صح / خطأ)":q.o?"\n"+q.o.map(function(o,k){return "أبجده".charAt(k)+") "+o}).join("   "):"");var m=document.createElement("p");m.style.cssText="font-size:12px;color:#636979";m.textContent="المستوى: "+VN[q.v]+" · المصدر: "+SN[q.s]+(q.y?" · جاء في "+q.y:"");var a=document.createElement("p");a.style.cssText="margin-top:4px;color:#1f7a3f";a.textContent="الإجابة: "+q.a;
    d.appendChild(p);d.appendChild(m);d.appendChild(a);sec.appendChild(d)});root.appendChild(sec)});return root};
 </script>
 <script>
 (function(){
-var B=window.BANK,L=window.LESSONS,fl=[],fv=[],fs=[];
+var B=window.BANK,L=window.LESSONS,fl=[],fv=[],fs=[],ft=[],mode=null,MODE_Q=[],ans=0,score=0;
+B.forEach(function(q){if(!q.t)q.t=q.o?"mc":"es"});
 var VN={1:"سهل",2:"متوسط",3:"صعب"},SN={w:"الوزارة",b:"الكتاب",a:"تحليلية"};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function lname(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i].t;return""}
-function match(q,ign){return (ign==="l"||!fl.length||fl.indexOf(q.l)>=0)&&(ign==="v"||!fv.length||fv.indexOf(q.v)>=0)&&(ign==="s"||!fs.length||fs.indexOf(q.s)>=0)}
-function chips(el,items,cur,set,ign){var sx=el.scrollLeft;el.innerHTML="";items.forEach(function(it){var n=B.filter(function(q){return match(q,ign)&&(it.k==="all"||it.k===0||q[ign]===it.k)}).length;var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",(it.k==="all"||it.k===0?!cur.length:cur.indexOf(it.k)>=0)?"true":"false");b.innerHTML=(it.dot?'<span class="dot d'+it.dot+'"></span>':"")+esc(it.t)+' <small>'+n+'</small>';b.onclick=function(){set(it.k==="all"||it.k===0?[]:PickToggle(cur,it.k,items.length-1));render()};el.appendChild(b);});el.scrollLeft=cur.length?sx:0}
+function match(q,ign){return (ign==="l"||!fl.length||fl.indexOf(q.l)>=0)&&(ign==="t"||!ft.length||ft.indexOf(q.t)>=0)&&(ign==="v"||!fv.length||fv.indexOf(q.v)>=0)&&(ign==="s"||!fs.length||fs.indexOf(q.s)>=0)}
+function chips(el,items,cur,set,ign){var sx=el.scrollLeft;el.innerHTML="";items.forEach(function(it){var n=B.filter(function(q){return match(q,ign)&&(it.k==="all"||it.k===0||q[ign]===it.k)}).length;var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",(it.k==="all"||it.k===0?!cur.length:cur.indexOf(it.k)>=0)?"true":"false");b.innerHTML=(it.dot?'<span class="dot d'+it.dot+'"></span>':"")+esc(it.t)+' <small>'+n+'</small>';b.onclick=function(){set(it.k==="all"||it.k===0?[]:PickToggle(cur,it.k,items.length-1));mode=null;render()};el.appendChild(b);});el.scrollLeft=cur.length?sx:0}
 function tags(q){return '<div class="tags"><span class="t '+q.s+'">'+SN[q.s]+'</span>'+(q.y?'<span class="t y">جاء في '+esc(q.y)+'</span>':'')+'<span class="t l">'+esc(lname(q.l))+'</span></div>'}
 function list(){return B.filter(function(q){return match(q)})}
-var MX=MixCtl($("ord"),function(){render()});
+var MX=MixCtl($("ord"),function(){mode=null;render()});
 function render(){
  chips($("fl"),[{k:"all",t:"كل الدروس"}].concat(L.map(function(x){return{k:x.id,t:x.t}})),fl,function(k){fl=k},"l");
+ chips($("ft"),[{k:"all",t:"كل الأنواع"},{k:"mc",t:"اختيار من متعدد"},{k:"tf",t:"صح أو خطأ"},{k:"es",t:"مقالي"}],ft,function(k){ft=k},"t");
  chips($("fv"),[{k:0,t:"كل المستويات"},{k:1,t:"سهل",dot:1},{k:2,t:"متوسط",dot:2},{k:3,t:"صعب",dot:3}],fv,function(k){fv=k},"v");
  chips($("fs"),[{k:"all",t:"كل المصادر"},{k:"w",t:"الوزارة"},{k:"b",t:"الكتاب"},{k:"a",t:"تحليلية"}],fs,function(k){fs=k},"s");
- MX.show(fl.length!==1);var qs=MX.arrange(list());$("count").textContent=qs.length+" سؤالًا";
+ MX.show(!mode&&fl.length!==1);var qs=mode?MODE_Q:MX.arrange(list()),n=qs.length;
+ $("count").textContent=(mode==="q"?"اختبار سريع · ":mode==="w"?"أخطائي · ":"")+(n===1?"سؤال واحد":n===2?"سؤالان":n+(n>=3&&n<=10?" أسئلة":" سؤالًا"));
+ $("quizBtn").textContent=mode?"اعرض كل الأسئلة":"اختبار سريع (10)";$("quizBox").hidden=true;wrongsN();
  var el=$("list");el.innerHTML="";
- if(!qs.length){el.innerHTML='<p class="srcnote">لا توجد أسئلة بهذه التصفية. جرّب مستوى أو مصدرًا آخر.</p>';return}
- qs.forEach(function(q){var d=document.createElement("details");d.className="qi";d.innerHTML='<summary><span class="dot d'+q.v+'" title="'+VN[q.v]+'"></span><span class="qt">'+esc(q.q)+'</span></summary><div class="ans"><p>'+esc(q.a)+'</p>'+tags(q)+'</div>';el.appendChild(d);});}
-var pool=[],pos=0,score=0,open=false;
-function startQuiz(){var qs=list().slice();for(var i=qs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=qs[i];qs[i]=qs[j];qs[j]=t}pool=qs.slice(0,10);pos=0;score=0;open=false;$("quizBox").hidden=false;$("list").hidden=true;$("quizBtn").textContent="إنهاء الاختبار والعودة للقائمة";drawQuiz();$("quizBox").scrollIntoView({behavior:"smooth",block:"start"});}
-function endQuiz(){$("quizBox").hidden=true;$("list").hidden=false;$("quizBtn").textContent="اختبار سريع (10 أسئلة)";}
-function drawQuiz(){var box=$("quizBox");
- if(!pool.length){box.innerHTML='<div class="quiz"><div class="end"><b>لا توجد أسئلة</b><p>غيّر التصفية ثم ابدأ.</p></div></div>';return}
- if(pos>=pool.length){var pct=Math.round(score/pool.length*100);if(window.TM){if(pool.length>=10){TM.best("bankquiz",score);if(score===10)TM.badge("quiz")}if(pct>=80){TM.sound.win();TM.confetti(120)}}box.innerHTML='<div class="quiz"><div class="end"><span>نتيجتك</span><b>'+score+' / '+pool.length+'</b><p>'+(pct>=90?"ممتاز! استمر على هذا المستوى.":pct>=60?"جيد. راجع الأسئلة التي أخطأت فيها، ثم أعد الاختبار.":"لا بأس. ارجع إلى الملخصات والبطاقات لهذا الدرس، ثم جرّب مرة ثانية.")+'</p><button type="button" class="btn" id="again">اختبار جديد</button></div></div>';$("again").onclick=startQuiz;return}
- var q=pool[pos];
- box.innerHTML='<div class="quiz"><div class="top"><b>اختبار سريع</b><span>'+(pos+1)+' من '+pool.length+' · صحيح: '+score+'</span></div><div class="q"><span class="dot d'+q.v+'"></span> '+esc(q.q)+'</div>'+(open?'<div class="a"><p>'+esc(q.a)+'</p>'+tags(q)+'</div>':'')+'<div class="acts">'+(open?'<button type="button" class="no" id="qn">✗ أخطأت</button><button type="button" class="yes" id="qy">✓ أصبت</button>':'<button type="button" class="full" id="qs">فكّر في الجواب، ثم اضغط لتراه</button>')+'</div></div>';
- if(open){$("qy").onclick=function(){score++;window.TM&&TM.correct("bank:"+(q._i!=null?q._i:B.indexOf(q)),4,$("qy"),"selfGood");pos++;open=false;drawQuiz()};$("qn").onclick=function(){window.TM&&TM.wrong($("qn"),"selfBad");pos++;open=false;drawQuiz()};}
- else{$("qs").onclick=function(){open=true;drawQuiz()};}}
-$("quizBtn").onclick=function(){if($("quizBox").hidden)startQuiz();else endQuiz();};
+ if(!n){el.innerHTML='<p class="srcnote">'+(mode==="w"?"ما عندك أخطاء محفوظة. ممتاز!":"لا توجد أسئلة بهذه التصفية. جرّب نوعًا أو مستوى آخر.")+'</p>';return}
+ qs.forEach(function(q){el.appendChild(card(q))})}
+// الأخطاء: الخطأ يحتاج إجابتين صحيحتين حتى يخرج من القائمة
+function key(q){return String(q._i!=null?q._i:B.indexOf(q))}
+var WR={};try{WR=JSON.parse(localStorage.getItem("ar1.wr"))||{}}catch(e){}
+function wrongsN(){$("wrongs").textContent="أخطائي ("+B.filter(function(q){return WR[key(q)]}).length+")"}
+function mark(q,ok,el,self){var k=key(q);if(ok){if(WR[k]&&--WR[k]<=0)delete WR[k]}else WR[k]=2;try{localStorage.setItem("ar1.wr",JSON.stringify(WR))}catch(e){}wrongsN();
+ if(window.TM){if(ok)TM.correct("bank:"+k,4,el,self?"selfGood":undefined);else TM.wrong(el,self?"selfBad":undefined)}
+ if(mode==="q"){ans++;if(ok)score++;if(ans===MODE_Q.length)result()}}
+function card(q){var d=document.createElement("div");d.className="qx";
+ var head='<span class="qt"><span class="dot d'+q.v+'" title="'+VN[q.v]+'"></span>'+esc(q.q)+'</span>'+tags(q);
+ if(q.t!=="es"){var op=q.t==="tf"?["صح","خطأ"]:q.o;
+  d.innerHTML=head+'<div class="opts o'+(q.t==="tf"?2:4)+'">'+op.map(function(o,i){return '<button type="button" class="opt" data-snd="none" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+'</div><div class="aw" aria-live="polite" hidden><p>'+esc(q.a)+'</p></div>';
+  d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b||d.dataset.done)return;d.dataset.done=1;var i=+b.dataset.i;d.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true;if(k===q.c)o.classList.add("ok");else if(k===i)o.classList.add("no")});d.querySelector(".aw").hidden=false;mark(q,i===q.c,d)})}
+ else{d.innerHTML=head+'<textarea aria-label="إجابتك" placeholder="اكتب إجابتك هنا..."></textarea><details><summary>أجب أولًا، ثم اضغط لرؤية الإجابة</summary><div class="aw"><p>'+esc(q.a)+'</p><div class="row"><button type="button" class="btn ghost" data-r="1">إجابتي صحيحة</button><button type="button" class="btn ghost" data-r="0">أخطأت</button></div></div></details>';
+  d.querySelector(".row").onclick=function(e){var b=e.target.closest("button");if(!b)return;var ok=b.dataset.r==="1";this.onclick=null;this.innerHTML='<span class="srcnote">'+(ok?"✓ سُجّلت":"أُضيفت إلى أخطائك لتراجعها")+'</span>';mark(q,ok,d,true)}}
+ return d}
+function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(m,qs){mode=m;MODE_Q=qs;ans=0;score=0;render();$("count").scrollIntoView({behavior:"smooth",block:"center"})}
+function quick(){var a=list(),o=ft.length?a:a.filter(function(q){return q.t!=="es"});if(o.length<3)o=a;start("q",mix(o).slice(0,10))}
+function result(){var n=MODE_Q.length,pct=Math.round(score/n*100),box=$("quizBox");
+ if(window.TM){if(n>=10){TM.best("bankquiz",score);if(score===10)TM.badge("quiz")}if(pct>=80){TM.sound.win();TM.confetti(120)}}
+ box.innerHTML='<div class="quiz"><div class="end"><span>نتيجتك</span><b>'+score+' / '+n+'</b><p>'+(pct>=90?"ممتاز! استمر على هذا المستوى.":pct>=60?"جيد. راجع الأسئلة التي أخطأت فيها، ثم أعد الاختبار.":"لا بأس. ارجع إلى الملخصات والبطاقات لهذا الدرس، ثم جرّب مرة ثانية.")+'</p><button type="button" class="btn" id="again">اختبار جديد</button></div></div>';box.hidden=false;$("again").onclick=quick;box.scrollIntoView({behavior:"smooth",block:"center"})}
+$("quizBtn").onclick=function(){if(mode){mode=null;render()}else quick()};
+$("wrongs").onclick=function(){start("w",mix(B.filter(function(q){return WR[key(q)]})))};
 render();
 })();
 </script>
