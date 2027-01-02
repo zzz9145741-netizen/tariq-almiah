@@ -2,8 +2,8 @@
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var NAMES={all:"كل الملخصات",quran:"القرآن الكريم",hadith:"الحديث الشريف",sadr:"شعر صدر الإسلام",itidhar:"الأغراض الجاهلية والاعتذار",madhahib:"المذاهب الأدبية",manahij:"المناهج النقدية",relations:"العلاقات بين الجمل"};
-var ORDER=["quran","hadith","sadr","itidhar","madhahib","manahij","relations"];
+var NAMES={all:"كل الملخصات",quran:"القرآن الكريم",hadith:"الحديث الشريف",sadr:"شعر صدر الإسلام",itidhar:"الأغراض الجاهلية والاعتذار",madhahib:"المذاهب الأدبية",manahij:"المناهج النقدية",relations:"العلاقات بين الجمل",jumal:"الجملة الاسمية والفعلية"};
+var ORDER=["quran","hadith","sadr","itidhar","madhahib","manahij","relations","jumal"];
 var LIBS={h2c:"https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",pdf:"https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"};
 var busy=false;
 
@@ -32,7 +32,7 @@ function sheet(which,forPdf){
  var st=document.createElement("style");st.textContent=".dl-sheet .cmp{overflow:visible}.dl-sheet .cmp table{min-width:0;font-size:12.5px;table-layout:fixed}.dl-sheet .cmp th,.dl-sheet .cmp td{padding:6px 7px}.dl-sheet .cmp tbody th{white-space:normal;width:84px}.dl-sheet .lesson{box-shadow:none!important}.dl-sheet .dl-ic{animation:none}";box.appendChild(st);
  var head=document.createElement("div");head.style.cssText="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #a85a0a;padding-bottom:10px;margin-bottom:18px";
  head.innerHTML='<div><div style="font-family:var(--display);font-size:24px;color:#a85a0a">طريق المئة</div><div style="color:#5b6180;font-size:13px">اللغة العربية (1) · الصف الثاني عشر · ملخص: <b></b></div></div><div style="font-size:12px;color:#5b6180;text-align:left">من الكتاب المدرسي<br>واختبارات الوزارة</div>';
- head.querySelector("b").textContent=NAMES[which];if(which==="relations")head.lastChild.innerHTML="من ملف المعلم<br>واختبارات الوزارة";box.appendChild(head);
+ head.querySelector("b").textContent=NAMES[which];if(which==="relations"||which==="jumal")head.lastChild.innerHTML="من شرح المعلم<br>واختبارات الوزارة";box.appendChild(head);
  ids(which).forEach(function(id,i){var src=$(id);if(!src)return;var c=src.cloneNode(true);c.removeAttribute("id");c.querySelectorAll(".ldl,.links,.btn").forEach(function(x){x.remove()});if(forPdf){marks(c);c.querySelectorAll(".stk").forEach(function(x){x.classList.remove("stk")})}c.style.cssText="box-shadow:none;margin-bottom:22px;break-inside:avoid";c.setAttribute("data-sec",i);box.appendChild(c)});
  var foot=document.createElement("p");foot.style.cssText="margin-top:10px;color:#5b6180;font-size:12px;text-align:center";foot.textContent="بالتوفيق يا بطل 🤍 · طريق المئة";box.appendChild(foot);
  document.body.appendChild(box);return box}
@@ -40,17 +40,21 @@ function sheet(which,forPdf){
 // يبحث عن سطر أبيض قريب من حد الصفحة حتى لا يقطع الكلام
 function cutAt(ctx,w,ideal,minY){for(var y=ideal;y>Math.max(minY,ideal-260);y-=2){var d=ctx.getImageData(0,y,w,1).data,clean=true;for(var x=0;x<d.length;x+=16){if(d[x]<245||d[x+1]<245||d[x+2]<245){clean=false;break}}if(clean)return y}return ideal}
 
+// الأشياء التي لا تنقسم بين صفحتين: صف الجدول، والبطاقة الصغيرة، وكل سطر كلام. والعنوان يبقى مع أول محتواه
+function blocks(box){var T=box.getBoundingClientRect().top;return[].filter.call(box.querySelectorAll("*"),function(e){return e.matches("tr,.br,li,h2,h3,.hot,.lesson>header,.step")||[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.nodeValue.trim()})}).map(function(e){var r=e.getBoundingClientRect(),k=e.matches("header")?190:e.matches("thead tr")?60:e.matches(".hot")?34:0;return[(r.top-T)*2,(r.bottom+k-T)*2]}).filter(function(r){return r[1]>r[0]})}
+function breakAt(bl,ideal,minY){var best=0;bl.forEach(function(b){var y=Math.ceil(b[1])+2;if(y<=ideal&&y>minY&&y>best&&!bl.some(function(c){return c[0]<y-4&&c[1]>y}))best=y});return best}
+
 // آخر سطر فيه كلام أو رسم، حتى لا تطلع صفحة أخيرة فارغة
 function lastInk(ctx,w,h){for(var y=h-1;y>0;y-=2){var d=ctx.getImageData(0,y,w,1).data;for(var x=0;x<d.length;x+=8){if(d[x]<245||d[x+1]<245||d[x+2]<245)return Math.min(h,y+8)}}return h}
 
 function makePdf(which){
  return load(LIBS.h2c).then(function(){prog(.15,"نحمّل أدوات الـ PDF…");return load(LIBS.pdf)}).then(function(){
-  var box=sheet(which,true);prog(.3,"نرسم الصفحات… 🎨");
-  return (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){return html2canvas(box,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false,windowWidth:794})}).then(function(cv){box.remove();prog(.7,"نرتّب الصفحات… 📄");
+  var box=sheet(which,true),bl=[];prog(.3,"نرسم الصفحات… 🎨");
+  return (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){bl=blocks(box);return html2canvas(box,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false,windowWidth:794})}).then(function(cv){box.remove();prog(.7,"نرتّب الصفحات… 📄");
    var J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error("lib");var pdf=new J({unit:"pt",format:"a4",compress:true});
    var PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight(),pageH=Math.floor(cv.width*PH/PW),ctx=cv.getContext("2d"),y=0,n=0,H=lastInk(ctx,cv.width,cv.height);
-   while(y<H-4){var end=Math.min(H,y+pageH);if(end<H)end=cutAt(ctx,cv.width,end,y+pageH*.55);var part=document.createElement("canvas");part.width=cv.width;part.height=end-y;var pc=part.getContext("2d");pc.fillStyle="#fff";pc.fillRect(0,0,part.width,part.height);pc.drawImage(cv,0,y,cv.width,end-y,0,0,cv.width,end-y);
-    if(n)pdf.addPage();pdf.addImage(part.toDataURL("image/jpeg",.9),"JPEG",0,0,PW,(end-y)*PW/cv.width);n++;
+   while(y<H-4){var top=n?48:0,room=pageH-64-top,end=Math.min(H,y+room);if(end<H)end=breakAt(bl,end,y+room*.55)||cutAt(ctx,cv.width,end,y+room*.55);var part=document.createElement("canvas");part.width=cv.width;part.height=end-y;var pc=part.getContext("2d");pc.fillStyle="#fff";pc.fillRect(0,0,part.width,part.height);pc.drawImage(cv,0,y,cv.width,end-y,0,0,cv.width,end-y);
+    if(n)pdf.addPage();pdf.addImage(part.toDataURL("image/jpeg",.9),"JPEG",0,top*PW/cv.width,PW,(end-y)*PW/cv.width);n++;
     pdf.setFontSize(9);pdf.setTextColor(140);pdf.text(String(n),PW/2,PH-14,{align:"center"});y=end}
    prog(.92,"آخر لمسات… ✨");return pdf.output("blob")})})}
 
