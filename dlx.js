@@ -35,16 +35,20 @@ function sheet(host){
 function cutAt(ctx,w,ideal,minY){for(var y=ideal;y>Math.max(minY,ideal-260);y-=2){var d=ctx.getImageData(0,y,w,1).data,clean=true;for(var x=0;x<d.length;x+=16){if(d[x]<245||d[x+1]<245||d[x+2]<245){clean=false;break}}if(clean)return y}return ideal}
 function makePdf(host,ui){
  return load(LIBS.h2c).then(function(){ui.p(.15,"نحمّل أدوات الملف…");return load(LIBS.pdf)}).then(function(){
-  var s=sheet(host),box=s.box,figs=[],sc=2;ui.p(.3,"نرسم الصفحات…");
+  var s=sheet(host),box=s.box,figs=[],keeps=[],sc=2;ui.p(.3,"نرسم الصفحات…");
   return (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){var bb=box.getBoundingClientRect(),bt=bb.top;
    // الآيفون والآيباد لا يرسمان لوحة أكبر من 16.7 مليون نقطة: نصغّر الدقة قليلًا في الصفحات الطويلة
    if(/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))sc=Math.min(2,Math.sqrt(16e6/(bb.width*bb.height)));
-   figs=[].map.call(box.querySelectorAll(".fig"),function(e){var r=e.getBoundingClientRect();return [(r.top-bt)*sc-6,(r.bottom-bt)*sc+6]});return html2canvas(box,{scale:sc,backgroundColor:"#ffffff",useCORS:true,logging:false,windowWidth:794})}).then(function(cv){box.remove();ui.p(.7,"نرتّب الصفحات…");
+   // القياس داخل النسخة المرسومة نفسها (عرضها 794)، لأن عرض شاشة الجوال يغيّر ترتيب الصفوف
+   function measure(el){var t=el.getBoundingClientRect().top;figs=[].map.call(el.querySelectorAll(".fig"),function(e){var r=e.getBoundingClientRect();return [(r.top-t)*sc-6,(r.bottom-t)*sc+6]});keeps=[].map.call(el.querySelectorAll("[data-keep]"),function(e){var r=e.getBoundingClientRect();return [(r.top-t)*sc,(r.bottom-t+(+e.getAttribute("data-keep")||0))*sc-3]})}
+   measure(box);return html2canvas(box,{scale:sc,backgroundColor:"#ffffff",useCORS:true,logging:false,windowWidth:794,onclone:function(d,el){if(el)measure(el)}})}).then(function(cv){box.remove();ui.p(.7,"نرتّب الصفحات…");
    var J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error("lib");var pdf=new J({unit:"pt",format:"a4",compress:true});
    var PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight(),pageH=Math.floor(cv.width*PH/PW),ctx=cv.getContext("2d"),y=0,n=0;
    // لا نقطع الصفحة في وسط صورة: إن وقع القطع داخلها ننقلها كاملة إلى الصفحة التالية
    function offFig(e,y0){figs.forEach(function(f){if(e>f[0]&&e<f[1]&&f[0]>y0+pageH*.25)e=Math.floor(f[0])});return e}
-   while(y<cv.height-4){var end=Math.min(cv.height,y+pageH);if(end<cv.height){end=offFig(end,y);end=offFig(cutAt(ctx,cv.width,end,y+pageH*.55),y)}var part=document.createElement("canvas");part.width=cv.width;part.height=end-y;var pc=part.getContext("2d");pc.fillStyle="#fff";pc.fillRect(0,0,part.width,part.height);pc.drawImage(cv,0,y,cv.width,end-y,0,0,cv.width,end-y);
+   // data-keep="مسافة": عنصر لا يُقطع، ولا يُفصل عن المسافة التي تحته (للعناوين والصفوف)
+   function offKeep(e,y0){for(var i=0,o;i<6;i++){o=e;keeps.forEach(function(f){if(e>f[0]+1&&e<f[1]&&f[0]>y0+pageH*.25)e=Math.floor(f[0])});if(e===o)break}return e}
+   while(y<cv.height-4){var end=Math.min(cv.height,y+pageH);if(end<cv.height){end=offFig(end,y);end=offKeep(offFig(cutAt(ctx,cv.width,end,y+pageH*.55),y),y)}var part=document.createElement("canvas");part.width=cv.width;part.height=end-y;var pc=part.getContext("2d");pc.fillStyle="#fff";pc.fillRect(0,0,part.width,part.height);pc.drawImage(cv,0,y,cv.width,end-y,0,0,cv.width,end-y);
     if(n)pdf.addPage();pdf.addImage(part.toDataURL("image/jpeg",.9),"JPEG",0,0,PW,(end-y)*PW/cv.width);n++;
     pdf.setFontSize(9);pdf.setTextColor(140);pdf.text(String(n),PW/2,PH-14,{align:"center"});y=end}
    return {blob:pdf.output("blob"),title:s.title}})})}

@@ -17,6 +17,7 @@ var SUBJECTS={
   tools:[
   {f:"texts.html",k:"texts",t:"شرح النصوص الثمانية",e:"📜",g:"learn"},
   {f:"summaries.html",k:"summaries",t:"الملخصات",e:"🗺️",g:"learn"},
+  {f:"people.html",k:"people",t:"الشخصيات وأدوارها",e:"👥",g:"learn"},
   {f:"schools.html",k:"schools",t:"المذاهب والمناهج",e:"🎭",g:"learn"},
   {f:"glossary.html",k:"glossary",t:"قاموس المصطلحات",e:"📚",g:"learn"},
   {f:"decoder.html",k:"decoder",t:"مفكك الأسئلة",e:"🔍",g:"skill"},
