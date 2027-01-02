@@ -41,6 +41,10 @@
 .cmp thead th{background:var(--accent-soft);color:var(--accent);font-family:var(--display);font-size:1rem;word-spacing:.18em}
 .cmp tbody th{background:var(--bg);white-space:nowrap;font-weight:700}
 .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.cmp tbody th.mid{text-align:center;white-space:normal;background:var(--accent-soft);color:var(--accent)}
+@media (max-width:640px){.stk{overflow:visible;border:0;border-radius:0}.stk table{min-width:0}.stk table,.stk tbody,.stk tr,.stk th,.stk td{display:block}.stk thead{display:none}
+.stk tr{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px}.stk th,.stk td{border:0}.cmp.stk tbody th{white-space:normal;color:var(--accent);font-size:1rem}
+.stk td{padding:7px 12px}.stk td::before{content:attr(data-l);display:block;color:var(--muted);font-size:.78rem;font-weight:700}}
 .tl{display:flex;flex-direction:column;gap:0;position:relative;padding-inline-start:22px}
 .tl::before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .tl div{position:relative;padding:6px 0 10px}
@@ -115,8 +119,9 @@
     <a href="#itidhar"><b>الأغراض الجاهلية والاعتذار</b><span>الوحدة 4 · ص 82–86</span></a>
     <a href="#madhahib"><b>المذاهب الأدبية</b><span>الوحدتان 1 و2 · ص 21–26 و42–47</span></a>
     <a href="#manahij"><b>المناهج النقدية</b><span>الوحدتان 3 و4 · ص 69–73 و89–95</span></a>
+    <a href="#relations"><b>العلاقات بين الجمل</b><span>مهارة للنصوص والقراءة</span></a>
   </div>
-  <p class="srcnote">كل ما في هذه الصفحة من الكتاب المدرسي. السنوات المكتوبة هي اختبارات الوزارة التي جاء فيها الجزء.</p>
+  <p class="srcnote">دروس الأدب والنقد من الكتاب المدرسي، وملخص العلاقات بين الجمل من ملف المعلم ونماذج الوزارة. السنوات المكتوبة هي اختبارات الوزارة التي جاء فيها الجزء.</p>
 </section>
 
 <section class="dl" id="dl" aria-labelledby="dlT">
@@ -124,8 +129,8 @@
   <div class="dl-row">
     <label for="dlWhich" class="label" style="margin:0">أي ملخص؟</label>
     <select id="dlWhich">
-      <option value="all">كل الملخصات (6 دروس)</option>
-      <option value="quran">القرآن الكريم</option><option value="hadith">الحديث الشريف</option><option value="sadr">شعر صدر الإسلام</option><option value="itidhar">الأغراض الجاهلية والاعتذار</option><option value="madhahib">المذاهب الأدبية</option><option value="manahij">المناهج النقدية</option>
+      <option value="all">كل الملخصات (7 ملخصات)</option>
+      <option value="quran">القرآن الكريم</option><option value="hadith">الحديث الشريف</option><option value="sadr">شعر صدر الإسلام</option><option value="itidhar">الأغراض الجاهلية والاعتذار</option><option value="madhahib">المذاهب الأدبية</option><option value="manahij">المناهج النقدية</option><option value="relations">العلاقات بين الجمل</option>
     </select>
   </div>
   <div class="dl-btns">
@@ -279,6 +284,40 @@
   </div>
 </article>
 
+<!-- العلاقات بين الجمل -->
+<article class="lesson" id="relations">
+  <header><div class="t"><h2>العلاقات بين الجمل</h2><span class="tag hot">جاء في 10 من 12 اختبارًا</span></div><p>السؤال: «ما العلاقة بين البيتين؟» أو «ما علاقة الجملة بما قبلها؟». سمِّ العلاقة أولًا، ثم اشرحها من النص.</p></header>
+  <div class="body">
+    <div class="cmp stk"><table>
+      <thead><tr><th>العلاقة</th><th>معناها</th><th>كلمات تدل عليها</th><th>مثال</th></tr></thead>
+      <tbody>
+        <tr><th>1. التعليل</th><td data-l="معناها">الجملة الثانية تبيّن سبب ما في الجملة التي قبلها</td><td data-l="كلمات تدل عليها">لأنّ، كي، لكيلا، لئلّا، حتى، لام التعليل، نظرًا لأنّ، بما أنّ، من أجل، خوفًا من، خشية أن</td><td data-l="مثال">الزم الصدق؛ <b>لكي</b> يحبك الناس.</td></tr>
+        <tr><th>2. السبب والنتيجة</th><td data-l="معناها">الجملة نتيجة لما قبلها</td><td data-l="كلمات تدل عليها">لذلك، على هذا، من ثَمّ، نتيجةً لذلك، من هنا، وغالبًا في جمل الشرط</td><td data-l="مثال">من يذاكر / ينجح.</td></tr>
+        <tr><th>3. التوضيح والتفسير</th><td data-l="معناها">تفسّر لفظة أو جملة سابقة فيها غموض</td><td data-l="كلمات تدل عليها">أي، والمراد، يعني، بعبارة أخرى، تحديدًا، تعريف</td><td data-l="مثال">الصوم: الامتناع عن المفطرات من طلوع الفجر إلى غروب الشمس.</td></tr>
+        <tr><th>4. التفصيل بعد الإجمال</th><td data-l="معناها">يُذكر الشيء عامًّا، ثم يُفصَّل</td><td data-l="كلمات تدل عليها">إمّا، أمّا، التعداد، حيث</td><td data-l="مثال">الكلمة ثلاثة أنواع: اسم، فعل، حرف.</td></tr>
+        <tr><th>5. الإجمال بعد التفصيل</th><td data-l="معناها">يُذكر الشيء مفصّلًا، ثم يُجمَل</td><td data-l="كلمات تدل عليها">تُفهم من التركيب</td><td data-l="مثال">الصادق والكاذب؛ صنفان من الناس لا ثالث لهما.</td></tr>
+        <tr><th colspan="4" class="mid">علاقات زائدة جاءت في الاختبارات، وليست في ملف المعلم</th></tr>
+        <tr><th>6. الاستدراك</th><td data-l="معناها">الثانية تصحّح أو تكمّل ما قد يُفهم من الأولى</td><td data-l="كلمات تدل عليها">لكنّ، لكن، بل، غير أنّ</td><td data-l="مثال">ولا يكفي الأمل والطموح، <b>ولكن</b> عليه أن يتحمّل الألم والكدّ. (2022/23)</td></tr>
+        <tr><th>7. المشابهة</th><td data-l="معناها">شيئان يشتركان في صفة أو حكم</td><td data-l="كلمات تدل عليها">وكذا، كذلك، كما، مثل</td><td data-l="مثال">الإيمان يجبّ ما قبله من الخطايا، <b>وكذا</b> الوضوء. (2016/17)</td></tr>
+        <tr><th>8. جواب القسم (علاقة تركيبية)</th><td data-l="معناها">الثانية هي الشيء الذي حلف عليه</td><td data-l="كلمات تدل عليها">قبلها قسم: والله، حلفتُ، لئن</td><td data-l="مثال">«<b>لئن</b> كنت قد بُلّغت عني وشايةً · <b>لمبلغُك</b> الواشي أغشُّ وأكذبُ» (2019/20)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="map"><div class="branches">
+        <div class="br"><h3>فرّق بين الأولى والثانية</h3><p><b>التعليل:</b> النتيجة ثم سببها. «نجح أحمد؛ لأنه ذاكر.»</p><p><b>السبب والنتيجة:</b> السبب ثم نتيجته. «ذاكر أحمد؛ لذلك نجح.»</p></div>
+        <div class="br"><h3>فرّق بين الرابعة والخامسة</h3><p><b>التفصيل بعد الإجمال:</b> العام أولًا. «المرء بأصغريه؛ قلبه ولسانه.»</p><p><b>الإجمال بعد التفصيل:</b> العام أخيرًا. «الفهم والمذاكرة والالتزام؛ وتلك أسباب النجاح.»</p></div>
+        <div class="br"><h3>قالب الإجابة</h3><p>العلاقة (اسمها)؛ لأنّ الجملة الثانية (ماذا فعلت بالأولى).</p></div>
+    </div></div>
+    <div class="hot"><span class="label">أهم ما جاء في الاختبارات</span><ul>
+      <li>العلاقة بين بيتين للنابغة: سبب ونتيجة (2018/19، 2020/21)</li>
+      <li>العلاقة بين بيتي عدي: توضيحية (2022/23، الدور الثاني)</li>
+      <li>«الخيل لثلاثة» بما بعدها: تفصيل بعد إجمال (2022/23)</li>
+      <li>علاقة جملة تبدأ بـ«لأنّ» بما قبلها: تعليلية، أو سببية، أو سبب ونتيجة (2022/23)</li>
+      <li>وضّح التفصيل بعد الإجمال في فقرة القراءة (2016/17، 2019/20)</li>
+    </ul></div>
+    <div class="links"><a href="relations.html">الشرح الكامل مع 18 سؤالًا</a><a href="decoder.html#s5">أسئلة العلاقة في الاختبارات</a></div>
+  </div>
+</article>
+
 <section class="block">
   <h2>دروس لا تُسأل بنفسها</h2>
   <ul>
@@ -289,9 +328,9 @@
 
 <div class="motto" data-motto><p>تعب ساعة المذاكرة يزول، وفرحة الدرجة الكاملة تبقى.</p></div>
 </main>
-<footer class="site"><b>المصدر:</b> كل ما في الملخصات من الكتاب المدرسي، والسنوات من اختبارات الوزارة 2014/2015 إلى 2022/2023.</footer>
+<footer class="site"><b>المصدر:</b> دروس الأدب والنقد من الكتاب المدرسي، والعلاقات بين الجمل من ملف المعلم، والسنوات من اختبارات الوزارة 2014/2015 إلى 2022/2023.</footer>
 </div>
 <script src="tm.js"></script>
-<script src="download.js"></script>
+<script src="download.js?v=2"></script>
 </body>
 </html>

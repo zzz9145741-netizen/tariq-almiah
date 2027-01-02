@@ -2,8 +2,8 @@
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var NAMES={all:"كل الملخصات",quran:"القرآن الكريم",hadith:"الحديث الشريف",sadr:"شعر صدر الإسلام",itidhar:"الأغراض الجاهلية والاعتذار",madhahib:"المذاهب الأدبية",manahij:"المناهج النقدية"};
-var ORDER=["quran","hadith","sadr","itidhar","madhahib","manahij"];
+var NAMES={all:"كل الملخصات",quran:"القرآن الكريم",hadith:"الحديث الشريف",sadr:"شعر صدر الإسلام",itidhar:"الأغراض الجاهلية والاعتذار",madhahib:"المذاهب الأدبية",manahij:"المناهج النقدية",relations:"العلاقات بين الجمل"};
+var ORDER=["quran","hadith","sadr","itidhar","madhahib","manahij","relations"];
 var LIBS={h2c:"https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",pdf:"https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"};
 var busy=false;
 
@@ -23,27 +23,33 @@ function save(name,data,mime){
   var blob=data instanceof Blob?data:new Blob([data],{type:mime});var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},2000);return "saved"});}
 
 // نسخة نظيفة من الدرس (بدون أزرار، بألوان الطباعة)
+// أداة الـ PDF ترسم نقاط القوائم في الجهة اليسرى، فنرسمها نحن في اليمين
+function marks(c){Array.prototype.forEach.call(c.querySelectorAll("ul,ol"),function(l){if(l.classList.length)return;var o=l.tagName==="OL",n=0;l.style.listStyle="none";Array.prototype.forEach.call(l.children,function(li){n++;li.style.position="relative";li.style.listStyle="none";var m=document.createElement("span");m.textContent=o?n+".":"•";m.style.cssText="position:absolute;top:0;right:-18px";li.insertBefore(m,li.firstChild)})})}
+
 function sheet(which,forPdf){
  var box=document.createElement("div");box.className="dl-sheet";box.setAttribute("dir","rtl");
  box.style.cssText="position:fixed;left:-10000px;top:0;width:794px;padding:34px 38px;background:#fff;color:#1d2033;font-family:var(--body);font-size:15px;line-height:1.85;--bg:#f6f2ea;--paper:#fff;--ink:#1d2033;--muted:#5b6180;--line:#e2e3ee;--accent:#a85a0a;--accent-soft:#f8ecd9;--accent-ink:#fff;--gold:#a3610a;--gold-soft:#fdf1dc;--good:#1f7a3f;--good-soft:#e2f4e7;--bad:#b3303d;--bad-soft:#fbe6e8;--shadow:none;color-scheme:light";
  var st=document.createElement("style");st.textContent=".dl-sheet .cmp{overflow:visible}.dl-sheet .cmp table{min-width:0;font-size:12.5px;table-layout:fixed}.dl-sheet .cmp th,.dl-sheet .cmp td{padding:6px 7px}.dl-sheet .cmp tbody th{white-space:normal;width:84px}.dl-sheet .lesson{box-shadow:none!important}.dl-sheet .dl-ic{animation:none}";box.appendChild(st);
  var head=document.createElement("div");head.style.cssText="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #a85a0a;padding-bottom:10px;margin-bottom:18px";
  head.innerHTML='<div><div style="font-family:var(--display);font-size:24px;color:#a85a0a">طريق المئة</div><div style="color:#5b6180;font-size:13px">اللغة العربية (1) · الصف الثاني عشر · ملخص: <b></b></div></div><div style="font-size:12px;color:#5b6180;text-align:left">من الكتاب المدرسي<br>واختبارات الوزارة</div>';
- head.querySelector("b").textContent=NAMES[which];box.appendChild(head);
- ids(which).forEach(function(id,i){var src=$(id);if(!src)return;var c=src.cloneNode(true);c.removeAttribute("id");c.querySelectorAll(".ldl,.links,.btn").forEach(function(x){x.remove()});c.style.cssText="box-shadow:none;margin-bottom:22px;break-inside:avoid";c.setAttribute("data-sec",i);box.appendChild(c)});
+ head.querySelector("b").textContent=NAMES[which];if(which==="relations")head.lastChild.innerHTML="من ملف المعلم<br>واختبارات الوزارة";box.appendChild(head);
+ ids(which).forEach(function(id,i){var src=$(id);if(!src)return;var c=src.cloneNode(true);c.removeAttribute("id");c.querySelectorAll(".ldl,.links,.btn").forEach(function(x){x.remove()});if(forPdf){marks(c);c.querySelectorAll(".stk").forEach(function(x){x.classList.remove("stk")})}c.style.cssText="box-shadow:none;margin-bottom:22px;break-inside:avoid";c.setAttribute("data-sec",i);box.appendChild(c)});
  var foot=document.createElement("p");foot.style.cssText="margin-top:10px;color:#5b6180;font-size:12px;text-align:center";foot.textContent="بالتوفيق يا بطل 🤍 · طريق المئة";box.appendChild(foot);
  document.body.appendChild(box);return box}
 
 // يبحث عن سطر أبيض قريب من حد الصفحة حتى لا يقطع الكلام
 function cutAt(ctx,w,ideal,minY){for(var y=ideal;y>Math.max(minY,ideal-260);y-=2){var d=ctx.getImageData(0,y,w,1).data,clean=true;for(var x=0;x<d.length;x+=16){if(d[x]<245||d[x+1]<245||d[x+2]<245){clean=false;break}}if(clean)return y}return ideal}
 
+// آخر سطر فيه كلام أو رسم، حتى لا تطلع صفحة أخيرة فارغة
+function lastInk(ctx,w,h){for(var y=h-1;y>0;y-=2){var d=ctx.getImageData(0,y,w,1).data;for(var x=0;x<d.length;x+=8){if(d[x]<245||d[x+1]<245||d[x+2]<245)return Math.min(h,y+8)}}return h}
+
 function makePdf(which){
  return load(LIBS.h2c).then(function(){prog(.15,"نحمّل أدوات الـ PDF…");return load(LIBS.pdf)}).then(function(){
   var box=sheet(which,true);prog(.3,"نرسم الصفحات… 🎨");
   return (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){return html2canvas(box,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false,windowWidth:794})}).then(function(cv){box.remove();prog(.7,"نرتّب الصفحات… 📄");
    var J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error("lib");var pdf=new J({unit:"pt",format:"a4",compress:true});
-   var PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight(),pageH=Math.floor(cv.width*PH/PW),ctx=cv.getContext("2d"),y=0,n=0;
-   while(y<cv.height-4){var end=Math.min(cv.height,y+pageH);if(end<cv.height)end=cutAt(ctx,cv.width,end,y+pageH*.55);var part=document.createElement("canvas");part.width=cv.width;part.height=end-y;var pc=part.getContext("2d");pc.fillStyle="#fff";pc.fillRect(0,0,part.width,part.height);pc.drawImage(cv,0,y,cv.width,end-y,0,0,cv.width,end-y);
+   var PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight(),pageH=Math.floor(cv.width*PH/PW),ctx=cv.getContext("2d"),y=0,n=0,H=lastInk(ctx,cv.width,cv.height);
+   while(y<H-4){var end=Math.min(H,y+pageH);if(end<H)end=cutAt(ctx,cv.width,end,y+pageH*.55);var part=document.createElement("canvas");part.width=cv.width;part.height=end-y;var pc=part.getContext("2d");pc.fillStyle="#fff";pc.fillRect(0,0,part.width,part.height);pc.drawImage(cv,0,y,cv.width,end-y,0,0,cv.width,end-y);
     if(n)pdf.addPage();pdf.addImage(part.toDataURL("image/jpeg",.9),"JPEG",0,0,PW,(end-y)*PW/cv.width);n++;
     pdf.setFontSize(9);pdf.setTextColor(140);pdf.text(String(n),PW/2,PH-14,{align:"center"});y=end}
    prog(.92,"آخر لمسات… ✨");return pdf.output("blob")})})}
